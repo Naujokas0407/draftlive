@@ -1,0 +1,2005 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>Lyga · draftlive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0d12; --card:#12151c; --muted-bg:#1a1e27; --soft:#161a22; --line:#262b36; --line-2:#1c2029;
+  --ink:#f2f4f8; --ink-2:#d3d8e2; --muted:#8b93a5; --faint:#5f6779;
+  --chip:#eef1f6; --chip-ink:#0b0d12; --cap:#ff7a1a; --cap-ink:#140a02; --me:#21170f;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.top{border-bottom:1px solid var(--line);padding-inline:16px}
+.top-in{max-width:1080px;margin:0 auto;height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand svg{display:block;flex:none}
+.wm{font-weight:700;font-size:18px;letter-spacing:-.03em;line-height:1}
+.wm b{color:var(--cap);font-weight:700}
+.live{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 8px 3px 7px;margin-left:4px}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--cap);box-shadow:0 0 0 3px rgba(255,122,26,.18)}
+.top{background:rgba(11,13,18,.85);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;backdrop-filter:blur(8px)}
+.roundnav{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px}
+.roundnav button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px inherit;font-family:inherit;width:34px;height:34px;border-radius:9px;cursor:pointer;display:grid;place-items:center;padding:0}
+.roundnav button:hover:not(:disabled){border-color:var(--cap);color:var(--cap)}
+.roundnav button:disabled{opacity:.35;cursor:default}
+.roundnav button:focus-visible{outline:2px solid var(--cap);outline-offset:1px}
+.roundnav .rt{min-width:64px;text-align:center;white-space:nowrap}
+.archive{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 14px;font-size:13.5px;color:var(--ink-2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.archive button{border:0;background:none;color:var(--cap);font:600 13.5px inherit;font-family:inherit;cursor:pointer;padding:0}
+.roundnav span.arrow{color:var(--faint);font-size:16px;user-select:none}
+main{padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.eyebrow{font-size:12px;color:var(--muted);letter-spacing:.02em;text-transform:uppercase}
+.title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+h1{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0}
+.badge{font-size:11px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:var(--ink-2)}
+.games{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media (max-width:900px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:520px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gc{border:1px solid var(--line);border-radius:8px;padding:10px 12px 8px;background:var(--card);display:flex;flex-direction:column;gap:3px}
+.gc .r{display:flex;justify-content:space-between;color:var(--muted);font-size:13.5px}
+.gc .r.w{color:var(--ink);font-weight:700}
+.gc .s{font-size:12px;color:var(--muted);margin-top:4px}
+.gc.sched .r{color:var(--ink)}
+.tabs{display:inline-flex;gap:2px;background:var(--muted-bg);border-radius:10px;padding:4px;max-width:100%;overflow-x:auto;align-self:flex-start}
+.tabs button{border:0;background:transparent;font:500 15px inherit;font-family:inherit;color:var(--muted);padding:6px 12px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.tabs button:focus-visible,.seg button:focus-visible{outline:2px solid var(--cap);outline-offset:1px}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.x{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{font-weight:500;color:var(--ink-2);font-size:13px;text-align:right;padding:10px 8px;white-space:nowrap;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line-2);font-size:13.5px}
+tr:last-child td{border-bottom:0}
+th.l,td.l{text-align:left}
+th:first-child,td:first-child{padding-left:16px}
+th:last-child,td:last-child{padding-right:16px}
+.stand td{padding-block:12px}
+.stand td.rk{color:var(--muted);width:30px;white-space:nowrap}
+.mv{display:inline-block;margin-left:4px;font-size:10.5px;font-weight:700;line-height:1;vertical-align:1px}
+.mv.up{color:#2fd27a}.mv.dn{color:#ff5a5f}
+.lvt{color:var(--cap);font-weight:600}.lvt i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cap);margin-right:4px;vertical-align:1px}
+.stand td.pts{font-size:16px;font-weight:600}
+.stand td.bh{color:var(--muted)}
+.stand tr.me td{background:var(--me)}
+.stand tr{cursor:pointer}
+.stand tr:hover td{background:var(--soft)}
+.team-h{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 16px 6px}
+.team-h .n{font-size:16px;font-weight:500}
+.team-h .t{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.card.me{box-shadow:0 0 0 1.5px var(--cap);border-color:transparent}
+.box td{padding-block:8px}
+.box td.pl{min-width:190px}
+.pos{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:22px;border-radius:999px;font-size:11.5px;font-weight:600;margin-right:8px;background:var(--chip);color:var(--chip-ink);vertical-align:middle}
+.pos.o{background:transparent;color:var(--ink-2);border:1px solid var(--line)}
+.pos.out{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.dd{display:inline-block;font-size:9.5px;font-weight:700;border-radius:4px;padding:0 4px;background:#1f2a3a;color:#9cc3ff;vertical-align:1px}
+.dd.d2x{background:#2b2238;color:#d0a8ff}
+.cap{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--cap);color:var(--cap-ink);font-size:10px;font-weight:700;margin-left:6px;vertical-align:1px}
+.nm{font-weight:500;font-size:14px}
+.dim td{color:var(--muted)}
+.dim .nm{color:var(--muted)}
+td.fp,td.mx{color:var(--muted)}
+td.mx{font-size:12px}
+td.pt{font-weight:700;font-size:15px}
+td.gm{color:var(--muted);text-align:left;font-size:12.5px}
+td.gm b{font-weight:400;color:var(--muted)}
+tr.sep td{border-top:1px solid var(--line)}
+tr.tot td{background:var(--soft);font-weight:500;border-top:1px solid var(--line)}
+tr.tot td.pt{font-weight:700}
+.stack{display:flex;flex-direction:column;gap:14px}
+.sub{font-size:13px;color:var(--muted)}
+.gh{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 4px}
+.gh .sc{font-size:17px;font-weight:600}
+.gh .sc i{font-style:normal;color:var(--faint);margin-inline:8px}
+.pill{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--ink-2)}
+.club{padding:12px 16px 2px;font-weight:600;font-size:13px}
+.own{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end}
+.own .tm{max-width:120px;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2);font-size:12.5px}
+.fa{color:var(--muted);font-size:12.5px}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;gap:12px;flex-wrap:wrap}
+.ph .h{font-weight:600;font-size:15px}
+.seg{display:inline-flex;gap:2px;background:var(--muted-bg);border-radius:8px;padding:3px}
+.seg button{border:0;background:transparent;font:500 13px inherit;font-family:inherit;color:var(--muted);padding:4px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.mybar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+.mybar select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 8px;max-width:100%}
+.mycard .ph .lnk,.lnk{background:none;border:0;color:var(--cap);font:inherit;font-size:13px;cursor:pointer;padding:0}
+.myg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;padding:0 16px 12px}
+.myk{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.myk b{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.myk b.up{color:#22c55e}.myk b.dn{color:#ef4444}
+.myn{padding:0 16px 12px;font-size:13.5px;line-height:1.5}.myn p{margin:4px 0}.warn{color:#ef4444;font-weight:600;font-size:12px}
+.trg{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:760px){.trg{grid-template-columns:1fr}}
+.tra{padding:0 16px 12px}.tra input{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.trp{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end;padding:14px 16px}.trp label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.trp select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}.trv{font-size:20px;color:var(--cap);padding-bottom:6px}
+@media (max-width:520px){.trp{grid-template-columns:1fr}.trv{display:none}}
+.trt tr.trr{cursor:pointer}.trt tr.trr:hover td{background:var(--soft)}.trt tr.on td{background:var(--me)}
+.mykw{grid-column:span 2}td.dnv{color:#ef4444}@media (max-width:420px){.mykw{grid-column:auto}}
+.hb.hbi{padding:0 4px;min-width:0}
+.tm{font-size:10px;font-weight:700;background:none!important}.ttab td.tup{color:#16a34a;font-weight:700;background:none}.ttab td.tdn{color:#dc2626;font-weight:700;background:none}.ttab{margin:6px 0}
+.fpc{overflow-x:auto}.fpc svg{display:block;max-width:none}.fpc .bb{fill:#4a5163}.fpc .bc{fill:var(--cap)}.fpc .bn{fill:#ff6b5e}.fpc .cv{font-size:11px;fill:var(--ink-2);text-anchor:middle}.fpc .cr{font-size:10.5px;fill:var(--faint);text-anchor:middle}
+.fpc .la{stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:4 3;opacity:.8}.fpc .lt{font-size:10px;fill:var(--ink-2);text-anchor:end}.fpc .lr{fill:none;stroke:#38bdf8;stroke-width:2.2}.fpc .dr{fill:#38bdf8}.fpc .bg{fill:#22c55e}.fpc .br{fill:#ef4444}.fpl .k3,.fpl .k4{width:10px;height:10px;border-radius:2px}.fpl .k3{background:#22c55e}.fpl .k4{background:#ef4444}.fpc .lt2{font-size:10px;fill:#38bdf8;font-weight:700;text-anchor:end}
+.fpl b{color:var(--ink)}.fpl{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--ink-2);margin:4px 0 8px}.fpl i{display:inline-block;width:16px;height:0;vertical-align:middle;margin-right:5px}.fpl .k1{border-top:1.5px dashed var(--ink-2)}.fpl .k2{border-top:2.5px solid #38bdf8}.pm-tr{font-size:13px;margin:4px 0 10px}
+.wcc{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(250,204,21,.16);color:#facc15;white-space:nowrap;vertical-align:1px}.wcb{margin-left:4px;font-size:13px}.cap.cap3{background:#facc15;color:#111;width:auto;padding:0 5px;border-radius:999px}
+.bnh{display:inline-block;font-size:10px;font-weight:700;line-height:1;padding:3px 6px;border-radius:999px;margin-left:6px;vertical-align:1px;white-space:nowrap;color:#fff!important}
+.bnh.h-out{background:#ff3b30}.bnh.h-dbt{background:#f7931e}.bnh.h-unc{background:#6b7079}.bnh.h-exp{background:#2fa84f}.hbt2{font-size:12px;color:var(--ink-2)}
+.tavg{border-top:1px solid var(--line)}.tavg summary{cursor:pointer;padding:10px 4px;display:flex;gap:8px;align-items:baseline;list-style:none}.tavg summary::-webkit-details-marker{display:none}.tavg summary .sub{margin-left:auto;white-space:nowrap}.tavg summary::before{content:'▸';color:var(--faint)}.tavg[open] summary::before{content:'▾'}
+.tbg{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px}.tbg.hot{background:rgba(249,115,22,.2);color:#fb923c}.tbg.ice{background:rgba(56,189,248,.18);color:#38bdf8}
+.tchs{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.tch{font-size:11px;font-weight:600;padding:1px 6px;border-radius:999px;white-space:nowrap}.tup{background:rgba(34,197,94,.15);color:#22c55e}.tdn{background:rgba(239,68,68,.15);color:#ef4444}
+.tgs,.tgl{font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:999px;vertical-align:middle}.tgs{background:rgba(34,197,94,.15);color:#22c55e}.tgl{background:rgba(245,158,11,.18);color:#f59e0b}
+td .up{color:#22c55e;font-weight:700}td .dn{color:#ef4444;font-weight:700}
+.trc{display:inline-flex;width:20px;height:20px;border:1.5px solid var(--line);border-radius:5px;align-items:center;justify-content:center;color:var(--cap);font-weight:700;font-size:13px}.trr.on .trc{border-color:var(--cap)}
+.ijg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.ijc{padding:10px 12px}.ijh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.ijh b{font-size:15px}
+.ijc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:13px}.ijc li{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.ijc li:not(.mine){opacity:.75}.ijr{width:100%;font-size:12px;line-height:1.35;margin:1px 0 3px 2px}.ijr b{color:var(--ink-2);font-weight:600}.ijc li.mine .nm{font-weight:600}
+.trl{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.trh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;text-align:left;font:inherit;font-size:13.5px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
+.trh:hover{border-color:var(--cap)}.trm{color:var(--muted);font-size:12px;margin-left:auto}
+.trx{border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer;padding:0 4px}.trx:hover{color:#ef4444}
+.ph.pf{padding-top:0;justify-content:flex-start}.segl{font-size:12px;color:var(--muted);padding:4px 4px 4px 8px;align-self:center}
+.pp{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;border-radius:6px;font-size:11.5px;font-weight:700;background:var(--muted-bg);color:var(--ink-2)}
+.pp.pG{background:rgba(59,130,246,.16);color:#3b82f6}.pp.pF{background:rgba(16,185,129,.16);color:#10b981}.pp.pC{background:rgba(245,158,11,.18);color:#d97706}
+th.so{cursor:pointer;user-select:none}th.so:hover{color:var(--ink)}th.so.on{color:var(--ink);font-weight:600}
+@media (max-width:480px){ .ph.pf .seg button{padding:4px 7px;font-size:12px} }
+td.rk2{color:var(--muted);width:28px}
+.foot{font-size:12px;color:var(--muted);line-height:1.6}
+.sched-list{display:flex;flex-direction:column}
+.sched-list div{padding:12px 16px;border-top:1px solid var(--line-2);display:flex;justify-content:space-between}
+.sched-list div:first-child{border-top:0}
+@media (max-width:640px){
+  .hide-s{display:none}
+  h1{font-size:21px}
+}
+
+html,body{margin:0}
+[hidden]{display:none!important}
+td.gm b{margin-left:5px}
+.gc.lvg{border-color:var(--cap)}
+.dotl{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cap);margin-right:6px;vertical-align:1px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.lvb{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--cap);border:1px solid var(--cap);border-radius:999px;padding:1px 6px;margin-left:6px;vertical-align:2px;white-space:nowrap;line-height:1.4}
+.lvb i{width:6px;height:6px;border-radius:50%;background:var(--cap);animation:pulse 1.4s infinite}
+.mst.on{color:var(--cap);font-weight:600}
+@media (prefers-reduced-motion:reduce){.dotl,.lvb i{animation:none}}
+td.gm b.lv{color:var(--cap);font-weight:600;margin-left:4px}
+tr.onc td.nm,tr.onc .nm{color:var(--cap)}
+.pill.pl-live{border-color:var(--cap);color:var(--cap)}
+.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.upd{font-size:12px;color:var(--muted)}
+.err{border:1px solid var(--cap);color:var(--ink-2);border-radius:10px;padding:14px 16px}
+
+.wrap,.top-in{max-width:1240px}
+.ml{display:none;font-size:12px;color:var(--muted);margin-top:3px;white-space:normal;line-height:1.35}
+.ml b{font-weight:600;color:var(--cap);margin-left:3px}
+th,td{padding-inline:6px}
+@media (max-width:1240px){ .d{display:none} }
+@media (max-width:820px){
+  .sc,.fp,.mx,.gm{display:none}
+  .ml{display:block}
+  td.pl,.box td.pl{min-width:0;white-space:normal;width:100%}
+  .own .tm{max-width:86px}
+  .tabs button{font-size:13px;padding:6px 9px}
+  .tabs{align-self:stretch;justify-content:space-between}
+  .team-h .t{font-size:20px}
+}
+@media (max-width:480px){ .bhc{display:none} .stand td.l{white-space:normal} }
+@media (max-width:420px){ .own .pos{display:none} .own .tm{max-width:76px;font-size:12px} .tabs button{font-size:12.5px;padding:6px 7px} .stand td,.stand th{padding-inline:5px} }
+
+.back{color:var(--muted);text-decoration:none}
+.back:hover{color:var(--cap)}
+a.brand{text-decoration:none}
+.mus{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.mu{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.mu.me{box-shadow:0 0 0 1.5px var(--cap);border-color:transparent}
+.mr{display:flex;justify-content:space-between;gap:10px;color:var(--muted);cursor:pointer}
+.mr b{font-size:18px;font-weight:700;color:var(--ink-2)}
+.mr.w span{color:var(--ink);font-weight:600}
+.mr.w b{color:var(--cap)}
+.mst{font-size:12px;color:var(--faint)}
+
+.gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding-inline:16px}
+.gate form{width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.gate h2{margin:0;font-size:20px;letter-spacing:-.02em}
+.gate p{margin:0;color:var(--muted);font-size:13.5px}
+.gate input{width:100%;font-family:inherit;font-weight:500;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:center}
+@media (max-width:820px){input,select,textarea{font-size:16px !important}}
+.gate input:focus-visible{outline:2px solid var(--cap);outline-offset:1px}
+.gate button{width:100%;font:600 15px inherit;font-family:inherit;padding:12px;border:0;border-radius:10px;background:var(--cap);color:var(--cap-ink);cursor:pointer}
+.gate .gerr{color:var(--cap);font-size:13px;min-height:18px}
+.gate a{color:var(--muted);font-size:13px;text-decoration:none}
+.tsub{font-size:12.5px;color:var(--muted);margin-top:3px}
+.tsub b{color:var(--ink-2);font-weight:600}
+.mpr{font-size:12px;color:var(--muted)}
+.mpr b{color:var(--ink-2);font-weight:600}
+.aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.awt{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.awt .k{font-size:12px;color:var(--muted)}
+.awt .v{font-size:15.5px;font-weight:600;overflow-wrap:anywhere}
+.awt .v b{color:var(--cap);font-weight:700;margin-left:4px}
+.awt .s{font-size:12.5px;color:var(--muted)}
+.frm{display:inline-flex;gap:3px}
+.frm i{font-style:normal;min-width:22px;height:20px;padding:0 3px;border-radius:5px;display:inline-grid;place-items:center;font-size:10.5px;font-weight:700}
+.frm i.w,.ssn td.rw{color:#4cd07d}
+.frm i.w{background:rgba(52,199,89,.16)}
+.frm i.l,.ssn td.rl{color:#ff6b5e}
+.frm i.l{background:rgba(255,69,58,.15)}
+.frm i.d{background:var(--soft);color:var(--muted)}
+.ssn td.best{box-shadow:inset 0 -2px 0 var(--cap);font-weight:700}
+.sw{color:#4cd07d;font-weight:600}.sl{color:#ff6b5e;font-weight:600}
+.shl{display:none}
+@media (max-width:560px){.tabs{flex-wrap:wrap;justify-content:flex-start}.lgl{display:none}.shl{display:inline}.aw{grid-template-columns:1fr 1fr;gap:8px}.awt{padding:10px 11px}.awt .v{font-size:14px}.awt .s{font-size:12px}}
+.mv{font-size:11px;font-weight:600}.mv.up{color:#4cd07d}.mv.dn{color:#ff6b5e}
+.hb{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;letter-spacing:.03em;border-radius:5px;padding:1px 5px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.hb i{font-style:normal;font-size:12px;line-height:1;color:#ff453a}
+.h-exp i{color:#4cd07d}.h-dbt i{color:var(--cap)}.h-unc i{color:#e6c14d}.h-dbt i,.h-unc i{font-weight:900}
+@media (max-width:560px){.box .hb .hbt{display:none}.box .hb{padding:1px 3px}}
+.h-out{background:rgba(255,69,58,.16);color:#ff6b5e}
+.h-dbt{background:rgba(255,122,26,.16);color:var(--cap)}
+.h-unc{background:rgba(255,204,0,.13);color:#e6c14d}
+.h-exp{background:rgba(52,199,89,.14);color:#4cd07d}
+.rps{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
+@media (max-width:560px){.rps{grid-template-columns:1fr}}
+.rp{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px}
+.rp h3{margin:0 0 8px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rp h3 .rs{color:var(--cap);font-weight:700;white-space:nowrap}
+.rp p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-2)}
+.rp p b{color:var(--ink);font-weight:600}
+.news{list-style:none;margin:0;padding:0}
+.rps .rpw{grid-column:1/-1}
+.txl{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 16px;font-size:13px;color:var(--ink-2)}
+.txin{color:#4cd07d}.txout{color:#ff6b5e}
+.news li{padding:10px 16px;border-top:1px solid var(--line-2);font-size:13.5px;color:var(--muted);display:flex;gap:10px}
+.news li:first-child{border-top:0}
+.news li.mine{color:var(--ink-2)}
+.news li b{color:var(--ink-2);font-weight:600}
+.news li.mine b{color:var(--ink)}
+.news .nt{flex:none;color:var(--faint);font-size:12px;padding-top:1px;min-width:78px}
+.prog .ph{align-items:flex-start}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 6px}
+.pchips button{border:1px solid var(--line);background:transparent;color:var(--muted);font:500 12.5px inherit;font-family:inherit;border-radius:999px;padding:4px 10px;cursor:pointer}
+.pchips button[aria-pressed="true"]{border-color:var(--cap);color:var(--ink);background:rgba(255,122,26,.12)}
+.pchips button:focus-visible{outline:2px solid var(--cap);outline-offset:1px}
+.pwrap{position:relative;padding:4px 0 10px;touch-action:pan-y}
+.pwrap svg{display:block;width:100%;height:auto;overflow:visible}
+.pgrid line{stroke:var(--line-2);stroke-width:1}
+.pgrid text,.pax text{fill:var(--faint);font-size:11px;font-family:inherit}
+.pl{fill:none;stroke:#4a5163;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.pl.hov{stroke:var(--ink-2);stroke-width:2}
+.pl.sel{stroke:var(--cap);stroke-width:4}
+.pl.ext{stroke-width:3}
+.phit{fill:none;stroke:transparent;stroke-width:12}
+.pd{fill:#4a5163;stroke:var(--card);stroke-width:2}
+.pd.sel{fill:var(--cap)}
+.pd.hov{fill:var(--ink-2)}
+.plab{fill:var(--ink);font-size:12px;font-weight:600;font-family:inherit}
+.pcross{stroke:var(--faint);stroke-width:1;stroke-dasharray:3 3}
+.phov{fill:transparent;cursor:crosshair}
+.ptip{position:absolute;z-index:3;min-width:170px;max-width:240px;background:var(--card-2,#161a22);border:1px solid var(--line);border-radius:10px;padding:8px 10px;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none;font-size:12.5px}
+.pt-h{color:var(--muted);font-size:11.5px;margin-bottom:4px}
+.pt-r{display:flex;justify-content:space-between;gap:12px;color:var(--ink-2);padding:1px 0}
+.pt-r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-r.sel{color:var(--cap);font-weight:600}
+.cqs{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.cqg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;align-items:start}
+.cqt{display:flex;flex-direction:column;gap:6px}
+@media (max-width:560px){.cqg{grid-template-columns:1fr}}
+.cq{margin:0;border-left:3px solid var(--cap);background:rgba(255,122,26,.06);border-radius:0 8px 8px 0;padding:8px 12px;font-size:13.5px;line-height:1.5;color:var(--ink-2);font-style:italic}
+.cq b{font-style:normal;color:var(--ink);font-weight:600}
+.cq-h{font-style:normal;font-size:11.5px;color:var(--muted);margin-bottom:2px;letter-spacing:.02em}
+.txk{display:inline-block;font-style:normal;font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.txk.tr{background:rgba(255,122,26,.16);color:var(--cap)}
+.txk.mv{background:rgba(57,135,229,.16);color:#6da7ec}
+.txk.fa2{background:var(--soft);color:var(--ink-2)}
+.pn{color:inherit;text-decoration:none;cursor:pointer;border-bottom:1px dotted var(--faint)}
+.pn:hover,.pn:focus-visible{color:var(--cap);border-color:var(--cap);outline:none}
+.mts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}
+.mt{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px;font-size:13px;color:var(--ink-2)}
+.mt span:last-child{text-align:right}
+.mt b{color:var(--cap);font-weight:700;white-space:nowrap}
+.hm th,.hm td{text-align:center;padding:7px 6px;font-size:12.5px;white-space:nowrap;min-width:38px}
+.hm th.l,.hm td.l{text-align:left}
+.hm td.self{background:var(--line-2)}
+.hm td.hw{color:#4cd07d;font-weight:600}.hm td.hl{color:#ff6b5e;font-weight:600}.hm td.hd{color:#e6c14d;font-weight:600}
+.hm td small{display:block;font-size:10.5px;font-weight:500;opacity:.85}
+.opp th,.opp td{padding:6px 8px;font-size:13px;white-space:nowrap}
+.opp .oppn{color:var(--muted);font-size:12px}
+.opp tr.curr td{background:rgba(255,122,26,.07)}
+.hm td[data-hp]{cursor:pointer}
+.hm tr.hx td,.hm td.hx,.hm th.hx{background:rgba(255,122,26,.08)}
+.hm td.hx[data-hp]:hover,.hm td[data-hp]:focus-visible{outline:2px solid var(--cap);outline-offset:-2px}
+.hpop{position:fixed;z-index:80;width:min(300px,calc(100vw - 16px));background:#161a22;border:1px solid #3a4150;border-radius:12px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.55);font-size:13px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.hpop .hp-h{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.hpop .hp-h b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hpop .hp-h b:last-child{text-align:right}
+.hpop .hp-r{font-weight:800;font-size:15px}
+.hpop .hp-l{display:flex;flex-direction:column;gap:2px}
+.hpop .hp-l div{display:grid;grid-template-columns:40px 1fr auto 1fr;gap:6px;text-align:center}
+.hpop .hp-l div span:first-child{text-align:left}
+.hpop .hp-f{border-top:1px solid var(--line);padding-top:6px;color:var(--ink-2)}
+.hpop .sw{color:#4cd07d}.hpop .sl{color:#ff6b5e}
+details.mtsd>summary{cursor:pointer;color:var(--muted);font-size:13px;padding:6px 2px}
+details.mtsd[open]>summary{margin-bottom:8px}
+.pr{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;font-size:13px;color:var(--ink-2)}
+.pr .ph{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;font-weight:600}
+.pr .ph span:last-child{text-align:right}
+.pr .ph b{color:var(--cap);white-space:nowrap}
+.pr ul{list-style:none;margin:8px 0 6px;padding:6px 0 0;border-top:1px solid var(--line-2)}
+.pr li{display:grid;grid-template-columns:40px 1fr 10px 1fr;gap:6px;font-size:12.5px;color:var(--muted);padding:2px 0}
+.pr li span:nth-child(2){text-align:right}
+.pr .pt2{font-size:12.5px;color:var(--muted)}.pr .pt2 b{color:var(--ink-2)}
+.news li.ng{box-shadow:inset 3px 0 0 #34c759}.news li.nr{box-shadow:inset 3px 0 0 #ff453a}.news li.ny{box-shadow:inset 3px 0 0 #ffcc00}
+.nb{display:inline-block;font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+.nb.ng{background:rgba(52,199,89,.16);color:#4cd07d}.nb.nr{background:rgba(255,69,58,.16);color:#ff6b5e}.nb.ny{background:rgba(255,204,0,.14);color:#e6c14d}
+.pm{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.pm-c{position:relative;width:100%;max-width:520px;max-height:90vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+#pmBody{display:flex;flex-direction:column;gap:12px}
+.pm-x{position:absolute;top:10px;right:10px;border:0;background:var(--soft);color:var(--ink);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:14px}
+.pm-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-right:36px}
+.pm-n{font-size:19px;font-weight:700}
+.dts{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;align-items:start}
+@media (max-width:560px){.dts{grid-template-columns:1fr}}
+.dt{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.dt-h{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-align:center}
+.dt-h .h{font-weight:700}
+.dt-nav{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:18px;cursor:pointer}
+.dt-r{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line-2)}
+.dt-r.sm{padding:4px 0;font-size:13.5px}
+.dt-p{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:11.5px;font-weight:800;background:rgba(255,122,26,.14);color:var(--cap)}
+.dt-n{min-width:0;font-size:14px;color:var(--ink-2)}
+.dt-o{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt-v{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.dt-v b{font-size:15px}
+.stars{color:#f2c14e;font-size:12px;letter-spacing:1px}.stars i{font-style:normal;color:#3a4150}
+.dt-f{font-size:11.5px;color:var(--faint);border-top:1px solid var(--line-2);padding-top:6px}
+.frm2{display:flex;gap:6px;flex-wrap:wrap}
+.fch{min-width:30px;padding:3px 7px;border-radius:7px;border:1px solid var(--line);text-align:center;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.fch.w{color:#4cd07d;border-color:rgba(76,208,125,.4)}.fch.l{color:#ff6b5e;border-color:rgba(255,107,94,.4)}
+.cuplink{display:block;text-align:center;padding:10px;border:1px solid rgba(242,193,78,.45);border-radius:10px;color:#ffe08a;text-decoration:none;font-weight:600}
+[data-team]{cursor:pointer}
+[data-team]:hover{text-decoration:underline;text-decoration-color:var(--faint)}
+.pm-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.pm-s div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.pm-s b{font-size:18px}
+.pbs{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding-bottom:2px;min-height:110px}
+.pb{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:34px}
+.pb i{display:block;width:18px;border-radius:4px 4px 0 0;background:#4a5163}
+.pb i.cur{background:var(--cap)}
+.pb i.neg{background:#ff6b5e}
+.pbv{font-size:11px;color:var(--ink-2)}
+.pbr{font-size:10.5px;color:var(--faint)}
+.pm-g{font-size:13.5px;color:var(--ink-2);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="gate" id="gate" hidden>
+  <form id="gateForm" autocomplete="off">
+    <svg width="56" height="56" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#ff7a1a"/><circle cx="16" cy="16" r="9" fill="none" stroke="#140a02" stroke-width="1.8"/><path d="M7 16h18M16 7v18" stroke="#140a02" stroke-width="1.8" fill="none"/><path d="M10.2 9.2c2.6 2.2 2.6 11.4 0 13.6M21.8 9.2c-2.6 2.2-2.6 11.4 0 13.6" stroke="#140a02" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+    <h2 id="gateTitle">Lyga</h2>
+    <p>Įveskite lygos slaptažodį</p>
+    <input id="gatePass" type="password" placeholder="Slaptažodis" aria-label="Slaptažodis">
+    <button type="submit">Įeiti</button>
+    <div class="gerr" id="gateErr" role="alert"></div>
+    <a href="./">← Visos lygos</a>
+  </form>
+</div>
+<header class="top"><div class="top-in">
+  <a class="brand" href="./" aria-label="draftlive – visos lygos">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa04d"/><stop offset="1" stop-color="#f25c05"/></linearGradient></defs>
+      <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#lg)"/>
+      <circle cx="16" cy="16" r="9" fill="none" stroke="#140a02" stroke-width="1.8"/>
+      <path d="M7 16h18M16 7v18" stroke="#140a02" stroke-width="1.8" fill="none"/>
+      <path d="M10.2 9.2c2.6 2.2 2.6 11.4 0 13.6M21.8 9.2c-2.6 2.2-2.6 11.4 0 13.6" stroke="#140a02" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M22 5.5l2.2 0M23.1 4.4v2.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <span class="wm">draft<b>live</b></span>
+    <span class="live" id="liveTag" hidden><i></i>Live</span>
+  </a>
+  <div class="roundnav"><button type="button" id="prevR" aria-label="Ankstesnis turas">‹</button><span class="rt" id="roundLabel"></span><button type="button" id="nextR" aria-label="Kitas turas">›</button></div>
+</div></header>
+<main><div class="wrap">
+  <div>
+    <div class="eyebrow"><a class="back" href="./">← Visos lygos</a> · BasketNews Fantasy · Eurolyga</div>
+    <div class="title"><h1 id="lgTitle"></h1><span class="badge" id="playedBadge"></span><span class="upd" id="updated"></span></div>
+  </div>
+  <div class="mybar" id="mybar"></div>
+  <div class="err" id="err" hidden></div>
+  <div class="archive" id="archive" hidden><span id="archiveText"></span><button type="button" id="backCur">Grįžti į einamąjį turą →</button></div>
+  <section class="games" id="games" aria-label="Turo rungtynės"></section>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="fantasy" id="tab-fantasy"><span class="lgl">Fantasy komandos</span><span class="shl">Fantasy</span></button>
+    <button role="tab" aria-selected="false" data-t="el" id="tab-el"><span class="lgl">Eurolygos komandos</span><span class="shl">Eurolyga</span></button>
+    <button role="tab" aria-selected="false" data-t="season" id="tab-season">Statistika</button>
+    <button role="tab" aria-selected="false" data-t="reporter" id="tab-reporter">Reporteris</button>
+    <button role="tab" aria-selected="false" data-t="tx" id="tab-tx">Perėjimai</button>
+    <button role="tab" aria-selected="false" data-t="trade" id="tab-trade">Mainai</button>
+  </div>
+  <section id="fantasy" class="stack"></section>
+  <section id="el" class="stack" hidden></section>
+  <section id="players" class="stack" hidden></section>
+  <section id="season" class="stack" hidden></section>
+  <section id="reporter" class="stack" hidden></section>
+  <section id="tx" class="stack" hidden></section>
+  <section id="trade" class="stack" hidden></section>
+  <p class="foot">Rezultatai ir statistika – iš oficialios Eurolygos, rungtynių metu atsinaujina kas 30 sekundžių. Fantasy taškai ir sudėtys – iš BasketNews Fantasy, atsinaujina kas ~6 min. * – startinio penketo žaidėjas, oranžiškai pažymėti žaidėjai, kurie tuo metu aikštėje. FP – žaidėjo fantasy taškai (~ – preliminarūs, apskaičiuoti pagal gyvą Eurolygos statistiką, kol BasketNews paskelbs oficialius), × – daugiklis (kapitonas ×2, 6-as žaidėjas ×1, kiti suolelyje ×0,5).</p>
+</div></main>
+<script>
+// duomenys imami tiesiai iš GitHub saugyklos (visada naujausi, net jei GitHub Pages neatsinaujino); nepavykus – iš puslapio
+const RAW = "https://raw.githubusercontent.com/Naujokas0407/draftlive/main/";
+async function dfetch(u, o) { if (u.startsWith("data/")) { try { const r = await fetch(RAW + u, o); if (r.ok) return r; } catch (e) {} } return fetch(u, o); }
+
+const TZ = "Europe/Vilnius";
+const EL = "https://live.euroleague.net/api", SEASON = "E2026";
+const SLUG = new URLSearchParams(location.search).get("l") || "bn";
+let D = null, CUR = null, viewR = null, activeTab = "fantasy", filter = "all", liveAt = null;
+const ARCH = {};
+
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num = n => { const x = Math.round(n * 100) / 100; return String(x).replace("-", "−"); };
+const mmss = sec => { const m = Math.floor(sec / 60), s = Math.round(sec % 60); return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); };
+const fmt = (iso, o) => new Intl.DateTimeFormat("lt-LT", { ...o, timeZone: TZ }).format(new Date(iso));
+const when = iso => { if (!iso) return ""; const d = fmt(iso, { weekday: "short" }); return d.charAt(0).toUpperCase() + d.slice(1).replace(".", "") + " " + fmt(iso, { hour: "2-digit", minute: "2-digit" }); };
+const hhmm = iso => iso ? fmt(iso, { hour: "2-digit", minute: "2-digit" }) : "";
+const tv = c => (D.tv && D.tv[c]) || c;
+const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/đ/g, "d").toLowerCase().replace(/[^a-z ]/g, " ").replace(/\b(jr|sr|ii|iii|iv)\b/g, " ").replace(/\s+/g, " ").trim();
+const title = s => s.toLowerCase().replace(/(^|[\s\-'.])([a-zÀ-ɏ])/g, (m, a, b) => a + b.toUpperCase());
+
+const LABELS = ["MIN","PTS","2P","3P","FT","OR","DR","REB","AST","STL","BLK","BA","TO","PF","FD","PIR"];
+const KEY = [0, 1, 7, 8, 15];
+const SC = i => KEY.includes(i) ? "sc" : "sc d";
+const STAT_H = LABELS.map((l, i) => `<th class="${SC(i)}">${l}</th>`).join("");
+// st: [sek, pts, 2m, 2a, 3m, 3a, ftm, fta, or, dr, reb, ast, stl, blk, ba, to, pf, fd, pir]
+const statVals = st => [mmss(st[0]), st[1], `${st[2]}-${st[3]}`, `${st[4]}-${st[5]}`, `${st[6]}-${st[7]}`, st[8], st[9], st[10], st[11], st[12], st[13], st[14], st[15], st[16], st[17], num(st[18])];
+const tds = vals => vals.map((v, i) => `<td class="${SC(i)}">${v}</td>`).join("");
+const statCells = st => tds(statVals(st));
+const brief = st => st ? `${mmss(st[0])} · ${st[1]} tšk · ${st[10]} atk · ${st[11]} rp · PIR ${num(st[18])}` : "";
+const ml = parts => { const s = parts.filter(Boolean).join(" · "); return s ? `<div class="ml">${s}</div>` : ""; };
+
+function gameOf(id) { return D.games.find(g => g.id === id); }
+function clockLabel(g) { const q = String(g.q || "").trim(); const c = String(g.clock || "").trim(); return (q ? (/^\d$/.test(q) ? q + " k." : q) : "") + (c && c !== "00:00" ? " " + c : ""); }
+function gameLabel(p) {
+  const g = gameOf(p.game); if (!g) return "";
+  const home = g.h === p.club; const opp = home ? g.a : g.h;
+  const extra = g.status === "scheduled" ? `<b>${hhmm(g.start)}</b>` : g.status === "live" ? `<b class="lv">LIVE</b>` : "";
+  const d = gameDay(g);
+  return `${d ? `<span class="dd${d === 2 ? " d2x" : ""}" title="${d}-oji turo diena">D${d}</span> ` : ""}${home ? "vs" : "@"} ${esc(tv(opp))}${extra}`;
+}
+// kurią turo dieną (D1, D2…) vyksta rungtynės – pagal datą Vilniaus laiku
+function gameDay(g) {
+  const f = x => new Date(x).toLocaleDateString("lt-LT", { timeZone: "Europe/Vilnius" });
+  if (!D || !D.games || !g || !g.start) return 0;
+  const days = [...new Set(D.games.filter(x => x.start).map(x => f(x.start)))].sort((a, b) => a.localeCompare(b));
+  return days.length > 1 ? days.indexOf(f(g.start)) + 1 : 0;
+}
+// BN kortelės (wildcards): 🃏 ×3 – kapitonas ×3, 🃏 Suolas – suolo žaidėjai ×1
+const WCL = { triple_points_captain: ["×3", "Triguba kapitono kortelė – kapitono taškai ×3"], boost_bench: ["Suolas", "Suolo kortelė – visi suolo žaidėjai gauna pilnus taškus (×1)"] };
+const wcChip = t => t && t.wc && WCL[t.wc] ? ` <span class="wcc" title="${WCL[t.wc][1]}">🃏 ${WCL[t.wc][0]}</span>` : "";
+const teamOfP = p => (D.teams || []).find(t => t.players.includes(p));
+function slotChip(card, mini) {
+  const [k, n] = card.split("-"); const st = mini ? ' style="margin:0"' : "";
+  if (k === "i") return `<span class="pos out"${st}>Out</span>`;
+  if (k === "b") return `<span class="pos o"${st}>${n === "1" ? "6th" : "B" + n}</span>`;
+  return `<span class="pos"${st}>${k.toUpperCase()}</span>`;
+}
+function ownerChip(p) {
+  if (p.owner == null) return `<span class="fa">Laisvas</span>`;
+  return `<span class="own"><span class="tm">${esc(D.teams[p.owner].title)}</span>${p.cap ? '<span class="cap" style="margin:0">C</span>' : ""}${p.card ? slotChip(p.card, true) : ""}</span>`;
+}
+function playerState(p) {
+  const g = gameOf(p.game);
+  if (!g) return "none";
+  if (g.status === "scheduled") return "toplay";
+  if (g.status === "live") return "playing";
+  return "played";
+}
+const liveN = t => t ? t.players.filter(p => p.mult > 0 && playerState(p) === "playing").length : 0;
+const mvArrow = d => d > 0 ? `<span class="mv up" title="Pakilo ${d} vt.">▲${d}</span>` : d < 0 ? `<span class="mv dn" title="Nukrito ${-d} vt.">▼${-d}</span>` : "";
+const LVB = n => n ? `<span class="lvb" title="Žaidžia dabar: ${n}"><i></i>LIVE</span>` : "";
+const nameMark = p => p.id ? `<a class="pn" data-pid="${esc(p.id)}" role="button" tabindex="0">${esc(p.name)}${p.s ? "*" : ""}</a>` : `${esc(p.name)}${p.s ? "*" : ""}`;
+
+// ---- Preliminarūs fantasy taškai pagal Eurolygos statistiką (kol BasketNews paskelbia oficialius) ----
+function estFp(p) {
+  // BN formulė (patikrinta su 948 iš 952 oficialių 1–4 turų rezultatų): pergalė +1,5, pralaimėjimas −1,5, 5 pražangos −5
+  if (!p.st) return null;
+  const [sec, pts, m2, a2, m3, a3, ftm, fta, orb, drb, reb, ast, stl, blk, ba, to, pf, fd] = p.st;
+  const dd = [pts, reb, ast, stl, blk].filter(x => x >= 10).length;
+  const g = gameOf(p.game); let wl = 0;
+  // gyvai – pagal einamą rezultatą (kas tuo metu pirmauja), po rungtynių – pagal galutinį
+  if (g && (g.status === "final" || g.status === "live") && g.hs != null && g.as != null && g.hs !== g.as) { const home = g.h === p.club; wl = (home ? g.hs > g.as : g.as > g.hs) ? 1.5 : -1.5; }
+  const v = pts - (a2 - m2) - (a3 - m3) - (fta - ftm) + 1.5 * orb + drb + 1.5 * ast + 1.5 * stl + blk - 0.5 * ba - 1.5 * to + fd + (dd >= 2 ? 10 : 0) + (pf >= 5 ? -5 : 0) + wl;
+  return Math.round(v * 4) / 4;
+}
+function applyEst() {
+  if (!D || viewR != null) return;
+  D.teams.forEach(t => {
+    let ch = false;
+    t.players.forEach(p => { if ((p.fp == null || p.est) && p.st) { p.fp = estFp(p); p.est = true; p.total = Math.round(p.fp * p.mult * 100) / 100; ch = true; } });
+    if (ch) t.total = Math.round(t.players.reduce((a, p) => a + (p.fp ?? 0) * p.mult, 0) * 100) / 100;
+  });
+  (D.pool || []).forEach(p => { if ((p.fp == null || p.est) && p.st) { p.fp = estFp(p); p.est = true; } });
+  const byId = {}; (D.pool || []).forEach(p => { if (p.id) byId[p.id] = p; });
+  (D.fa || []).forEach(p => { const q = byId[p.id]; if (q && q.fp != null && (p.fp == null || p.est)) { p.fp = q.fp; p.est = !!q.est; } });
+}
+// komandos turo taškai: turui pasibaigus – oficialūs BN, kol vyksta – gyvi
+const rptsOf = t => (D && D.games && D.games.length && D.games.every(g => g.status === "final")) ? (t.official ?? t.total) : t.total;
+const fpTxt = p => p.fp == null ? "–" : (p.est ? "~" : "") + num(p.fp);
+
+function render() {
+  applyEst();
+  const isMe = t => !!myTeam() && t.title.trim() === myTeam().trim();
+  renderMyBar();
+  document.getElementById("lgTitle").textContent = D.title || "Lyga";
+  document.title = (D.title || "Lyga") + " · draftlive";
+  const done = D.games.filter(g => g.status === "final").length;
+  const live = D.games.some(g => g.status === "live");
+  document.getElementById("roundLabel").textContent = D.round + " turas";
+  const curR = CUR ? CUR.round : D.round;
+  document.getElementById("prevR").disabled = D.round <= 1;
+  document.getElementById("nextR").disabled = D.round >= curR;
+  document.getElementById("archive").hidden = viewR == null;
+  if (viewR != null) document.getElementById("archiveText").textContent = `Žiūrite ${D.round} turo istoriją (galutiniai rezultatai)`;
+  document.getElementById("playedBadge").textContent = `${done}/${D.games.length} sužaista`;
+  document.getElementById("liveTag").hidden = !live;
+  const upd = [];
+  if (liveAt) upd.push("Eurolyga " + fmt(liveAt, { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+  if (D.updated) upd.push("fantasy taškai " + fmt(D.updated, { hour: "2-digit", minute: "2-digit" }));
+  document.getElementById("updated").textContent = upd.length ? "Atnaujinta: " + upd.join(" · ") : "";
+
+  document.getElementById("games").innerHTML = D.games.map(g => {
+    if (g.status === "scheduled") return `<div class="gc sched"><div class="r"><span>${esc(tv(g.h))}</span></div><div class="r"><span>${esc(tv(g.a))}</span></div><div class="s">${when(g.start)}</div></div>`;
+    const lv = g.status === "live";
+    return `<div class="gc ${lv ? "lvg" : ""}"><div class="r ${!lv && g.hs > g.as ? "w" : ""}"><span>${esc(tv(g.h))}</span><span>${g.hs}</span></div><div class="r ${!lv && g.as > g.hs ? "w" : ""}"><span>${esc(tv(g.a))}</span><span>${g.as}</span></div><div class="s">${lv ? '<span class="dotl"></span>' + (clockLabel(g) || "Vyksta") : "Baigtos"}</div></div>`;
+  }).join("");
+
+  const hist = D.history || {};
+  const multiRound = Object.keys(hist).length > 1;
+  const season = t => Object.entries(hist).reduce((s, [r, m]) => s + (Number(r) === D.round ? rptsOf(t) : (m[t.title] || 0)), 0) || rptsOf(t);
+  const order = D.teams.map((t, i) => i).sort((a, b) => season(D.teams[b]) - season(D.teams[a]) || D.teams[b].total - D.teams[a].total);
+  const lead = season(D.teams[order[0]]);
+  // vieta sezono lentelėje prieš šį turą – rodyklėms (▲/▼)
+  const roundStarted = D.games.some(g => g.status !== "scheduled");
+  const prevSeason = t => season(t) - t.total;
+  const beforeIx = D.teams.map((t, i) => i).sort((a, b) => prevSeason(D.teams[b]) - prevSeason(D.teams[a]));
+  const beforeRank = {}; beforeIx.forEach((i, k) => beforeRank[i] = k);
+  const showMv = multiRound && roundStarted;
+
+  const showProj = !roundDone() && D.teams.some(t => projection(t).left > 0 && t.players.some(p => p.avg != null));
+  let html = D.format === "h2h" ? h2hHtml(isMe) : `<div class="card"><div class="x"><table class="stand"><thead><tr><th class="l">#</th><th class="l">Komanda</th><th>${multiRound ? "Turas" : "Taškai"}</th>${multiRound ? "<th>Sezonas</th>" : ""}<th class="bhc">Atsilieka</th>${showProj ? `<th class="hide-s">Prognozė</th>` : ""}<th>Sužaidė</th><th class="hide-s">Žaidžia</th><th>Liko</th></tr></thead><tbody>` +
+    order.map((i, k) => {
+      const t = D.teams[i]; const counted = t.players.filter(p => p.mult > 0);
+      const c = s => counted.filter(p => playerState(p) === s).length;
+      return `<tr class="${isMe(t) ? "me" : ""}" data-jump="team-${i}"><td class="l rk">${k + 1}${showMv ? mvArrow(beforeRank[i] - k) : ""}</td><td class="l"><span data-team="${esc(t.title)}">${esc(t.title)}</span>${wcChip(t)}</td><td class="pts">${num(rptsOf(t))}${LVB(liveN(t))}</td>${multiRound ? `<td class="pts">${num(season(t))}</td>` : ""}<td class="bh bhc">${lead - season(t) > 0 ? "−" + num(lead - season(t)) : ""}</td>${showProj ? `<td class="hide-s">~${num(projection(t).proj)}</td>` : ""}<td>${c("played")}</td><td class="hide-s">${c("playing") || ""}</td><td>${c("toplay")}</td></tr>`;
+    }).join("") + `</tbody></table></div></div>`;
+  html += progressShell();
+
+  const rank = c => ({ c: 0, f: 1, g: 2, b: 3, i: 4 })[c.split("-")[0]] * 10 + +c.split("-")[1];
+  html = myCard() + html;
+  // kortelių tvarka: H2H – poromis (mano pora pirma: mano komanda, iškart po jos – varžovas); kitur – mano komanda pirma
+  let cardOrder = [...order].sort((a, b) => isMe(D.teams[b]) - isMe(D.teams[a]));
+  if (D.format === "h2h" && D.matchups && D.matchups.length) {
+    const ix = title => D.teams.findIndex(t => t.title === title);
+    const pairs = D.matchups.map(m => { const a = ix(m.a), b = ix(m.b); return isMe(D.teams[b]) ? [b, a] : [a, b]; }).filter(p => p[0] >= 0 && p[1] >= 0);
+    pairs.sort((p, q) => (isMe(D.teams[q[0]]) ? 1 : 0) - (isMe(D.teams[p[0]]) ? 1 : 0));
+    const seen = new Set(), seq = [];
+    pairs.forEach(p => p.forEach(i => { if (!seen.has(i)) { seen.add(i); seq.push(i); } }));
+    order.forEach(i => { if (!seen.has(i)) seq.push(i); });
+    cardOrder = seq;
+  }
+  cardOrder.forEach(i => {
+    const t = D.teams[i]; const ps = [...t.players].sort((a, b) => rank(a.card) - rank(b.card));
+    const counted = ps.filter(p => p.mult > 0 && p.st);
+    const sum = k => counted.reduce((s, p) => s + p.st[k], 0);
+    const rows = ps.map(p => {
+      const state = playerState(p);
+      const sep = p.card === "b-1" || p.card === "i-1";
+      const fpCell = fpTxt(p);
+      let tail;
+      if (p.st) tail = statCells(p.st);
+      else if (state === "played" || p.dnp) tail = `<td class="l fa sc" colspan="16">DNP</td>`;
+      else tail = `<td class="sc" colspan="16"></td>`;
+      const ptsCell = (state === "toplay" && p.fp == null) ? "" : num(p.total);
+      return `<tr class="${p.card.startsWith("i") ? "dim" : ""} ${sep ? "sep" : ""} ${p.oc ? "onc" : ""}"><td class="l pl">${slotChip(p.card)}<span class="nm">${nameMark(p)}</span>${p.cap ? (p.mult === 3 ? '<span class="cap cap3" title="Triguba kapitono kortelė – taškai ×3">C×3</span>' : '<span class="cap" title="Kapitonas ×2">C</span>') : ""}${/^b-[2-9]/.test(p.card) && p.mult === 1 ? '<span class="wcb" title="Suolo kortelė – pilni taškai (×1)">🃏</span>' : ""}${hBadge(p)}${ml([gameLabel(p), p.fp == null ? "" : "FP " + fpCell + " ×" + p.mult, p.st ? brief(p.st) : ((state === "played" || p.dnp) ? "DNP" : "")])}</td><td class="fp">${fpCell}</td><td class="mx">×${p.mult}</td><td class="pt">${ptsCell}</td><td class="gm l">${gameLabel(p)}</td>${tail}</tr>`;
+    }).join("");
+    const tot = counted.length ? `<tr class="tot"><td class="l">Iš viso</td><td class="fp"></td><td class="mx"></td><td class="pt">${num(t.total)}</td><td class="gm"></td>` + tds([Math.round(sum(0) / 60), sum(1), `${sum(2)}-${sum(3)}`, `${sum(4)}-${sum(5)}`, `${sum(6)}-${sum(7)}`, sum(8), sum(9), sum(10), sum(11), sum(12), sum(13), sum(14), sum(15), sum(16), sum(17), num(sum(18))]) + `</tr>` : "";
+    html += `<div class="card ${isMe(t) ? "me" : ""}" id="team-${i}"><div class="team-h"><div><div class="n"><span data-team="${esc(t.title)}">${esc(t.title)}</span>${wcChip(t)}</div><div class="tsub">${teamSub(t)}</div></div><div class="t">${LVB(liveN(t))} ${num(t.official ?? t.total)}</div></div><div class="x"><table class="box"><thead><tr><th class="l">Žaidėjas</th><th class="fp">FP</th><th class="mx">×</th><th>Tšk</th><th class="l gm">Rungtynės</th>${STAT_H}</tr></thead><tbody>${rows}${tot}</tbody></table></div></div>`;
+  });
+  document.getElementById("fantasy").innerHTML = html;
+  bindProgress();
+  document.querySelectorAll("[data-jump]").forEach(tr => tr.addEventListener("click", () => document.getElementById(tr.dataset.jump).scrollIntoView({ behavior: "smooth", block: "start" })));
+
+  const started = D.games.filter(g => g.status !== "scheduled"), sched = D.games.filter(g => g.status === "scheduled");
+  let el = started.length ? `<div class="sub">Vyksta ir baigtos · ${started.length}</div>` : `<div class="sub">Šio turo rungtynės dar neprasidėjo</div>`;
+  started.forEach(g => {
+    const clubTable = club => {
+      const rows = D.pool.filter(p => p.game === g.id && p.club === club).sort((a, b) => b.st[18] - a.st[18])
+        .map(p => `<tr class="${p.owner == null ? "dim" : ""} ${p.oc ? "onc" : ""}"><td class="l pl"><span class="nm">${nameMark(p)}</span>${hBadge(p)}${ml([p.fp == null ? "" : "FP " + fpTxt(p), brief(p.st)])}</td><td class="pt">${fpTxt(p)}</td>${statCells(p.st)}<td>${ownerChip(p)}</td></tr>`).join("");
+      return `<div class="club">${esc(tv(club))}</div><div class="x"><table class="box"><thead><tr><th class="l">Žaidėjas</th><th>FP</th>${STAT_H}<th>Savininkas</th></tr></thead><tbody>${rows || `<tr><td class="l fa" colspan="19">Statistikos dar nėra</td></tr>`}</tbody></table></div>`;
+    };
+    el += `<div class="card"><div class="gh"><div class="sc">${esc(tv(g.h))} ${g.hs}<i>–</i>${g.as} ${esc(tv(g.a))}</div><span class="pill ${g.status === "live" ? "pl-live" : ""}">${g.status === "live" ? (clockLabel(g) || "Vyksta") : "Baigtos"}</span></div>${clubTable(g.h)}${clubTable(g.a)}</div>`;
+  });
+  if (sched.length) el += `<div class="sub">Suplanuotos · ${sched.length}</div><div class="card sched-list">` + sched.map(g => `<div><span>${esc(tv(g.h))} – ${esc(tv(g.a))}</span><span class="sub">${when(g.start)}</span></div>`).join("") + `</div>`;
+  document.getElementById("el").innerHTML = el + injByClub();
+
+  renderSeason();
+  renderReporter();
+  renderTx();
+  if (activeTab === "trade" && !document.getElementById("trade").contains(document.activeElement)) renderTrade();
+}
+
+const srvDone = () => D._srvDone !== false;
+const tot = title => { const t = D.teams.find(x => x.title === title); return t ? (t.official ?? t.total) : 0; };
+function h2hHtml(isMe) {
+  const st = {}; D.teams.forEach(t => st[t.title] = { w: 0, l: 0, d: 0, pf: 0 });
+  const add = (a, b, as, bs) => { if (!st[a] || !st[b]) return; st[a].pf += as; st[b].pf += bs;
+    if (as > bs) { st[a].w++; st[b].l++; } else if (bs > as) { st[b].w++; st[a].l++; } else { st[a].d++; st[b].d++; } };
+  (D.results || []).forEach(m => add(m.a, m.b, m.as, m.bs));
+  const done = D.games.length > 0 && D.games.every(g => g.status === "final");
+  const ms = (D.matchups || []).map(m => { const off = done && srvDone() && (m.as > 0 || m.bs > 0); return { ...m, sa: off ? m.as : tot(m.a), sb: off ? m.bs : tot(m.b) }; });
+  // vieta lentelėje prieš šį turą – rodyklėms (▲/▼)
+  const pts = x => x.w + x.d / 2;
+  const before = D.teams.map(t => t.title).sort((a, b) => pts(st[b]) - pts(st[a]) || st[b].pf - st[a].pf);
+  const beforeRank = {}; before.forEach((t, k) => beforeRank[t] = k);
+  // live: šio turo poros įskaičiuojamos į lentelę jau rungtynėms vykstant (kas šiuo metu pirmauja – tas laimi)
+  const started = D.games.some(g => g.status !== "scheduled");
+  const liveTbl = !done && started;
+  if (done) ms.forEach(m => add(m.a, m.b, m.sa, m.sb));
+  else if (started) ms.forEach(m => { if (m.sa > 0 || m.sb > 0) add(m.a, m.b, m.sa, m.sb); });
+  const idx = title => D.teams.findIndex(t => t.title === title);
+  ms.sort((x, y) => (isMe({ title: y.a }) || isMe({ title: y.b })) - (isMe({ title: x.a }) || isMe({ title: x.b })));
+  const cards = ms.map(m => {
+    const me = isMe({ title: m.a }) || isMe({ title: m.b });
+    const lead = m.sa === m.sb ? 0 : m.sa > m.sb ? 1 : 2;
+    const la = done ? 0 : liveN(D.teams[idx(m.a)]), lb = done ? 0 : liveN(D.teams[idx(m.b)]);
+    const anyLive = D.games.some(g => g.status === "live");
+    const TA = D.teams[idx(m.a)], TB = D.teams[idx(m.b)], pa = TA ? projection(TA) : null, pb = TB ? projection(TB) : null;
+    const HR = h2hRecord(m.a, m.b, D.round);
+    const hrLine = HR.n ? `<div class="mpr">Tarpusavyje iki šiol: <b>${HR.wa}–${HR.wb}${HR.dr ? "–" + HR.dr : ""}</b> · paskutinė ${HR.last.r} ture ${num(HR.last.a === m.a ? HR.last.as : HR.last.bs)}:${num(HR.last.a === m.a ? HR.last.bs : HR.last.as)}</div>` : `<div class="mpr">Pirmoji šių komandų dvikova</div>`;
+    return `<div class="mu ${me ? "me" : ""}"><div class="mr ${lead === 1 ? "w" : ""}" data-jump="team-${idx(m.a)}"><span>${esc(m.a)}</span><b>${LVB(la)} ${num(m.sa)}</b></div><div class="mr ${lead === 2 ? "w" : ""}" data-jump="team-${idx(m.b)}"><span>${esc(m.b)}</span><b>${LVB(lb)} ${num(m.sb)}</b></div>${hrLine}${pa && pb && !done && (pa.left + pb.left) ? `<div class="mpr">Prognozė <b>${num(pa.proj)} : ${num(pb.proj)}</b> · dar žais ${pa.left} ir ${pb.left}</div>` : ""}<div class="mst ${!done && anyLive ? "on" : ""}">${done ? "Baigta" : anyLive ? '<span class="dotl"></span>Rungtynės vyksta dabar · taškai gyvai' : D.games.some(g => g.status !== "scheduled") ? "Turas tęsiasi" : "Dar neprasidėjo"}</div></div>`;
+  }).join("");
+  const order = D.teams.map((t, i) => i).sort((a, b) => { const A = st[D.teams[a].title], B = st[D.teams[b].title]; return (B.w + B.d / 2) - (A.w + A.d / 2) || B.pf - A.pf || tot(D.teams[b].title) - tot(D.teams[a].title); });
+  const hasDraw = Object.values(st).some(x => x.d);
+  const table = `<div class="card"><div class="x"><table class="stand"><thead><tr><th class="l">#</th><th class="l">Komanda</th><th>P</th><th>Pr</th>${hasDraw ? "<th>L</th>" : ""}<th title="Visų sezono turų taškų suma">Taškai</th><th>Šio turo</th><th>Liko</th></tr></thead><tbody>` +
+    order.map((i, k) => { const t = D.teams[i], s = st[t.title]; const left = t.players.filter(p => p.mult > 0 && playerState(p) === "toplay").length;
+      return `<tr class="${isMe(t) ? "me" : ""}" data-jump="team-${i}"><td class="l rk">${k + 1}${started && (D.results || []).length ? mvArrow(beforeRank[t.title] - k) : ""}</td><td class="l"><span data-team="${esc(t.title)}">${esc(t.title)}</span>${wcChip(t)}</td><td class="pts">${s.w}</td><td>${s.l}</td>${hasDraw ? `<td>${s.d}</td>` : ""}<td>${num(s.pf)}</td><td>${num(t.official ?? t.total)}${LVB(liveN(t))}</td><td>${left}</td></tr>`; }).join("") +
+    `</tbody></table></div></div>`;
+  return `<div class="sub">${D.round} turo poros</div><div class="mus">${cards}</div><div class="sub">Lentelė (pergalės / pralaimėjimai)${liveTbl ? ' · <span class="lvt"><i></i>live – su šio turo laikinais rezultatais</span>' : ""}</div>` + table;
+}
+
+// ---- Žaidėjų tendencijos: paskutinių 3 sužaistų turų vidurkis prieš sezono vidurkį ----
+let STH = null;
+async function loadSth() { if (STH) return STH; try { const r = await dfetch("data/stat-hist.json?t=" + Date.now(), { cache: "no-store" }); STH = r.ok ? await r.json() : {}; } catch (e) { STH = {}; } return STH; }
+const TRD = [["min", "Min", 3], ["fp", "FP", 3], ["pts", "TŠK", 2], ["reb", "ATK", 1.5], ["ast", "RP", 1], ["pir", "PIR", 3]];
+function trendOf(id) {
+  if (!id || !STH) return null;
+  const rs = [...new Set([...Object.keys(STH), ...Object.keys(FPH || {})])].map(Number).filter(r => r < D.round || roundDone()).sort((a, b) => a - b);
+  const rows = rs.map(r => { const s = STH[r] && STH[r][id], fp = FPH && FPH[r] ? FPH[r][id] : undefined; if (!s && fp == null) return null;
+    return { r, min: s ? s[0] / 60 : null, pts: s ? s[1] : null, reb: s ? s[2] : null, ast: s ? s[3] : null, pir: s ? s[6] : null, fp: fp ?? null }; }).filter(Boolean);
+  // einamas (nebaigtas) turas į 🔥 / 🧊 skaičiavimą neįtraukiamas
+  if (rows.length < 4) return null;
+  const avg = (arr, k) => { const v = arr.map(x => x[k]).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const rec = rows.slice(-3), out = { n: 3, rows };
+  TRD.forEach(([k]) => { const a = avg(rows, k), l = avg(rec, k); out[k] = a == null || l == null ? null : { all: a, last: l, d: l - a }; });
+  return out;
+}
+// tendencijų ženkliukai – tik Bėdų turgui ir Lupikai
+const TREND_ON = SLUG === "n47" || SLUG === "n7";
+const r1 = x => num(Math.round(x * 10) / 10);
+// pokytis reikšmingas, jei viršija absoliučią ribą ir 20 % ankstesnio vidurkio
+const sig = (x, th) => x && Math.abs(x.d) >= Math.max(th, 0.2 * Math.abs(x.all));
+// 🔥 – visos 3 paskutinės sužaistos rungtynės iš eilės virš sezono vidurkio, 🧊 – visos 3 po juo
+const form3 = T => { const v = T.rows.slice(-3).map(x => x.fp), a = T.fp && T.fp.all; if (v.length < 3 || v.some(x => x == null) || a == null) return 0; return v.every(x => x > a) ? 1 : v.every(x => x < a) ? -1 : 0; };
+function trendTable(id) {
+  if (!TREND_ON) return "";
+  const T = trendOf(id); if (!T || !T.fp) return "";
+  const fm = form3(T), last = T.rows.slice(-3).map(x => x.fp == null ? "–" : num(x.fp)).join(", ");
+  return `<div class="pm-tr">Paskutinės 3 rungtynės: <b>${last}</b> FP, sezono vidurkis <b>${r1(T.fp.all)}</b> → ${fm > 0 ? '<span class="tbg hot">🔥 Burn</span> visos 3 virš vidurkio' : fm < 0 ? '<span class="tbg ice">🧊 Ice</span> visos 3 po vidurkiu' : "ženkliuko nėra (ne visos 3 rungtynės į vieną pusę)"}</div>`;
+}
+// lentelės langelio rodyklė (Vid. FP, Min.)
+function trendMark(id, k) {
+  if (!TREND_ON) return "";
+  const T = trendOf(id); if (!T || !T[k]) return ""; const th = (TRD.find(x => x[0] === k) || [])[2] || 2; if (!sig(T[k], th)) return "";
+  const up = T[k].d > 0; return ` <span class="${up ? "tup" : "tdn"} tm" title="paskutinės 3 rungtynės ${r1(T[k].last)} vs sezono ${r1(T[k].all)}">${up ? "▲" : "▼"}</span>`;
+}
+function trendChips(id) {
+  if (!TREND_ON) return "";
+  const T = trendOf(id); if (!T) return "";
+  const per = "paskutinių 3 rungtynių vidurkis vs sezono";
+  const chips = TRD.map(([k, lab, th]) => { const x = T[k]; if (!sig(x, th)) return ""; const up = x.d > 0;
+    return `<span class="tch ${up ? "tup" : "tdn"}" title="${lab}: ${per} – ${r1(x.last)} vs ${r1(x.all)}">${lab} ${up ? "▲" : "▼"}${r1(Math.abs(x.d))}</span>`; }).join("");
+  // 🔥 / 🧊: paskutinių 3 rungtynių FP vidurkis bent 2 FP ir 20 % aukščiau / žemiau sezono vidurkio
+  const F = T.fp; let badge = "";
+  const fm = form3(T);
+  if (fm) { const info = `paskutinės 3 rungtynės ${T.rows.slice(-3).map(x => num(x.fp)).join(", ")} – visos ${fm > 0 ? "virš" : "po"} sezono vidurkio ${r1(F.all)}`;
+    badge = fm > 0 ? `<span class="tbg hot" title="Kyla – ${info}">🔥 Burn</span>` : `<span class="tbg ice" title="Krenta – ${info}">🧊 Ice</span>`; }
+  return chips || badge ? `<div class="tchs">${badge}${chips}</div>` : "";
+}
+let posF = "all", sortK = null, sortD = -1, showN = 60;
+const moreBtn = n => n > showN ? `<div style="padding:10px 16px"><button type="button" class="lnk" id="plMore">Rodyti daugiau (${n - showN} liko)</button></div>` : "";
+const posName = { G: "Gynėjas", F: "Puolėjas", C: "Centras" };
+const posChip = p => p.pos ? `<span class="pp p${esc(p.pos)}" title="${posName[p.pos] || ""}">${esc(p.pos)}</span>` : `<span class="pp">–</span>`;
+const minTxt = s => s == null ? "–" : String(Math.round(s / 60));
+function sortHead(k, label, cls) { const on = (sortK || defK()) === k; return `<th class="${cls || ""} so${on ? " on" : ""}" data-k="${k}" aria-sort="${on ? (sortD < 0 ? "descending" : "ascending") : "none"}">${label}${on ? (sortD < 0 ? " ↓" : " ↑") : ""}</th>`; }
+function playersBar(title) {
+  return `<div class="ph"><div class="h">${title}</div><div class="seg" role="group" aria-label="Filtras">
+    <button aria-pressed="${filter === "all"}" data-f="all">Visi</button><button aria-pressed="${filter === "owned"}" data-f="owned">Užimti</button><button aria-pressed="${filter === "free"}" data-f="free">Laisvi</button></div></div>
+    <div class="ph pf"><div class="seg" role="group" aria-label="Pozicija">${[["all", "Visos pozicijos"], ["G", "Gynėjai"], ["F", "Puolėjai"], ["C", "Centrai"]].map(([k, l]) => `<button aria-pressed="${posF === k}" data-p="${k}">${l}</button>`).join("")}</div>
+    <div class="seg" role="group" aria-label="Rikiavimas"><span class="segl">Rikiuoti:</span>${sortOpts.map(([k, l]) => `<button aria-pressed="${(sortK || defK()) === k}" data-s="${k}">${l}</button>`).join("")}</div></div>`;
+}
+const defK = () => filter === "free" ? "avg" : "fp";
+const sortOpts = [["fp", "Turo taškai"], ["avg", "Vidurkis"], ["min", "Minutės"], ["pos", "Pozicija"]];
+function bindPlayers() {
+  document.querySelectorAll("#players .seg button[data-f]").forEach(b => b.addEventListener("click", () => { filter = b.dataset.f; sortK = null; sortD = -1; renderPlayers(); }));
+  document.querySelectorAll("#players .seg button[data-p]").forEach(b => b.addEventListener("click", () => { posF = b.dataset.p; renderPlayers(); }));
+  document.querySelectorAll("#players .seg button[data-s]").forEach(b => b.addEventListener("click", () => sortClick(b.dataset.s)));
+  const mb = document.getElementById("plMore"); if (mb) mb.addEventListener("click", () => { showN += 60; renderPlayers(); });
+  document.querySelectorAll("#players th[data-k]").forEach(h => h.addEventListener("click", () => sortClick(h.dataset.k)));
+}
+const POS_ORD = { G: 1, F: 2, C: 3 };
+function sortClick(k) { if (sortK === k) sortD = -sortD; else sortD = k === "pos" ? 1 : -1; sortK = k; renderPlayers(); }
+function sortList(list, def) {
+  const k = sortK; if (!k) return list.sort(def);
+  const v = p => k === "pos" ? (POS_ORD[p.pos] || 9) : p[k];
+  return list.sort((a, b) => { const x = v(a), y = v(b); if (x == null && y == null) return def(a, b); if (x == null) return 1; if (y == null) return -1; return (sortD < 0 ? y - x : x - y) || def(a, b); });
+}
+function renderPlayers() {
+  if (!STH) { loadSth().then(() => renderPlayers()); }
+  if (!FPH) { loadFph().then(() => renderPlayers()); }
+  const byPos = p => posF === "all" || p.pos === posF;
+  if (filter === "free" && D.fa) {
+    const list = sortList(D.fa.filter(byPos), (a, b) => (b.avg ?? b.fp ?? -99) - (a.avg ?? a.fp ?? -99));
+    const shown = list.slice(0, showN);
+    const pById = {}; (D.pool || []).forEach(q => { if (q.id) pById[q.id] = q; });
+    const stOf = p => { const q = pById[p.id]; return q && q.st ? q.st : null; };
+    document.getElementById("players").innerHTML = `<div class="card">${playersBar("Geriausi laisvi žaidėjai")}
+    <div class="x"><table class="box"><thead><tr><th class="l">#</th><th class="l">Žaidėjas</th>${sortHead("pos", "Poz.")}${sortHead("avg", "Vid. FP")}${sortHead("min", "Min.")}${sortHead("gp", "Turų", "hide-s")}${sortHead("last", "Praeitas turas", "bhc")}${sortHead("fp", "Šis turas")}${STAT_H}</tr></thead><tbody>` +
+      (shown.map((p, i) => `<tr><td class="l rk2">${i + 1}</td><td class="l pl"><span class="nm">${nameMark(p)}</span> <span class="fa">${esc(tv(p.club))}</span>${hBadge(p)}${trendChips(p.id)}</td><td>${posChip(p)}</td><td class="pt">${p.avg == null ? "–" : num(p.avg)}${trendMark(p.id, "fp")}</td><td>${minTxt(p.min)}${trendMark(p.id, "min")}</td><td class="hide-s">${p.gp || 0}</td><td class="bhc">${p.last == null ? "–" : num(p.last)}</td><td>${fpTxt(p)}</td>${stOf(p) ? statCells(stOf(p)) : `<td class="sc" colspan="16"></td>`}</tr>`).join("") || `<tr><td class="l fa" colspan="24">Duomenų nėra</td></tr>`) +
+      `</tbody></table></div>${moreBtn(list.length)}<p class="foot" style="padding:0 16px 14px;margin:0">Žaidėjai, kurių neturi nė viena šios lygos komanda. ${TREND_ON ? `🔥 Burn – visos 3 paskutinės sužaistos rungtynės iš eilės virš sezono FP vidurkio, 🧊 Ice – visos 3 po juo. Žalia ▲ / raudona ▼ – tas pats palyginimas minutėms, taškams, atkovotiems, rezultatyviems perdavimams ir PIR. Paspaudus žaidėją – grafikas: žalias stulpelis – turas virš sezono vidurkio, raudonas – po juo. ` : ""}„Min.“ – vidutinis žaidimo laikas per rungtynes (minutėmis) baigtuose turuose; MIN, PTS ir kiti – šio turo statistika. Spausk stulpelio pavadinimą, kad surikiuotum.</p></div>`;
+    bindPlayers();
+    return;
+  }
+  const inPool = new Set(D.pool.map(p => p.id).filter(Boolean));
+  const extra = [];
+  D.teams.forEach((t, ti) => t.players.forEach(p => { if (!inPool.has(p.id)) extra.push({ ...p, owner: ti, st: null }); }));
+  if (filter === "all") (D.fa || []).forEach(p => { if (!inPool.has(p.id)) extra.push({ ...p, owner: null, st: null, game: (D.games.find(g => g.h === p.club || g.a === p.club) || {}).id }); });
+  const merged = [...D.pool, ...extra];
+  const full = sortList(merged.filter(p => (filter === "all" || (filter === "owned" ? p.owner != null : p.owner == null)) && byPos(p)), (a, b) => (b.fp ?? -99) - (a.fp ?? -99) || (b.st ? b.st[18] : -99) - (a.st ? a.st[18] : -99) || (b.avg ?? -99) - (a.avg ?? -99));
+  const list = full.slice(0, showN);
+  const g = p => { const x = gameOf(p.game); if (!x) return esc(tv(p.club)); const home = x.h === p.club; return `${esc(tv(p.club))} ${home ? "vs" : "@"} ${esc(tv(home ? x.a : x.h))}`; };
+  document.getElementById("players").innerHTML = `<div class="card">${playersBar("Žaidėjai")}
+    <div class="x"><table class="box"><thead><tr><th class="l">#</th><th class="l">Žaidėjas</th>${sortHead("pos", "Poz.")}${sortHead("fp", "FP")}${sortHead("avg", "Vid.")}${sortHead("min", "Min.")}<th class="l gm">Rungtynės</th>${STAT_H}<th>Savininkas</th></tr></thead><tbody>` +
+    (list.map((p, i) => `<tr class="${p.owner == null ? "dim" : ""} ${p.oc ? "onc" : ""}"><td class="l rk2">${i + 1}</td><td class="l pl"><span class="nm">${nameMark(p)}</span>${hBadge(p)}${ml([g(p), brief(p.st)])}${trendChips(p.id)}</td><td>${posChip(p)}</td><td class="pt">${fpTxt(p)}</td><td>${p.avg == null ? "–" : num(p.avg)}${trendMark(p.id, "fp")}</td><td>${minTxt(p.min)}${trendMark(p.id, "min")}</td><td class="gm l">${g(p)}</td>${p.st ? statCells(p.st) : `<td class="sc" colspan="16"></td>`}<td>${ownerChip(p)}</td></tr>`).join("") || `<tr><td class="l fa" colspan="23">${D.pool.length ? "Pagal šį filtrą žaidėjų nėra" : "Šiame ture dar niekas nežaidė"}</td></tr>`) +
+    `</tbody></table></div>${moreBtn(full.length)}<p class="foot" style="padding:0 16px 14px;margin:0">„Vid.“ – sezono FP vidurkis, „Min.“ – vidutinės žaidimo minutės baigtuose turuose, MIN – šio turo minutės. Spausk stulpelio pavadinimą, kad surikiuotum.</p></div>`;
+  bindPlayers();
+}
+
+// ---- Prognozė ir optimali sudėtis ----
+const roundDone = () => D.games.length > 0 && D.games.every(g => g.status === "final");
+// kiek rungtynių laiko jau praėjo (0–1)
+function gameElapsed(g) {
+  if (!g || g.status !== "live") return g && g.status === "final" ? 1 : 0;
+  const q = parseInt(g.q, 10), c = String(g.clock || "").split(":").map(Number);
+  if (!q) return 0.5;
+  const left = c.length === 2 ? c[0] * 60 + c[1] : 300;
+  if (q > 4) return 1;
+  return Math.min(1, Math.max(0, ((q - 1) * 600 + (600 - left)) / 2400));
+}
+function projection(t) {
+  // prognozė skaičiuojama prieš turą (sezono vidurkiai × koeficientai) ir rungtynėms prasidėjus nesikeičia
+  const rest = t.players.filter(p => p.mult > 0 && playerState(p) === "toplay");
+  const live = t.players.filter(p => p.mult > 0 && playerState(p) === "playing");
+  // traumuoti žaidėjai su būsena „Nežais“ į prognozę neįskaičiuojami (0 taškų)
+  const proj = t.players.reduce((s, p) => s + (p.mult > 0 && p.avg != null && healthOf(p) !== "out" ? p.avg * p.mult : 0), 0);
+  return { left: rest.length, live: live.length, proj: Math.round(proj * 4) / 4 };
+}
+function optimal(t) {
+  const act = t.players.filter(p => !String(p.card).startsWith("i")).map(p => ({ p, v: p.fp ?? 0 }));
+  const n = act.length; if (n < 6) return null;
+  let best = null;
+  for (let m = 0; m < (1 << n); m++) {
+    let bits = 0; for (let k = m; k; k &= k - 1) bits++;
+    if (bits !== 5) continue;
+    const S = [], R = [];
+    act.forEach((x, i) => (m >> i & 1 ? S : R).push(x));
+    const c = S.filter(x => x.p.pos === "C").length, f = S.filter(x => x.p.pos === "F").length, g = S.filter(x => x.p.pos === "G").length;
+    if (c < 1 || c > 2 || f < 1 || f > 3 || g < 1 || g > 3) continue;
+    R.sort((a, b) => b.v - a.v);
+    const cap = S.reduce((a, b) => b.v > a.v ? b : a);
+    const val = S.reduce((s, x) => s + x.v, 0) + cap.v + (R[0] ? R[0].v : 0) + 0.5 * R.slice(1).reduce((s, x) => s + x.v, 0);
+    if (!best || val > best.val) best = { val, cap: cap.p };
+  }
+  if (!best) return null;
+  const actual = t.players.reduce((s, p) => s + (p.fp ?? 0) * p.mult, 0);
+  return { opt: best.val, actual, lost: Math.max(0, best.val - actual), cap: best.cap };
+}
+function teamSub(t) {
+  if (roundDone()) { const o = optimal(t); return o ? `Optimali sudėtis <b>${num(o.opt)}</b> · prarasta ${num(o.lost)}` : ""; }
+  const pr = projection(t);
+  if (!pr.left && !pr.live) return "";
+  return `Prognozė <b>~${num(pr.proj)}</b>${pr.live ? ` · žaidžia ${pr.live}` : ""}${pr.left ? ` · dar žais ${pr.left}` : ""}`;
+}
+
+// ---- H2H sezono duomenys ----
+function h2hGames() {
+  const all = (D.results || []).filter(m => m.r < D.round).map(m => ({ ...m }));
+  if (roundDone() && D.matchups) D.matchups.forEach(m => { const off = srvDone() && (m.as > 0 || m.bs > 0); all.push({ r: D.round, a: m.a, b: m.b, as: off ? m.as : tot(m.a), bs: off ? m.bs : tot(m.b) }); });
+  const per = {}; D.teams.forEach(t => per[t.title] = []);
+  all.forEach(m => {
+    const res = m.as > m.bs ? ["W", "L"] : m.bs > m.as ? ["L", "W"] : ["D", "D"];
+    if (per[m.a]) per[m.a].push({ r: m.r, pf: m.as, pa: m.bs, res: res[0], opp: m.b });
+    if (per[m.b]) per[m.b].push({ r: m.r, pf: m.bs, pa: m.as, res: res[1], opp: m.a });
+  });
+  Object.values(per).forEach(l => l.sort((x, y) => x.r - y.r));
+  return { all, per };
+}
+function streaks(list) {
+  let cur = null, n = 0, bestW = { n: 0 }, bestL = { n: 0 }, start = 0;
+  list.forEach((g, i) => {
+    if (g.res === cur) n++; else { cur = g.res; n = 1; start = g.r; }
+    if (cur === "W" && n > bestW.n) bestW = { n, from: start, to: g.r };
+    if (cur === "L" && n > bestL.n) bestL = { n, from: start, to: g.r };
+  });
+  return { cur: cur ? { res: cur, n } : null, bestW, bestL };
+}
+const rr = (a, b) => a === b ? `${a} ture` : `${a}–${b} turuose`;
+const resChip = r => r === "W" ? '<i class="w">P</i>' : r === "L" ? '<i class="l">Pr</i>' : '<i class="d">L</i>';
+const tile = (k, v, s) => `<div class="awt"><div class="k">${k}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`;
+const names = arr => arr.map(x => esc(x)).join(", ");
+function topBy(items, key, dir) {
+  if (!items.length) return [];
+  const v = dir > 0 ? Math.max(...items.map(key)) : Math.min(...items.map(key));
+  return items.filter(x => key(x) === v);
+}
+
+function roundAwards() {
+  const started = D.games.some(g => g.status !== "scheduled");
+  if (!started) return "";
+  const done = roundDone();
+  const sc = t => done ? (t.official ?? t.total) : t.total;
+  const teams = D.teams.map(t => ({ t, s: sc(t) }));
+  const out = [];
+  const hi = topBy(teams, x => x.s, 1), lo = topBy(teams, x => x.s, -1);
+  out.push(tile("Daugiausiai surinko", `${names(hi.map(x => x.t.title))} <b>${num(hi[0].s)}</b>`));
+  out.push(tile("Mažiausiai surinko", `${names(lo.map(x => x.t.title))} <b>${num(lo[0].s)}</b>`));
+  const ms = (D.matchups || []).map(m => { const A = D.teams.find(t => t.title === m.a), B = D.teams.find(t => t.title === m.b); const sa = A ? sc(A) : 0, sb = B ? sc(B) : 0;
+    return sa >= sb ? { w: m.a, l: m.b, ws: sa, ls: sb } : { w: m.b, l: m.a, ws: sb, ls: sa }; }).filter(m => m.ws !== m.ls);
+  if (ms.length) {
+    const big = topBy(ms, m => m.ws - m.ls, 1)[0];
+    out.push(tile(done ? "Didžiausia pergalė" : "Didžiausia persvara", `${esc(big.w)} <b>+${num(big.ws - big.ls)}</b>`, `${num(big.ws)} : ${num(big.ls)} prieš ${esc(big.l)}`));
+    const close = topBy(ms, m => m.ws - m.ls, -1)[0];
+    out.push(tile(done ? "Mažiausias skirtumas" : "Įtempčiausia dvikova", `${esc(close.w)} <b>+${num(close.ws - close.ls)}</b>`, `${num(close.ws)} : ${num(close.ls)} prieš ${esc(close.l)}`));
+    if (done) {
+      const unl = topBy(ms, m => m.ls, 1)[0], luck = topBy(ms, m => m.ws, -1)[0];
+      out.push(tile("Nelaimingiausias pralaimėjimas", `${esc(unl.l)} <b>${num(unl.ls)}</b>`, `Daugiausia taškų pralaimėjus (prieš ${esc(unl.w)})`));
+      out.push(tile("Laimingiausia pergalė", `${esc(luck.w)} <b>${num(luck.ws)}</b>`, `Mažiausiai taškų laimėjus (prieš ${esc(luck.l)})`));
+    }
+  }
+  const pl = D.teams.flatMap(t => t.players.filter(p => p.mult > 0 && p.fp != null).map(p => ({ p, t })));
+  if (pl.length) {
+    const mvp = topBy(pl, x => x.p.fp, 1)[0];
+    out.push(tile("Turo MVP žaidėjas", `${esc(mvp.p.name)} <b>${num(mvp.p.fp)}</b>`, esc(mvp.t.title)));
+    const caps = pl.filter(x => x.p.cap);
+    if (caps.length) {
+      const bc = topBy(caps, x => x.p.fp, 1)[0], wc = topBy(caps, x => x.p.fp, -1)[0];
+      out.push(tile("Geriausias kapitonas", `${esc(bc.p.name)} <b>${num(bc.p.fp * 2)}</b>`, esc(bc.t.title)));
+      if (done) out.push(tile("Nesėkmingiausias kapitonas", `${esc(wc.p.name)} <b>${num(wc.p.fp * 2)}</b>`, esc(wc.t.title)));
+    }
+  }
+  if (done) {
+    const lost = D.teams.map(t => ({ t, o: optimal(t) })).filter(x => x.o);
+    if (lost.length) { const w = topBy(lost, x => x.o.lost, 1)[0]; out.push(tile("Daugiausiai prarado dėl sudėties", `${esc(w.t.title)} <b>−${num(w.o.lost)}</b>`, `Su optimalia sudėtimi būtų ${num(w.o.opt)}`)); }
+  }
+  return `<div class="sub">${D.round} turo apdovanojimai${done ? "" : " (kol kas, turas vyksta)"}</div><div class="aw">${out.join("")}</div>`;
+}
+
+function seasonH2H(after) {
+  const { all, per } = h2hGames();
+  if (!all.length) return `<div class="sub">Sezono statistika atsiras po pirmojo baigto turo.</div>` + (after || "");
+  const games = Object.entries(per).flatMap(([t, l]) => l.map(g => ({ t, ...g })));
+  const out = [];
+  const hi = topBy(games, g => g.pf, 1)[0], lo = topBy(games, g => g.pf, -1)[0];
+  out.push(tile("Daugiausia taškų per turą", `${esc(hi.t)} <b>${num(hi.pf)}</b>`, `${hi.r} turas, prieš ${esc(hi.opp)}`));
+  out.push(tile("Mažiausiai taškų per turą", `${esc(lo.t)} <b>${num(lo.pf)}</b>`, `${lo.r} turas, prieš ${esc(lo.opp)}`));
+  const wins = games.filter(g => g.res === "W");
+  if (wins.length) {
+    const bw = topBy(wins, g => g.pf - g.pa, 1)[0], cw = topBy(wins, g => g.pf - g.pa, -1)[0];
+    out.push(tile("Didžiausia pergalė", `${esc(bw.t)} <b>+${num(bw.pf - bw.pa)}</b>`, `${num(bw.pf)} : ${num(bw.pa)} prieš ${esc(bw.opp)}, ${bw.r} turas`));
+    out.push(tile("Mažiausias skirtumas", `${esc(cw.t)} <b>+${num(cw.pf - cw.pa)}</b>`, `${num(cw.pf)} : ${num(cw.pa)} prieš ${esc(cw.opp)}, ${cw.r} turas`));
+    const unl = topBy(games.filter(g => g.res === "L"), g => g.pf, 1)[0], luck = topBy(wins, g => g.pf, -1)[0];
+    if (unl) out.push(tile("Nelaimingiausias pralaimėjimas", `${esc(unl.t)} <b>${num(unl.pf)}</b>`, `Pralaimėjo ${esc(unl.opp)}, ${unl.r} turas`));
+    out.push(tile("Laimingiausia pergalė", `${esc(luck.t)} <b>${num(luck.pf)}</b>`, `Laimėjo prieš ${esc(luck.opp)}, ${luck.r} turas`));
+  }
+  const st = Object.entries(per).map(([t, l]) => ({ t, l, s: streaks(l), sum: l.reduce((a, g) => a + g.pf, 0), w: l.filter(g => g.res === "W").length, lo: l.filter(g => g.res === "L").length, d: l.filter(g => g.res === "D").length }));
+  const bw = topBy(st, x => x.s.bestW.n, 1), bl = topBy(st, x => x.s.bestL.n, 1);
+  const who = arr => arr.length > 2 ? `${arr.length} komandos` : names(arr.map(x => x.t));
+  if (bw[0].s.bestW.n) out.push(tile("Ilgiausia pergalių serija", `${who(bw)} <b>${bw[0].s.bestW.n}</b>`, bw.length === 1 ? "pergalės iš eilės, " + rr(bw[0].s.bestW.from, bw[0].s.bestW.to) : "pergalės iš eilės" + (bw.length > 2 ? " (žr. lentelę)" : "")));
+  if (bl[0].s.bestL.n) out.push(tile("Ilgiausia pralaimėjimų serija", `${who(bl)} <b>${bl[0].s.bestL.n}</b>`, bl.length === 1 ? "pralaimėjimai iš eilės, " + rr(bl[0].s.bestL.from, bl[0].s.bestL.to) : "pralaimėjimai iš eilės" + (bl.length > 2 ? " (žr. lentelę)" : "")));
+  const most = topBy(st, x => x.sum, 1)[0], least = topBy(st, x => x.sum, -1)[0];
+  out.push(tile("Daugiausia taškų per sezoną", `${esc(most.t)} <b>${num(most.sum)}</b>`, `Vidurkis ${num(most.sum / Math.max(1, most.l.length))} per turą`));
+  out.push(tile("Mažiausiai taškų per sezoną", `${esc(least.t)} <b>${num(least.sum)}</b>`, `Vidurkis ${num(least.sum / Math.max(1, least.l.length))} per turą`));
+
+  const order = [...st].sort((a, b) => (b.w + b.d / 2) - (a.w + a.d / 2) || b.sum - a.sum);
+  const rounds = [...new Set(all.map(m => m.r))].sort((a, b) => a - b).slice(-5);
+  const bestOfRound = {}; rounds.forEach(r => bestOfRound[r] = Math.max(...games.filter(g => g.r === r).map(g => g.pf)));
+  const table = `<div class="card"><div class="x"><table class="stand ssn"><thead><tr><th class="l">#</th><th class="l">Komanda</th><th class="l">Forma</th><th>Serija</th><th class="hide-s">Geriausia P serija</th><th class="hide-s">Ilgiausia Pr serija</th><th class="bhc">Daugiausia</th><th class="bhc">Mažiausia</th><th>Vid.</th></tr></thead><tbody>` +
+    order.map((x, k) => { const hi = x.l.length ? Math.max(...x.l.map(g => g.pf)) : 0, lo = x.l.length ? Math.min(...x.l.map(g => g.pf)) : 0; const c = x.s.cur;
+      return `<tr data-jump="team-${D.teams.findIndex(t => t.title === x.t)}"><td class="l rk">${k + 1}</td><td class="l">${esc(x.t)}</td><td class="l"><span class="frm">${x.l.slice(-5).map(g => resChip(g.res)).join("")}</span></td><td>${c ? `<span class="${c.res === "W" ? "sw" : c.res === "L" ? "sl" : ""}">${c.n} ${c.res === "W" ? "P" : c.res === "L" ? "Pr" : "L"}</span>` : ""}</td><td class="hide-s">${x.s.bestW.n}</td><td class="hide-s">${x.s.bestL.n}</td><td class="bhc">${num(hi)}</td><td class="bhc">${num(lo)}</td><td>${num(x.sum / Math.max(1, x.l.length))}</td></tr>`; }).join("") + `</tbody></table></div></div>`;
+  const byRound = `<div class="card"><div class="x"><table class="stand ssn"><thead><tr><th class="l">Komanda</th>${rounds.map(r => `<th>${r} t.</th>`).join("")}<th>Iš viso</th></tr></thead><tbody>` +
+    order.map(x => `<tr data-jump="team-${D.teams.findIndex(t => t.title === x.t)}"><td class="l">${esc(x.t)}</td>${rounds.map(r => { const g = x.l.find(y => y.r === r); return g ? `<td class="${g.res === "W" ? "rw" : g.res === "L" ? "rl" : ""} ${g.pf === bestOfRound[r] ? "best" : ""}" title="prieš ${esc(g.opp)}: ${num(g.pf)} : ${num(g.pa)}">${num(g.pf)}</td>` : "<td>–</td>"; }).join("")}<td class="pts">${num(x.sum)}</td></tr>`).join("") + `</tbody></table></div></div>`;
+  return `<div class="sub">Sezono rekordai (iki ${D.round} turo)</div><div class="aw">${out.join("")}</div>${after || ""}<div class="sub">Forma ir serijos</div>${table}<div class="sub">Taškai pagal turus${rounds.length > 4 ? " (paskutiniai 5)" : ""} · žalia – pergalė, raudona – pralaimėjimas, oranžinė – turo daugiausia</div>${byRound}`;
+}
+
+function seasonClassic() {
+  const hist = D.history || {};
+  const rounds = Object.keys(hist).map(Number).filter(r => r <= D.round).sort((a, b) => a - b);
+  if (!rounds.length) return `<div class="sub">Sezono statistika atsiras po pirmojo turo.</div>`;
+  const val = (title, r) => { if (r === D.round) { const t = D.teams.find(x => x.title === title); if (t) return t.total; } return (hist[r] || {})[title] ?? 0; };
+  const titles = D.teams.map(t => t.title);
+  const cum = (title, upto) => rounds.filter(r => r <= upto).reduce((s, r) => s + val(title, r), 0);
+  const rankAt = upto => { const o = [...titles].sort((a, b) => cum(b, upto) - cum(a, upto)); return Object.fromEntries(o.map((t, i) => [t, i + 1])); };
+  const last = rounds[rounds.length - 1], prev = rounds.length > 1 ? rounds[rounds.length - 2] : null;
+  const now = rankAt(last), before = prev ? rankAt(prev) : null;
+  const show = rounds.slice(-5);
+  const best = {}; rounds.forEach(r => best[r] = Math.max(...titles.map(t => val(t, r))));
+  const wins = t => rounds.filter(r => best[r] > 0 && val(t, r) === best[r]).length;
+  const order = [...titles].sort((a, b) => now[a] - now[b]);
+  return `<div class="sub">Taškai pagal turus${rounds.length > 5 ? " (paskutiniai 5)" : ""} · oranžinė – turo daugiausia${D.games.some(g => g.status !== "final") ? " · einamojo turo taškai dar keičiasi" : ""}</div><div class="card"><div class="x"><table class="stand ssn"><thead><tr><th class="l">#</th><th class="l">Komanda</th>${show.map(r => `<th class="${show.indexOf(r) >= show.length - 2 ? "" : "hide-s"}">${r} t.</th>`).join("")}<th>Iš viso</th><th class="bhc">Vid.</th><th class="bhc">Turo nugalėt.</th></tr></thead><tbody>` +
+    order.map(t => { const mv = before ? before[t] - now[t] : 0;
+      return `<tr data-jump="team-${D.teams.findIndex(x => x.title === t)}"><td class="l rk">${now[t]}${mv ? ` <span class="mv ${mv > 0 ? "up" : "dn"}">${mv > 0 ? "▲" : "▼"}${Math.abs(mv)}</span>` : ""}</td><td class="l">${esc(t)}</td>${show.map(r => `<td class="${show.indexOf(r) >= show.length - 2 ? "" : "hide-s"} ${best[r] > 0 && val(t, r) === best[r] ? "best" : ""}">${num(val(t, r))}</td>`).join("")}<td class="pts">${num(cum(t, last))}</td><td class="bhc">${num(cum(t, last) / rounds.length)}</td><td class="bhc">${wins(t) || ""}</td></tr>`; }).join("") + `</tbody></table></div></div>`;
+}
+
+function renderSeason() {
+  const el = document.getElementById("season");
+  el.innerHTML = D.format === "h2h" ? dreamSection() + h2hMeetings() + roundAwards() + seasonH2H(seasonOscars()) : dreamSection() + roundAwards() + classicRecords() + seasonOscars() + seasonClassic();
+  bindDream(el);
+  el.querySelectorAll("[data-jump]").forEach(tr => tr.addEventListener("click", () => { document.getElementById("tab-fantasy").click(); const x = document.getElementById(tr.dataset.jump); if (x) x.scrollIntoView({ behavior: "smooth", block: "start" }); }));
+}
+
+// ---- Lygos reporteris ir traumos ----
+let INJ = null;
+const HL = { out: ["Nežais", "h-out", "Out"], doubtful: ["Abejotinas", "h-dbt", "Doubtful"], uncertain: ["Neaišku", "h-unc", "Uncertain"], "game-time": ["Paaiškės prieš rungtynes", "h-unc", "Game-time"], expected: ["Tikėtina žais", "h-exp", "Expected"], ready: ["Sveikas", "h-ok", ""] };
+const healthOf = p => (viewR == null && INJ && p.id && INJ.state[p.id]) ? INJ.state[p.id].h : (p.health || "ready");
+// prie žaidėjų – tik spalvotas kryžiukas (tekstas – užvedus); pilnas užrašas – traumų sąrašuose
+const hBadge = p => { const h = healthOf(p); return h && h !== "ready" && HL[h] ? `<span class="bnh ${HL[h][1]}" title="Traumos būsena: ${HL[h][0]}">${HL[h][2]}</span>` : ""; };
+const hBadgeFull = p => { const h = healthOf(p); return h && h !== "ready" && HL[h] ? `<span class="bnh ${HL[h][1]}" title="Traumos būsena: ${HL[h][0]}">${HL[h][2]}</span> <span class="hbt2">${HL[h][0]}</span>` : ""; };
+let BNI = null;
+async function loadBni() { try { const r = await dfetch("data/injuries-bn.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { const j = await r.json(); if (!BNI || j.updated !== BNI.updated) { BNI = j; BNI.idx = {}; (j.rows || []).forEach(x => { const n = norm(x.name), parts = n.split(" "); BNI.idx[n] = x; BNI.idx["L|" + parts[parts.length - 1] + "|" + parts[0].charAt(0)] = x; }); if (D) render(); } } } catch (e) {} }
+const bniOf = name => { if (!BNI || !BNI.idx) return null; const n = norm(name), parts = n.split(" "); return BNI.idx[n] || BNI.idx["L|" + parts[parts.length - 1] + "|" + parts[0].charAt(0)] || null; };
+const LTX = [[/coach'?s decision/gi, "trenerio sprendimas"], [/Not included in (the )?official Euroleague roster/gi, "neįtrauktas į Eurolygos sudėtį"], [/Not included in 12-man roster/gi, "neįtrauktas į 12 žaidėjų sudėtį"], [/DNP in Rounds? /gi, "nežaidė turuose: "], [/Rehab after surgery/gi, "reabilitacija po operacijos"], [/underwent surgery/gi, "operuotas"], [/illness/gi, "liga"], [/new signing, not injured/gi, "naujokas, ne trauma"], [/Played in the domestic league/gi, "žaidė vietinėje lygoje"], [/out for six weeks/gi, "6 sav."]];
+const ltx = s => LTX.reduce((a, [re, r]) => a.replace(re, r), String(s || ""));
+function returnTxt(x) {
+  if (!x) return "";
+  const r = String(x.round || "").trim(), st = String(x.status || "").toLowerCase();
+  if (/season/i.test(r)) return "iki sezono pabaigos";
+  if (/long/i.test(r)) return "ilgam laikui";
+  if (/indefinit/i.test(r)) return "grįžimas neaiškus";
+  let m = r.match(/Round\s*(\d+)\s*[-–]\s*(\d+)/i);
+  if (m) return `praleis iki ${m[2]} turo · grįš ~${+m[2] + 1} ture`;
+  m = r.match(/Round\s*(\d+)/i);
+  if (m) return st === "out" ? `nežais ${m[1]} ture` : st === "expected" ? `tikėtina žais ${m[1]} ture` : `paaiškės ${m[1]} turui`;
+  return r;
+}
+const injInfo = name => { const x = bniOf(name); if (!x) return ""; const rt = returnTxt(x), c = ltx(x.comment); return `<div class="ijr">${rt ? `<b>${esc(rt)}</b>` : ""}${c ? `<span class="fa">${rt ? " · " : ""}${esc(c)}</span>` : ""}</div>`; };
+async function loadInj() {
+  try { const r = await dfetch("data/injuries.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { const j = await r.json(); if (!INJ || j.updated !== INJ.updated) { INJ = j; if (D) render(); } } } catch (e) {}
+}
+const pick = (arr, seed) => { let h = 0; for (const c of String(seed)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return arr[h % arr.length]; };
+const pn = p => `<b>${esc(p.name)}</b>`;
+const tn = t => `<b>${esc(String(t).trim())}</b>`;
+const ownerOf = id => { for (const t of D.teams) if (t.players.some(p => p.id === id)) return t.title; return null; };
+
+function recordLine(title, per) {
+  const l = per[title] || []; const w = l.filter(g => g.res === "W").length, lo = l.filter(g => g.res === "L").length;
+  return l.length ? `${w}-${lo}` : "0-0";
+}
+function matchupRecap(m, per, done) {
+  const A = D.teams.find(t => t.title === m.a), B = D.teams.find(t => t.title === m.b); if (!A || !B) return "";
+  const sa = done ? (A.official ?? A.total) : A.total, sb = done ? (B.official ?? B.total) : B.total;
+  const [W, L, ws, ls] = sa >= sb ? [A, B, sa, sb] : [B, A, sb, sa]; const d = ws - ls;
+  const top = t => t.players.filter(p => p.mult > 0 && p.fp != null).sort((x, y) => y.fp * y.mult - x.fp * x.mult)[0];
+  const cap = t => t.players.find(p => p.cap);
+  const s = [];
+  if (!done) {
+    const pa = projection(A), pb = projection(B);
+    s.push(sa === sb ? `Kol kas lygu – ${num(sa)}:${num(sb)}.` : `Kol kas pirmauja ${tn(W.title)} – ${num(ws)}:${num(ls)}.`);
+    if (pa.left + pb.left) s.push(`Dar žais: ${esc(A.title)} – ${pa.left}, ${esc(B.title)} – ${pb.left}. Pagal vidurkius prognozuojama ${num(pa.proj)}:${num(pb.proj)}.`);
+    const tw = top(W); if (tw) s.push(`Kol kas ryškiausias – ${pn(tw)} (${num(tw.fp)} FP).`);
+    return `<article class="rp"><h3>${esc(m.a)} – ${esc(m.b)} <span class="rs">${num(sa)} : ${num(sb)}</span></h3><p>${s.join(" ")}</p>${coachPair(A, B, "pre")}</article>`;
+  }
+  if (d === 0) s.push(`Retai pasitaikantis dalykas – lygiosios ${num(ws)}:${num(ls)}.`);
+  else if (d >= 40) s.push(pick([`Triuškinanti ${tn(W.title)} pergalė – skirtumas net ${num(d)} taškų.`, `${tn(W.title)} šį turą nepaliko jokių šansų: +${num(d)}.`, `Vienpusė dvikova – ${tn(W.title)} laimėjo ${num(d)} taškų skirtumu.`], m.a + m.b));
+  else if (d < 6) s.push(pick([`Dramatiška dvikova, kurią lėmė vos ${num(d)} taško.`, `Nervų karas iki paskutinių rungtynių – ${tn(W.title)} laimėjo tik ${num(d)} taško persvara.`, `Viskas sprendėsi paskutinėse rungtynėse: +${num(d)} ${tn(W.title)} naudai.`], m.a + m.b));
+  else s.push(pick([`Užtikrinta ${tn(W.title)} pergalė – skirtumas ${num(d)} taškų.`, `${tn(W.title)} laimėjo ${num(ws)}:${num(ls)}.`, `Pergalę šventė ${tn(W.title)}, persvara – ${num(d)} taškų.`], m.b + m.a));
+  const tw = top(W), cw = cap(W);
+  if (tw) s.push(`Daugiausia komandai ${esc(W.title)} atnešė ${pn(tw)} (${esc(tv(tw.club))}) – ${num(tw.fp)} FP${tw.cap ? `, o kaip kapitonas – net ${num(tw.fp * 2)} taškų` : ""}.`);
+  if (cw && cw !== tw && cw.fp != null) s.push(cw.fp * 2 >= 30 ? `Kapitonas ${pn(cw)} pridėjo ${num(cw.fp * 2)}.` : `Kapitonas ${pn(cw)} šįkart pridėjo tik ${num(cw.fp * 2)}.`);
+  const tl = top(L);
+  if (tl && d) s.push(pick([`Komandos ${esc(L.title.trim())} gretose geriausiai žaidė ${pn(tl)} (${num(tl.fp)} FP), tačiau to neužteko.`, `Komandoje ${esc(L.title.trim())} išsiskyrė ${pn(tl)} – ${num(tl.fp)} FP, bet pergalei to neužteko.`], L.title));
+  const avg = D.teams.reduce((a, t) => a + (t.official ?? t.total), 0) / D.teams.length;
+  if (d && ls > avg) s.push(`${esc(L.title)} surinko daugiau nei turo vidurkis (${num(avg)}), bet šįkart pateko ant stipresnio varžovo.`);
+  if (d && ws < avg) s.push(`${esc(W.title)} pergalei užteko ir mažiau nei turo vidurkio.`);
+  const ol = optimal(L); if (d && ol && ol.opt - ol.actual > d) s.push(`Karti pamoka: su optimalia sudėtimi ${esc(L.title.trim())} būtų surinkę ${num(ol.opt)} ir laimėję.`);
+  const sw = streaks(per[W.title] || []).cur, sl = streaks(per[L.title] || []).cur;
+  if (d && sw && sw.res === "W" && sw.n >= 2) s.push(`Tai jau ${sw.n}-oji ${esc(W.title)} pergalė iš eilės.`);
+  if (d && sl && sl.res === "L" && sl.n >= 2) s.push(`${esc(L.title)} pralaimi ${sl.n}-ą turą iš eilės.`);
+  if (d) s.push(`Balansas po turo: ${esc(W.title)} ${recordLine(W.title, per)}, ${esc(L.title)} ${recordLine(L.title, per)}.`);
+  return `<article class="rp"><h3>${esc(m.a)} – ${esc(m.b)} <span class="rs">${num(sa)} : ${num(sb)}</span></h3><p>${s.join(" ")}</p>${coachPair(A, B, "post")}</article>`;
+}
+function matchupPreview(m, per, all) {
+  const A = D.teams.find(t => t.title === m.a), B = D.teams.find(t => t.title === m.b); if (!A || !B) return "";
+  const form = t => (per[t] || []).slice(-3).map(g => g.res === "W" ? "P" : g.res === "L" ? "Pr" : "L").join(" ");
+  const avg = t => { const l = per[t] || []; return l.length ? l.reduce((a, g) => a + g.pf, 0) / l.length : null; };
+  const s = [];
+  s.push(`${tn(A.title)} (${recordLine(A.title, per)}${form(A.title) ? ", forma " + form(A.title) : ""}) susitiks su ${tn(B.title)} (${recordLine(B.title, per)}${form(B.title) ? ", forma " + form(B.title) : ""}).`);
+  const va = avg(A.title), vb = avg(B.title);
+  if (va != null && vb != null) s.push(`Sezono vidurkiai: ${esc(A.title)} ${num(va)}, ${esc(B.title)} ${num(vb)}.`);
+  const prev = all.filter(g => (g.a === A.title && g.b === B.title) || (g.a === B.title && g.b === A.title)).sort((x, y) => y.r - x.r)[0];
+  if (prev) { const [w, ws, ls] = prev.as >= prev.bs ? [prev.a, prev.as, prev.bs] : [prev.b, prev.bs, prev.as]; s.push(`Paskutinį kartą (${prev.r} ture) laimėjo ${esc(w)} ${num(ws)}:${num(ls)}.`); }
+  else s.push(`Tai pirmoji šių komandų dvikova sezone.`);
+  const pa = projection(A), pb = projection(B);
+  if (A.players.some(p => p.avg != null)) {
+    const fav = pa.proj >= pb.proj ? [A.title, pa.proj, pb.proj] : [B.title, pb.proj, pa.proj];
+    s.push(Math.abs(pa.proj - pb.proj) < 8 ? `Pagal žaidėjų vidurkius – beveik lygios jėgos (~${num(pa.proj)} prieš ~${num(pb.proj)}).` : `Pagal žaidėjų vidurkius favoritė – ${tn(fav[0])} (~${num(fav[1])} prieš ~${num(fav[2])}).`);
+  }
+  const ca = A.players.find(p => p.cap), cb = B.players.find(p => p.cap);
+  if (ca && cb) s.push(`Kapitonai: ${pn(ca)} ir ${pn(cb)}.`);
+  const hurt = t => t.players.filter(p => p.mult > 0 && ["out", "doubtful", "uncertain", "game-time"].includes(healthOf(p)));
+  [A, B].forEach(t => { const h = hurt(t); if (h.length) s.push(`${esc(t.title)} sudėtyje – klaustukai: ${h.map(p => `${esc(p.name)} (${HL[healthOf(p)][0].toLowerCase()})`).join(", ")}.`); });
+  [A, B].forEach(t => { const c = streaks(per[t.title] || []).cur; if (c && c.n >= 2) s.push(c.res === "W" ? `${esc(t.title)} sieks ${c.n + 1}-osios pergalės iš eilės.` : c.res === "L" ? `${esc(t.title)} bandys nutraukti ${c.n} pralaimėjimų seriją.` : ""); });
+  return `<article class="rp"><h3>${esc(A.title)} – ${esc(B.title)}</h3><p>${s.join(" ")}</p>${coachPair(A, B, "pre")}</article>`;
+}
+function classicReport() {
+  const done = roundDone(), started = D.games.some(g => g.status !== "scheduled");
+  const hist = D.history || {}; const rounds = Object.keys(hist).map(Number).filter(r => r <= D.round).sort((a, b) => a - b);
+  const val = (t, r) => r === D.round ? t.total : ((hist[r] || {})[t.title] ?? 0);
+  const cum = (t, upto) => rounds.filter(r => r <= upto).reduce((s, r) => s + val(t, r), 0);
+  const order = [...D.teams].sort((a, b) => cum(b, D.round) - cum(a, D.round));
+  const s = [];
+  if (!started) {
+    s.push(`${D.round} turas dar neprasidėjo. Lyderis – ${tn(order[0].title)} (${num(cum(order[0], D.round - 1))} tšk.)${order[1] ? `, antroje vietoje ${esc(order[1].title)} atsilieka ${num(cum(order[0], D.round - 1) - cum(order[1], D.round - 1))} tšk.` : "."}`);
+    const pr = D.teams.map(t => ({ t, p: projection(t) })).sort((a, b) => b.p.proj - a.p.proj);
+    if (D.teams.some(t => t.players.some(p => p.avg != null))) s.push(`Pagal žaidėjų vidurkius daugiausia šį turą turėtų surinkti ${tn(pr[0].t.title)} (~${num(pr[0].p.proj)}).`);
+  } else {
+    const byRound = [...D.teams].sort((a, b) => b.total - a.total);
+    s.push(done ? `${D.round} turo nugalėtojas – ${tn(byRound[0].title)} su ${num(byRound[0].total)} taškų.` : `Kol kas šio turo lyderis – ${tn(byRound[0].title)} (${num(byRound[0].total)}).`);
+    s.push(`Mažiausiai surinko ${esc(byRound[byRound.length - 1].title)} (${num(byRound[byRound.length - 1].total)}).`);
+    s.push(`Bendroje įskaitoje pirmauja ${tn(order[0].title)}${order[1] ? `, ${esc(order[1].title)} atsilieka ${num(cum(order[0], D.round) - cum(order[1], D.round))} tšk.` : "."}`);
+    if (rounds.length > 1) {
+      const rk = upto => { const o = [...D.teams].sort((a, b) => cum(b, upto) - cum(a, upto)); return t => o.indexOf(t) + 1; };
+      const now = rk(D.round), before = rk(D.round - 1);
+      const mv = D.teams.map(t => ({ t, d: before(t) - now(t) })).sort((a, b) => b.d - a.d);
+      if (mv[0].d > 0) s.push(`Didžiausias šuolis – ${tn(mv[0].t.title)} pakilo ${mv[0].d} vieta${mv[0].d > 1 ? "omis" : ""}.`);
+      if (mv[mv.length - 1].d < 0) s.push(`Labiausiai smuko ${esc(mv[mv.length - 1].t.title)} (−${-mv[mv.length - 1].d}).`);
+    }
+    const pl = D.teams.flatMap(t => t.players.filter(p => p.mult > 0 && p.fp != null).map(p => ({ p, t })));
+    if (pl.length) { const b = pl.sort((x, y) => y.p.fp - x.p.fp)[0]; s.push(`Turo žvaigždė – ${pn(b.p)} (${num(b.p.fp)} FP, ${esc(b.t.title)}).`); }
+    if (done) { const lost = D.teams.map(t => ({ t, o: optimal(t) })).filter(x => x.o).sort((a, b) => b.o.lost - a.o.lost)[0]; if (lost && lost.o.lost > 10) s.push(`Daugiausiai taškų ant suolo paliko ${esc(lost.t.title)} – ${num(lost.o.lost)}.`); }
+  }
+  return `<article class="rp"><h3>${D.round} turo ${started ? (done ? "apžvalga" : "eiga") : "anonsas"}</h3><p>${s.join(" ")}</p></article>`;
+}
+function injuriesHtml() {
+  const owned = D.teams.flatMap(t => t.players.filter(p => healthOf(p) !== "ready").map(p => ({ p, t })));
+  const order = ["out", "doubtful", "game-time", "uncertain", "expected"];
+  owned.sort((a, b) => order.indexOf(healthOf(a.p)) - order.indexOf(healthOf(b.p)));
+  const since = p => INJ && INJ.state[p.id] && INJ.state[p.id].since && INJ.news.some(n => n.id === p.id) ? " · nuo " + fmt(INJ.state[p.id].since, { month: "2-digit", day: "2-digit" }) : "";
+  const slot = p => p.mult === 0 ? "rezerve" : p.cap ? "kapitonas" : p.card.startsWith("b") ? "ant suolo" : "starte";
+  const byT = {}; owned.forEach(o => (byT[o.t.title] = byT[o.t.title] || []).push(o.p));
+  const list = owned.length ? `<div class="ijg">${Object.entries(byT).map(([tt, ps]) => `<div class="card ijc"><div class="ijh"><b>${esc(tt)}</b><span class="sub">${ps.filter(p => healthOf(p) === "out").length ? ps.filter(p => healthOf(p) === "out").length + " nežais" : ""}</span></div><ul>${ps.map(p => `<li class="mine"><div style="width:100%">${hBadgeFull(p)} <span class="nm">${nameMark(p)}</span> <span class="fa">${esc(tv(p.club))} · ${slot(p)}${since(p)}</span>${injInfo(p.name)}</div></li>`).join("")}</ul></div>`).join("")}</div>` : `<div class="sub">Šios lygos komandos traumuotų žaidėjų neturi.</div>`;
+  let news = "";
+  if (INJ && INJ.news && INJ.news.length) {
+    const items = INJ.news.slice(0, 25).map(n => {
+      const own = ownerOf(n.id); const who = `<b>${esc(n.name)}</b> (${esc(tv(n.club))}${own ? ", " + esc(own) : ""})`;
+      let txt;
+      if (n.to === "out") txt = own ? `Bloga žinia komandai ${esc(own.trim())}: ${who} nežais.` : `${who} nežais.`;
+      else if (n.to === "ready") txt = `${who} sveikas ir grįžta į rikiuotę.`;
+      else if (n.to === "expected") txt = `${who} turėtų žaisti.`;
+      else if (n.to === "doubtful") txt = `${who} dalyvavimas abejotinas.`;
+      else if (n.to === "game-time") txt = `${who} – dalyvavimas paaiškės prieš rungtynes.`;
+      else txt = `${who} – būsena neaiški.`;
+      const tone = ["out", "doubtful"].includes(n.to) ? "nr" : ["ready", "expected"].includes(n.to) ? "ng" : "ny";
+      const lab = { out: "Nežais", doubtful: "Abejotinas", "game-time": "Paaiškės prieš rungtynes", uncertain: "Neaišku", expected: "Tikėtina, žais", ready: "Grįžta" }[n.to] || "Neaišku";
+      return `<li class="${own ? "mine" : ""} ${tone}"><span class="nt">${fmt(n.t, { month: "2-digit", day: "2-digit" })} ${fmt(n.t, { hour: "2-digit", minute: "2-digit" })}</span><span><span class="nb ${tone}">${lab}</span>${txt}</span></li>`;
+    }).join("");
+    news = `<div class="sub">Traumų naujienos · žalia – grįžta, raudona – nežais ar abejotinas, geltona – paaiškės prieš rungtynes · paryškinti šios lygos komandų žaidėjai</div><div class="card"><ul class="news">${items}</ul></div>`;
+  } else news = `<div class="sub">Traumų naujienos atsiras, kai tik pasikeis kurio nors Eurolygos žaidėjo būsena.</div>`;
+  return `<div class="sub">Traumuoti ir abejotini žaidėjai pagal lygos komandas · numatomas grįžimas – iš BasketNews traumų lentelės${viewR != null ? " (" + D.round + " turo metu)" : ""}</div>${list}${news}`;
+}
+function renderReporter() {
+  const el = document.getElementById("reporter");
+  let body = "";
+  if (D.format === "h2h" && D.matchups) {
+    const { all, per } = h2hGames(); const started = D.games.some(g => g.status !== "scheduled"), done = roundDone();
+    const prevAll = all.filter(g => g.r < D.round);
+    const perPrev = {}; D.teams.forEach(t => perPrev[t.title] = (per[t.title] || []).filter(g => g.r < D.round));
+    body = `<div class="sub">${D.round} turo ${started ? (done ? "apžvalga" : "eiga – atnaujinama gyvai") : "anonsas"}</div><div class="rps">` +
+      D.matchups.map(m => started ? matchupRecap(m, per, done) : matchupPreview(m, perPrev, prevAll)).join("") + `</div>`;
+  } else {
+    const started = D.games.some(g => g.status !== "scheduled");
+    const teams = started ? [...D.teams].sort((a, b) => b.total - a.total) : D.teams;
+    const blocks = teams.map(T => { const h = coachTeam(T); return h ? `<div class="cqt">${h}</div>` : ""; }).join("");
+    body = `<div class="rps">${classicReport()}</div>` + (blocks ? `<div class="sub">Trenerių komentarai</div><div class="cqg">${blocks}</div>` : "");
+  }
+  const txr = txReview(); if (txr) body = `<div class="rps">${txr}</div>` + body;
+  el.innerHTML = body + `<p class="foot" style="margin:0">Trenerių komentarai – išgalvoti ir parašyti su šypsena. Realūs lygos žaidėjai jų nesakė (bent jau kol kas).</p>` + txNewsHtml() + injuriesHtml();
+}
+
+// ---- Trenerių komentarai (išgalvoti, humoristiniai). Parenka serveris – kiekvienas tekstas unikalus visose lygose ir turuose ----
+let COACH = null;
+async function loadCoach() {
+  try { const r = await dfetch("data/coach.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { const j = await r.json(); const n = Object.keys(j.q || {}).length; if (!COACH || n !== Object.keys(COACH.q || {}).length) { COACH = j; if (D) render(); } } } catch (e) {}
+}
+const coachText = key => { const x = COACH && COACH.q && COACH.q[key]; return x ? esc(x.t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>") : null; };
+const coachBlock = (team, html, lbl) => `<blockquote class="cq"><div class="cq-h">Komandos „${esc(team.trim())}“ treneris${lbl || ""}:</div>„${html}“</blockquote>`;
+// Rodomas vienas komentaras: iki turo pabaigos – prieš turą pasakytas, pasibaigus turui jį pakeičia komentaras po turo
+function coachTeam(T) {
+  const post = roundDone() ? coachText(`${SLUG}|${D.round}|post|${T.title}`) : null;
+  if (post) return coachBlock(T.title, post, " po turo");
+  const pre = coachText(`${SLUG}|${D.round}|pre|${T.title}`);
+  return pre ? coachBlock(T.title, pre, " prieš turą") : "";
+}
+function coachPair(A, B) {
+  const out = [A, B].map(coachTeam).join("");
+  return out ? `<div class="cqs">${out}</div>` : "";
+}
+
+// ---- Perėjimai ir mainai ----
+let TX = null;
+async function loadTx() {
+  try { const r = await dfetch("data/" + encodeURIComponent(SLUG) + "-tx.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { const j = await r.json(); if (!TX || j.updated !== TX.updated) { TX = j; if (D) render(); } } } catch (e) {}
+}
+const pl = arr => arr.map(p => `<b>${esc(p.name)}</b> <span class="fa">${esc(tv(p.club))}</span>`).join(", ");
+const tq = t => `„${esc(String(t).trim())}“`;
+function txPlain(e) {
+  if (e.type === "trade") {
+    if (e.aGets.length && e.bGets.length) return `<span class="txk tr">Mainai</span> ${tq(e.a)} gauna ${pl(e.aGets)}, ${tq(e.b)} gauna ${pl(e.bGets)}.`;
+    const [to, from, list] = e.aGets.length ? [e.a, e.b, e.aGets] : [e.b, e.a, e.bGets];
+    return `<span class="txk mv">Perėjimas</span> ${pl(list)}: ${tq(from)} → ${tq(to)}.`;
+  }
+  const parts = [];
+  if (e.in.length) parts.push(`pasiėmė ${pl(e.in)}`);
+  if (e.out.length) parts.push(`atleido ${pl(e.out)}`);
+  return `<span class="txk fa2">Laisva rinka</span> ${tq(e.team)} ${parts.join(", ")}.`;
+}
+const TXQ = {
+  trade: ["Kas laimėjo šiuos mainus – paaiškės po kelių turų. Arba niekada.", "Abu treneriai, žinoma, įsitikinę, kad apgavo kitą.", "Lygos analitikai jau braižo lenteles, o treneriai – šypsenas.", "Telefonai kaito visą vakarą, kol galiausiai paspausta „Patvirtinti“."],
+  move: ["Kelionė trumpa, bet įspūdinga.", "Nauja komanda, nauja pradžia, tie patys FP.", "Buvusi komanda tikisi, kad jis bent šiek tiek pasiilgs."],
+  swap: ["{out} jau ieško naujo darbdavio laisvųjų agentų rinkoje.", "Treneris sako, kad tai „strateginis sprendimas“. Mes sakome – panika. Pažiūrėsim, kas teisus.", "Rizikinga? Galbūt. Bet be rizikos nėra ir FP.", "Ar tai pastiprinimas – paaiškės jau kitame ture."],
+  add: ["Suolas ilgesnis, lūkesčiai didesni.", "Treneris tikisi, kad tai bus sezono radinys. Mes irgi – dėl įdomumo."],
+  drop: ["Atsisveikinimas be ašarų. Bent jau iš trenerio pusės.", "Sėkmės naujame gyvenime, laisvųjų agentų rinkoje."]
+};
+function txNews(e, i) {
+  const seed = e.t + i;
+  if (e.type === "trade") {
+    if (e.aGets.length && e.bGets.length) return `<b>Mainai lygoje!</b> Komandos ${tq(e.a)} ir ${tq(e.b)} susitarė: ${tq(e.a)} gauna ${pl(e.aGets)}, o ${tq(e.b)} – ${pl(e.bGets)}. ${pick(TXQ.trade, seed)}`;
+    const [to, from, list] = e.aGets.length ? [e.a, e.b, e.aGets] : [e.b, e.a, e.bGets];
+    return `<b>Perėjimas.</b> ${pl(list)} keliauja iš komandos ${tq(from)} į komandą ${tq(to)}. ${pick(TXQ.move, seed)}`;
+  }
+  if (e.in.length && e.out.length) return `<b>Rotacija komandoje ${tq(e.team)}.</b> Iš laisvos rinkos prisijungė ${pl(e.in)}, o atsisveikino ${pl(e.out)}. ${pick(TXQ.swap, seed).replace("{out}", e.out.map(p => esc(p.name)).join(", "))}`;
+  if (e.in.length) return `<b>Komanda ${tq(e.team)} sustiprėjo:</b> iš laisvos rinkos prisijungė ${pl(e.in)}. ${pick(TXQ.add, seed)}`;
+  return `<b>Komanda ${tq(e.team)} atsisveikino</b> su ${pl(e.out)}. ${pick(TXQ.drop, seed)}`;
+}
+const txWhen = t => fmt(t, { month: "2-digit", day: "2-digit" }) + " " + fmt(t, { hour: "2-digit", minute: "2-digit" });
+const txWhenE = e => e.est ? "iki " + fmt(e.t, { month: "2-digit", day: "2-digit" }) : txWhen(e.t);
+// ---- Reporterio perėjimų apžvalga (po turo atnaujinimo, prieš turą) ----
+// Vienas perėjimas = vienas veiksmas: paimtas + atleistas žaidėjas yra vienas perėjimas; mainai – vienas perėjimas kiekvienai komandai
+const txActs = e => e.type === "trade" ? 1 : Math.max(e.in.length, e.out.length);
+const perN = n => n % 10 === 1 && n % 100 !== 11 ? "perėjimas" : (n % 10 === 0 || (n % 100 > 10 && n % 100 < 20)) ? "perėjimų" : "perėjimai";
+function txReview() {
+  const log = ((TX && TX.log) || []).filter(e => e.r === D.round);
+  if (!log.length) return "";
+  const nm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const avgOf = name => {
+    for (const t of D.teams) { const p = t.players.find(x => nm(x.name) === nm(name)); if (p) return p.avg; }
+    const f = (D.fa || []).find(x => nm(x.name) === nm(name)); return f ? f.avg : null;
+  };
+  const per = {}, ins = [], outs = [];
+  const add = (team, k) => { const t = String(team).trim(); per[t] = (per[t] || 0) + k; };
+  log.forEach(e => {
+    if (e.type === "trade") { e.aGets.forEach(p => ins.push({ team: e.a, ...p })); e.bGets.forEach(p => ins.push({ team: e.b, ...p })); add(e.a, 1); add(e.b, 1); }
+    else { e.in.forEach(p => ins.push({ team: e.team, ...p })); e.out.forEach(p => outs.push({ team: e.team, ...p })); add(e.team, txActs(e)); }
+  });
+  const trades = log.filter(e => e.type === "trade" && e.aGets.length && e.bGets.length).length;
+  const s = [];
+  const totA = log.reduce((s, e) => s + (e.type === "trade" ? 1 : txActs(e)), 0);
+  s.push(`Prieš ${D.round} turą treneriai atliko <b>${totA}</b> ${perN(totA)}: sudėtyse <b>${ins.length}</b> ${ins.length % 10 === 1 && ins.length % 100 !== 11 ? "naujokas" : ins.length % 10 === 0 || (ins.length % 100 > 10 && ins.length % 100 < 20) ? "naujokų" : "naujokai"}, ${outs.length === 1 ? "atleistas" : "atleisti"} <b>${outs.length}</b> ${outs.length === 1 ? "žaidėjas" : outs.length % 10 === 0 || (outs.length % 100 > 10 && outs.length % 100 < 20) ? "žaidėjų" : "žaidėjai"}${trades ? `, dar <b>${trades}</b> ${trades === 1 ? "mainai" : "mainų sandoriai"} tarp komandų` : ""}.`);
+  const top = Object.entries(per).sort((a, b) => b[1] - a[1]);
+  if (top.length) s.push(pick([`Aktyviausias rinkoje – ${tn(top[0][0])} (${top[0][1]} ${perN(top[0][1])}). ${pick(["Telefonas, matyt, dar neatvėso.", "Kažkas labai nori laimėti šį turą.", "Sudėtis perdėliota beveik nuo nulio."], top[0][0] + D.round)}`, `Daugiausia darbo turėjo ${tn(top[0][0])} treneris – ${top[0][1]} ${perN(top[0][1])}.`], top[0][0]));
+  const still = D.teams.map(t => t.title.trim()).filter(t => !per[t]);
+  if (still.length && still.length < D.teams.length) s.push(still.length === 1 ? `Vienintelis sudėties nelietė ${tn(still[0])} – arba labai pasitiki savo žaidėjais, arba pamiršo slaptažodį.` : `Sudėčių nelietė: ${still.map(tn).join(", ")}. Ramybė – irgi strategija.`);
+  const bestIn = ins.map(p => ({ ...p, avg: avgOf(p.name) })).filter(p => p.avg != null).sort((a, b) => b.avg - a.avg)[0];
+  if (bestIn) s.push(`Įdomiausias pirkinys – ${pn(bestIn)} (${esc(tv(bestIn.club))}, sezono vidurkis ${num(bestIn.avg)} FP), kurį pasiėmė ${tn(bestIn.team)}.`);
+  const riskOut = outs.map(p => ({ ...p, avg: avgOf(p.name) })).filter(p => p.avg != null).sort((a, b) => b.avg - a.avg)[0];
+  if (riskOut && riskOut.avg >= 10) s.push(`Drąsiausias sprendimas – ${tn(riskOut.team)} atsisveikino su ${pn(riskOut)}, nors šis vidutiniškai renka ${num(riskOut.avg)} FP. ${pick(["Laikas parodys, ar tai buvo genialu.", "Tikimės, kad treneris žino kažką, ko mes nežinom.", "Rizikinga, bet be rizikos nėra ir šampano."], riskOut.name)}`);
+  const moved = ins.filter(p => outs.some(o => nm(o.name) === nm(p.name) && String(o.team).trim() !== String(p.team).trim()));
+  moved.slice(0, 2).forEach(p => { const o = outs.find(x => nm(x.name) === nm(p.name)); s.push(`${pn(p)} ilgai neliūdėjo: vos ${tn(o.team)} jį atleido, jį pasiėmė ${tn(p.team)}.`); });
+  const byTeam = {};
+  ins.forEach(p => { const t = String(p.team).trim(); (byTeam[t] = byTeam[t] || { in: [], out: [] }).in.push(p); });
+  outs.forEach(p => { const t = String(p.team).trim(); (byTeam[t] = byTeam[t] || { in: [], out: [] }).out.push(p); });
+  const list = Object.entries(byTeam).map(([t, x]) => `<li><b>${esc(t)}</b>: ${x.in.length ? `<span class="txin">+ ${x.in.map(p => esc(p.name)).join(", ")}</span>` : ""}${x.in.length && x.out.length ? " · " : ""}${x.out.length ? `<span class="txout">− ${x.out.map(p => esc(p.name)).join(", ")}</span>` : ""}</li>`).join("");
+  return `<article class="rp rpw"><h3>Perėjimų apžvalga prieš ${D.round} turą</h3><p>${s.join(" ")}</p><ul class="txl">${list}</ul></article>`;
+}
+
+function txNewsHtml() {
+  const log = (TX && TX.log) || [];
+  if (!log.length) return `<div class="sub">Perėjimų naujienos atsiras, kai tik kuri nors komanda pakeis sudėtį.</div>`;
+  return `<div class="sub">Perėjimų naujienos</div><div class="card"><ul class="news">${log.slice(0, 12).map((e, i) => `<li class="mine"><span class="nt">${txWhenE(e)}</span><span>${txNews(e, i)}</span></li>`).join("")}</ul></div>`;
+}
+function renderTx() {
+  const el = document.getElementById("tx"); if (!el) return;
+  const log = (TX && TX.log) || [];
+  if (!log.length) { el.innerHTML = `<div class="card"><div class="ph"><div class="h">Perėjimai ir mainai</div></div><p class="sub" style="padding:0 16px 16px;margin:0">Kol kas perėjimų nėra. Stebėjimas pradėtas – vos tik kuri nors komanda pasiims žaidėją iš laisvos rinkos, atleis jį arba komandos apsikeis žaidėjais, tai atsiras čia (tikrinama kas ~6 min.).</p></div>`; return; }
+  const cnt = {}; D.teams.forEach(t => cnt[t.title] = 0);
+  log.forEach(e => { if (e.type === "trade") { cnt[e.a] = (cnt[e.a] || 0) + 1; cnt[e.b] = (cnt[e.b] || 0) + 1; } else cnt[e.team] = (cnt[e.team] || 0) + txActs(e); });
+  const trades = log.filter(e => e.type === "trade" && e.aGets.length && e.bGets.length).length;
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+  const byR = {}; log.forEach(e => (byR[e.r] = byR[e.r] || []).push(e));
+  el.innerHTML = `<div class="aw">${tile("Iš viso perėjimų", `<b>${log.reduce((s, e) => s + txActs(e), 0)}</b>`)}${tile("Mainų tarp komandų", `<b>${trades}</b>`)}${top[0] && top[0][1] ? tile("Aktyviausias rinkoje", `${esc(top[0][0])} <b>${top[0][1]}</b>`, "perėjimų") : ""}${top.length && top[top.length - 1][1] === 0 ? tile("Ištikimiausias sudėčiai", `${names(top.filter(x => x[1] === 0).map(x => x[0]).slice(0, 3))}`, "dar nepadarė nė vieno perėjimo") : ""}</div>` +
+    Object.keys(byR).sort((a, b) => b - a).map(r => `<div class="sub">Prieš ${r} turą ir jo metu</div><div class="card"><ul class="news">${byR[r].map(e => `<li class="mine"><span class="nt">${txWhenE(e)}</span><span>${txPlain(e)}</span></li>`).join("")}</ul></div>`).join("");
+}
+
+// ---- Sezono „Oskarai“ ----
+let SEAS = null;
+async function loadSeason() {
+  try { const r = await dfetch("data/" + encodeURIComponent(SLUG) + "-season.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { const j = await r.json(); if (!SEAS || JSON.stringify(j.rounds) !== JSON.stringify(SEAS.rounds) || j.deals.length !== SEAS.deals.length) { SEAS = j; if (D) render(); } } } catch (e) {}
+}
+function seasonOscars() {
+  if (!SEAS || !SEAS.rounds || !SEAS.rounds.length) return `<div class="sub">Sezono „Oskarai“ atsiras po pirmojo baigto turo.</div>`;
+  const T = Object.entries(SEAS.teams).map(([t, x]) => ({ t, ...x }));
+  const by = (k, dir) => [...T].sort((a, b) => dir * ((b[k] ?? 0) - (a[k] ?? 0)))[0];
+  const out = [];
+  const ck = by("capPts", 1), cw = by("capPts", -1);
+  out.push(tile("🏆 Kapitonų karalius", `${esc(ck.t)} <b>${num(ck.capPts)}</b>`, "daugiausia kapitonų taškų per sezoną"));
+  const bc = T.filter(x => x.capBest).sort((a, b) => b.capBest.pts - a.capBest.pts)[0];
+  if (bc) out.push(tile("🎯 Geriausias kapitono pasirinkimas", `${esc(bc.capBest.name)} <b>${num(bc.capBest.pts)}</b>`, `${esc(bc.t)}, ${bc.capBest.r} turas`));
+  out.push(tile("🙈 Kapitonų nesėkmė", `${esc(cw.t)} <b>${num(cw.capPts)}</b>`, "mažiausiai kapitonų taškų"));
+  const lb = by("lost", 1), lg = by("lost", -1);
+  out.push(tile("🪑 Suolo karalius", `${esc(lb.t)} <b>−${num(lb.lost)}</b>`, "daugiausia taškų paliko ant suolo"));
+  out.push(tile("🧠 Tiksliausias treneris", `${esc(lg.t)} <b>${lg.lost > 0 ? "−" + num(lg.lost) : "0"}</b>`, "mažiausiai prarado dėl sudėties"));
+  const mvp = SEAS.players[0];
+  if (mvp) out.push(tile("⭐ Sezono MVP", `${esc(mvp.name)} <b>${num(mvp.pts)}</b>`, `${esc(mvp.team)} · ${mvp.n} tur.`));
+  const deal = (SEAS.deals || []).find(x => x.pts > 0);
+  out.push(tile("🤝 Sezono sandoris", deal ? `${esc(deal.name)} <b>${num(deal.pts)}</b>` : "Dar nėra", deal ? `${esc(deal.team)} · įsigytas ${deal.r} ture` : "atsiras po pirmųjų perėjimų"));
+  const rk = Object.entries(SEAS.ranks || {}).map(([t, l]) => ({ t, up: l.length > 1 ? l[0].rank - l[l.length - 1].rank : 0, from: l[0] && l[0].rank, to: l.length && l[l.length - 1].rank }));
+  const up = rk.sort((a, b) => b.up - a.up)[0];
+  if (up && up.up > 0) out.push(tile("🚀 Didžiausias kilimas", `${esc(up.t)} <b>+${up.up}</b>`, `iš ${up.from} į ${up.to} vietą`));
+  // „Sezono turas“ nerodomas – tą patį rodo „Daugiausia taškų per turą“ rekorduose
+  return `<div class="sub">Sezono „Oskarai“ (po ${SEAS.rounds.length} baigt${SEAS.rounds.length === 1 ? "o turo" : "ų turų"})</div><div class="aw">${out.join("")}</div>`;
+}
+
+// ---- Klasikinės lygos sezono rekordai ----
+function classicRecords() {
+  const hist = D.history || {};
+  const done = roundDone();
+  const rounds = Object.keys(hist).map(Number).filter(r => r < D.round || (r === D.round && done)).sort((a, b) => a - b);
+  if (!rounds.length) return "";
+  const val = (t, r) => r === D.round ? (D.teams.find(x => x.title === t) || {}).total ?? 0 : ((hist[r] || {})[t] ?? 0);
+  const titles = D.teams.map(t => t.title);
+  const games = rounds.flatMap(r => titles.map(t => ({ t, r, v: val(t, r) })));
+  const out = [];
+  const hi = topBy(games, g => g.v, 1)[0], lo = topBy(games, g => g.v, -1)[0];
+  out.push(tile("Daugiausia taškų per turą", `${esc(hi.t)} <b>${num(hi.v)}</b>`, `${hi.r} turas`));
+  out.push(tile("Mažiausiai taškų per turą", `${esc(lo.t)} <b>${num(lo.v)}</b>`, `${lo.r} turas`));
+  const st = titles.map(t => { const v = rounds.map(r => val(t, r)); const avg = v.reduce((a, b) => a + b, 0) / v.length;
+    const sd = Math.sqrt(v.reduce((a, b) => a + (b - avg) ** 2, 0) / v.length);
+    const wins = rounds.filter(r => val(t, r) === Math.max(...titles.map(x => val(x, r)))).length;
+    const lasts = rounds.filter(r => val(t, r) === Math.min(...titles.map(x => val(x, r)))).length;
+    const top3 = rounds.filter(r => titles.filter(x => val(x, r) > val(t, r)).length < 3).length;
+    return { t, avg, sd, wins, lasts, top3, sum: v.reduce((a, b) => a + b, 0) }; });
+  const who = arr => arr.length > 2 ? `${arr.length} komandos` : names(arr.map(x => x.t));
+  const bw = topBy(st, x => x.wins, 1); if (bw[0].wins) out.push(tile("Daugiausia turų laimėta", `${who(bw)} <b>${bw[0].wins}</b>`, "kartų surinko daugiausia ture"));
+  const bl = topBy(st, x => x.lasts, 1); if (bl[0].lasts) out.push(tile("Daugiausia kartų paskutiniai", `${who(bl)} <b>${bl[0].lasts}</b>`, "kartų surinko mažiausiai ture"));
+  const t3 = topBy(st, x => x.top3, 1); out.push(tile("Dažniausiai ture top 3", `${who(t3)} <b>${t3[0].top3}</b>`, "kartų tarp trijų geriausių"));
+  const ba = topBy(st, x => x.avg, 1)[0], wa = topBy(st, x => x.avg, -1)[0];
+  out.push(tile("Geriausias vidurkis", `${esc(ba.t)} <b>${num(ba.avg)}</b>`, "taškų per turą"));
+  out.push(tile("Prasčiausias vidurkis", `${esc(wa.t)} <b>${num(wa.avg)}</b>`, "taškų per turą"));
+  if (rounds.length > 1) {
+    const cs = topBy(st, x => x.sd, -1)[0], wild = topBy(st, x => x.sd, 1)[0];
+    out.push(tile("Stabiliausia komanda", `${esc(cs.t)} <b>±${num(cs.sd)}</b>`, "mažiausias taškų svyravimas tarp turų"));
+    out.push(tile("Nenuspėjamiausia komanda", `${esc(wild.t)} <b>±${num(wild.sd)}</b>`, "didžiausias taškų svyravimas tarp turų"));
+    const diffs = rounds.slice(1).map((r, i) => titles.map(t => ({ t, r, d: val(t, r) - val(t, rounds[i]) }))).flat();
+    const imp = topBy(diffs, x => x.d, 1)[0];
+    if (imp && imp.d > 0) out.push(tile("Didžiausias pagerėjimas", `${esc(imp.t)} <b>+${num(imp.d)}</b>`, `${imp.r} ture, palyginti su ankstesniu`));
+  }
+  return `<div class="sub">Sezono rekordai (${rounds.length} baigt${rounds.length === 1 ? "as turas" : "i turai"})</div><div class="aw">${out.join("")}</div>`;
+}
+
+// ---- Tarpusavio dvikovos (H2H) ----
+function h2hRecord(a, b, beforeRound) {
+  const { all } = h2hGames();
+  const g = all.filter(m => (beforeRound == null || m.r < beforeRound) && ((m.a === a && m.b === b) || (m.a === b && m.b === a)));
+  let wa = 0, wb = 0, dr = 0;
+  g.forEach(m => { const sa = m.a === a ? m.as : m.bs, sb = m.a === a ? m.bs : m.as; if (sa > sb) wa++; else if (sb > sa) wb++; else dr++; });
+  const last = g.sort((x, y) => y.r - x.r)[0];
+  return { n: g.length, wa, wb, dr, last };
+}
+function h2hMeetings() {
+  const { all, per } = h2hGames();
+  if (!all.length) return "";
+  const pair = (a, b) => {
+    const g = all.filter(m => (m.a === a && m.b === b) || (m.a === b && m.b === a)).sort((x, y) => x.r - y.r).map(m => ({ r: m.r, x: m.a === a ? m.as : m.bs, y: m.a === a ? m.bs : m.as }));
+    const w = g.filter(m => m.x > m.y).length, l = g.filter(m => m.y > m.x).length, pf = g.reduce((s, m) => s + m.x, 0), pa = g.reduce((s, m) => s + m.y, 0);
+    return { g, w, l, d: g.length - w - l, pf, pa, diff: pf - pa };
+  };
+  const st = D.teams.map(t => { const l = per[t.title] || []; return { t: t.title, w: l.filter(g => g.res === "W").length, d: l.filter(g => g.res === "D").length, sum: l.reduce((a, g) => a + g.pf, 0) }; });
+  const sumOf = {}; st.forEach(x => sumOf[x.t] = x.sum);
+  const order = st.sort((a, b) => (b.w + b.d / 2) - (a.w + a.d / 2) || b.sum - a.sum).map(x => x.t);
+  const sg = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + num(Math.abs(v));
+  const rec = P => `${P.w}–${P.l}${P.d ? "–" + P.d : ""}`;
+  H2HP = [];
+  const matrix = `<div class="card"><div class="x"><table class="stand hm"><thead><tr><th class="l">Komanda</th>${order.map((t, i) => `<th title="${esc(t)}">${i + 1}</th>`).join("")}<th title="Visų sezono turų taškų suma">Taškai</th></tr></thead><tbody>` +
+    order.map((a, i) => `<tr><td class="l"><span class="fa">${i + 1}.</span> ${esc(a)}</td>${order.map(b => {
+      if (a === b) return `<td class="self"></td>`;
+      const P = pair(a, b); if (!P.g.length) return `<td class="fa">–</td>`;
+      const k = H2HP.length; H2HP.push({ a, b, P });
+      return `<td class="${P.w > P.l ? "hw" : P.l > P.w ? "hl" : "hd"}" data-hp="${k}" data-ci="${order.indexOf(b)}" tabindex="0">${rec(P)}<small>${sg(P.diff)}</small></td>`;
+    }).join("")}<td class="pts">${num(sumOf[a] || 0)}</td></tr>`).join("") + `</tbody></table></div></div>`;
+  const pairs = [];
+  H2H_SG = sg; H2H_REC = rec;
+  order.forEach((a, i) => order.slice(i + 1).forEach(b => {
+    let x = a, y = b, P = pair(a, b); if (!P.g.length) return;
+    if (P.l > P.w || (P.l === P.w && P.diff < 0)) { x = b; y = a; P = pair(x, y); }
+    pairs.push({ x, y, P, last: P.g[P.g.length - 1].r });
+  }));
+  pairs.sort((p, q) => q.last - p.last || q.P.g.length - p.P.g.length);
+  const cards = pairs.map(({ x, y, P }) => `<div class="pr"><div class="ph"><span>${esc(x)}</span><b>${rec(P)}</b><span>${esc(y)}</span></div><ul>${P.g.map(m => `<li><span class="fa">${m.r} t.</span><span class="${m.x > m.y ? "sw" : ""}">${num(m.x)}</span><span class="fa">:</span><span class="${m.y > m.x ? "sw" : ""}">${num(m.y)}</span></li>`).join("")}</ul><div class="pt2">Iš viso <b>${num(P.pf)} : ${num(P.pa)}</b> · skirtumas <b class="${P.diff > 0 ? "sw" : P.diff < 0 ? "sl" : ""}">${sg(P.diff)}</b></div></div>`).join("");
+  return `<div class="sub">H2H tarpusavio lentelė · eilutės komandos rezultatas prieš stulpelio komandą (pergalės–pralaimėjimai), po juo – bendras taškų skirtumas · užveskite pelę ar paspauskite langelį – pamatysite visus jų susitikimus · paskutinis stulpelis – visų sezono turų taškai</div>${matrix}<details class="mtsd"><summary>Rodyti visus tarpusavio susitikimus (${pairs.length} porų)</summary><div class="mts">${cards}</div></details>`;
+}
+// ---- H2H lentelės langelio santrauka (užvedus pele / paspaudus) ----
+let H2HP = [], H2H_SG = v => num(v), H2H_REC = P => P.w + "–" + P.l;
+function h2hPopHtml({ a, b, P }) {
+  const sg = H2H_SG;
+  return `<div class="hp-h"><b>${esc(a)}</b><span class="hp-r ${P.w > P.l ? "sw" : P.l > P.w ? "sl" : ""}">${H2H_REC(P)}</span><b>${esc(b)}</b></div>` +
+    `<div class="hp-l">${P.g.map(m => `<div><span class="fa">${m.r} t.</span><span class="${m.x > m.y ? "sw" : ""}">${num(m.x)}</span><span class="fa">:</span><span class="${m.y > m.x ? "sw" : ""}">${num(m.y)}</span></div>`).join("")}</div>` +
+    `<div class="hp-f">Iš viso <b>${num(P.pf)} : ${num(P.pa)}</b> · skirtumas <b class="${P.diff > 0 ? "sw" : P.diff < 0 ? "sl" : ""}">${sg(P.diff)}</b>${P.g.length ? ` · vid. <b>${num(Math.round(P.pf / P.g.length * 100) / 100)} : ${num(Math.round(P.pa / P.g.length * 100) / 100)}</b>` : ""}</div>`;
+}
+(function () {
+  let pop = null, cur = null, shownAt = 0;
+  const hide = () => { if (pop) pop.hidden = true; document.querySelectorAll(".hm .hx").forEach(e => e.classList.remove("hx")); cur = null; };
+  const show = td => {
+    const it = H2HP[+td.dataset.hp]; if (!it) return;
+    if (!pop) { pop = document.createElement("div"); pop.className = "hpop"; pop.setAttribute("role", "tooltip"); document.body.appendChild(pop); }
+    document.querySelectorAll(".hm .hx").forEach(e => e.classList.remove("hx"));
+    const tr = td.parentElement, tb = td.closest("table"), ci = td.cellIndex;
+    tr.classList.add("hx"); tb.querySelectorAll("tr").forEach(r => { const c = r.cells[ci]; if (c) c.classList.add("hx"); });
+    pop.innerHTML = h2hPopHtml(it); pop.hidden = false; cur = td; shownAt = Date.now();
+    place(td);
+  };
+  const place = td => {
+    if (!td.isConnected) { hide(); return; }
+    const r = td.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, vw = document.documentElement.clientWidth;
+    if (r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > vw) { hide(); return; }
+    let x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), vw - w - 8), y = r.bottom + 8;
+    if (y + h > window.innerHeight - 8) y = Math.max(8, r.top - h - 8);
+    pop.style.left = x + "px"; pop.style.top = y + "px";
+  };
+  document.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const td = e.target.closest && e.target.closest("td[data-hp]"); if (td && (td !== cur || !pop || pop.hidden)) show(td); else if (!td && cur && !(e.target.closest && e.target.closest(".hm"))) hide(); });
+  document.addEventListener("click", e => { const td = e.target.closest && e.target.closest("td[data-hp]"); if (td) { if (td === cur && pop && !pop.hidden) { if (Date.now() - shownAt > 500) hide(); } else show(td); } else if (!(e.target.closest && e.target.closest(".hpop"))) hide(); });
+  document.addEventListener("focusin", e => { const td = e.target.closest && e.target.closest("td[data-hp]"); if (td) show(td); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+  window.addEventListener("scroll", () => { if (cur && pop && !pop.hidden) place(cur); }, { passive: true, capture: true });
+})();
+
+// ---- Žaidėjo kortelė ----
+let FPH = null;
+async function loadFph() { if (FPH) return FPH; try { const r = await dfetch("data/fp-hist.json?t=" + Date.now(), { cache: "no-store" }); FPH = r.ok ? await r.json() : {}; } catch (e) { FPH = {}; } return FPH; }
+function findPlayer(id) {
+  for (const t of D.teams) { const p = t.players.find(x => x.id === id); if (p) return { p, team: t.title }; }
+  const q = (D.pool || []).find(x => x.id === id) || (D.fa || []).find(x => x.id === id);
+  return q ? { p: q, team: q.owner != null && D.teams[q.owner] ? D.teams[q.owner].title : null } : null;
+}
+// FP stulpeliai + punktyrinė sezono vidurkio linija + 3 rungtynių slenkančio vidurkio linija
+function fpChart(hist, avg) {
+  if (!hist.length) return "";
+  const W = 44, H = 120, top = 18, base = 96, n = hist.length, w = n * W + 58, vals = hist.filter(x => x.fp != null).map(x => x.fp);
+  const mx = Math.max(1, ...vals, avg || 0), mn = Math.min(0, ...vals), sc = (base - top) / (mx - mn), y = v => base - (v - mn) * sc, x0 = i => i * W + W / 2;
+  const roll = [], played = [];
+  hist.forEach((h, i) => { if (h.fp != null) { played.push(h.fp); if (played.length >= 3) { const l = played.slice(-3); roll.push([x0(i), y(l.reduce((a, b) => a + b, 0) / 3)]); } } });
+  const bars = hist.map((h, i) => { const cx = x0(i); if (h.fp == null) return `<text x="${cx}" y="${base - 4}" class="cv">–</text><text x="${cx}" y="${H - 4}" class="cr">${h.r} t.</text>`;
+    const y1 = Math.min(y(h.fp), y(0)), hh = Math.max(2, Math.abs(y(h.fp) - y(0)));
+    return `<rect x="${cx - 9}" y="${y1}" width="18" height="${hh}" rx="3" class="${avg == null ? "bb" : h.fp > avg ? "bg" : h.fp < avg ? "br" : "bb"}${h.cur ? " bcur" : ""}"><title>${h.r} turas: ${num(h.fp)} FP</title></rect><text x="${cx}" y="${y1 - 4}" class="cv">${num(h.fp)}</text><text x="${cx}" y="${H - 4}" class="cr">${h.r} t.</text>`; }).join("");
+  // reikšmės prie linijų dešinėje; jei per arti – praskiriamos
+  let ya = avg != null ? y(avg) + 4 : null, yr = null, rv = null;
+  if (roll.length) { rv = played.slice(-3).reduce((a, b) => a + b, 0) / 3; yr = roll[roll.length - 1][1] + 4;
+    if (ya != null && Math.abs(ya - yr) < 13) { if (yr <= ya) { yr = ya - 13; } else { yr = ya + 13; } } }
+  const rlab = rv != null ? `<text x="${w - 2}" y="${yr}" class="lt2">3 rg. ${num(Math.round(rv * 10) / 10)}</text>` : "";
+  const al = avg != null ? `<line x1="0" x2="${n * W}" y1="${y(avg)}" y2="${y(avg)}" class="la"/><text x="${w - 2}" y="${ya}" class="lt">vid. ${num(Math.round(avg * 10) / 10)}</text>` : "";
+  const rl = roll.length >= 2 ? `<polyline points="${roll.map(p => p.join(",")).join(" ")}" class="lr"/>` : "";
+  const rd = roll.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3" class="dr"/>`).join("");
+  return `<div class="fpc"><svg viewBox="0 0 ${w} ${H}" width="${w}" height="${H}" role="img" aria-label="FP pagal turus">${bars}${al}</svg></div><div class="fpl"><span><i class="k1"></i>sezono vidurkis${avg != null ? ` <b>${r1(avg)}</b>` : ""}</span><span><i class="k3"></i>virš vidurkio</span><span><i class="k4"></i>po vidurkiu</span></div>`;
+}
+// ---- Eurolygos klubų pavadinimai (pagal Eurolygos kodą) ----
+const CLUB_NAME = { ASV: "LDLC ASVEL Villeurbanne", BAR: "FC Barcelona", BAS: "Baskonia Vitoria-Gasteiz", BES: "Beşiktaş Stambulas", DUB: "Dubai Basketball", HTA: "Hapoel Tel Avivas", IST: "Anadolu Efes Stambulas", MAD: "Real Madrid", MIL: "Olimpia Milano", MUN: "Bayern Miunchenas", OLY: "Olympiacos Pirėjas", PAM: "Valencia Basket", PAN: "Panathinaikos Atėnai", PAR: "Partizan Belgradas", PRS: "Paris Basketball", RED: "Crvena Zvezda Belgradas", TEL: "Maccabi Tel Avivas", ULK: "Fenerbahçe Stambulas", VIR: "Virtus Bologna", ZAL: "Žalgiris Kaunas" };
+const clubName = c => CLUB_NAME[c] || c;
+// turų archyvai (rungtynės ir žaidėjų klubai kiekvieną turą) – kraunami tik atidarius žaidėjo kortelę
+const RARCH = {};
+async function loadArch(r) {
+  const k = D.slug + "|" + r; if (k in RARCH) return RARCH[k];
+  try { const x = await dfetch("data/" + D.slug + "-r" + r + ".json", { cache: "force-cache" }); RARCH[k] = x.ok ? await x.json() : null; } catch (e) { RARCH[k] = null; }
+  return RARCH[k];
+}
+function oppRow(r, club, g, fp, cur) {
+  if (!g) return `<tr><td class="l fa">${r} t.</td><td class="l fa" colspan="2">Rungtynių nėra</td><td>${fp == null ? "–" : num(fp)}</td></tr>`;
+  const home = g.h === club, opp = home ? g.a : g.h, my = home ? g.hs : g.as, ot = home ? g.as : g.hs;
+  const res = g.status === "final" && my != null && ot != null ? `<span class="${my > ot ? "sw" : my < ot ? "sl" : ""}">${my > ot ? "P" : my < ot ? "Pr" : "L"} ${my}:${ot}</span>` : g.status === "live" ? `<span class="sl">LIVE ${my ?? 0}:${ot ?? 0}</span>` : `<span class="fa">${when(g.start)}</span>`;
+  return `<tr${cur ? ' class="curr"' : ""}><td class="l fa">${r} t.</td><td class="l"><span class="fa">${home ? "vs" : "@"}</span> <b>${esc(tv(opp))}</b> <span class="oppn">${esc(clubName(opp))}</span></td><td class="l">${res}</td><td class="pt">${fp == null ? "–" : num(fp)}</td></tr>`;
+}
+async function oppTable(p, hist) {
+  const rows = await Promise.all(hist.map(async h => {
+    if (h.cur) return oppRow(h.r, p.club, p.game != null ? gameOf(p.game) : null, h.fp, true);
+    const A = await loadArch(h.r); if (!A) return "";
+    const all = [...(A.teams || []).flatMap(t => t.players || []), ...(A.pool || []), ...(A.fa || [])];
+    const q = all.find(x => x.id === p.id), club = (q && q.club) || p.club;
+    const g = (A.games || []).find(x => (q && q.game != null && x.id === q.game)) || (A.games || []).find(x => x.h === club || x.a === club);
+    return oppRow(h.r, club, g, h.fp, false);
+  }));
+  const body = rows.filter(Boolean).reverse().join("");
+  return body ? `<div class="sub">Rungtynės pagal turus · prieš ką žaidė</div><div class="x"><table class="stand opp"><thead><tr><th class="l">Turas</th><th class="l">Varžovas</th><th class="l">Rezultatas</th><th>FP</th></tr></thead><tbody>${body}</tbody></table></div>` : "";
+}
+async function openPlayer(id) {
+  const f = findPlayer(id); if (!f) return;
+  const { p, team } = f;
+  const pm = document.getElementById("pm"), body = document.getElementById("pmBody");
+  const head = () => { const h = healthOf(p); return `<div class="pm-h"><div><div class="pm-n">${esc(p.name)}</div><div class="sub">${esc(tv(p.club))}${p.pos ? " · " + esc(p.pos) : ""}${team ? " · " + esc(team) : " · laisvas"}</div></div>${h && h !== "ready" && HL[h] ? hBadge(p) : ""}</div>`; };
+  body.innerHTML = head() + `<div class="sub">Kraunama…</div>`;
+  pm.dataset.openId = id;
+  pm.hidden = false; document.body.style.overflow = "hidden";
+  const H = await loadFph();
+  const rounds = Object.keys(H).map(Number).sort((a, b) => a - b);
+  const hist = rounds.map(r => ({ r, fp: H[r] ? H[r][id] : undefined }));
+  if (viewR == null && (p.fp != null || p.game != null)) hist.push({ r: D.round, fp: p.fp ?? null, cur: true });
+  const vals = hist.filter(x => x.fp != null).map(x => x.fp);
+  // Bėdų turgui ir Lupikai vidurkis – tik iš baigtų turų (einamas turas nesiskaičiuoja)
+  const vals0 = TREND_ON ? hist.filter(x => x.fp != null && !x.cur).map(x => x.fp) : vals;
+  const avg = vals0.length ? vals0.reduce((a, b) => a + b, 0) / vals0.length : null, mx = Math.max(1, ...vals.map(Math.abs));
+  const chart = TREND_ON ? fpChart(hist, avg) : null;
+  const bars = chart ? "" : hist.map(x => `<div class="pb" title="${x.r} turas: ${x.fp == null ? "nežaidė" : num(x.fp)} FP"><span class="pbv">${x.fp == null ? "–" : num(x.fp)}</span><i style="height:${x.fp == null ? 2 : Math.max(3, Math.round(Math.abs(x.fp) / mx * 70))}px" class="${x.fp != null && x.fp < 0 ? "neg" : ""} ${x.cur ? "cur" : ""}"></i><span class="pbr">${x.r} t.</span></div>`).join("");
+  const g = p.game != null ? gameOf(p.game) : null;
+  const gl = g ? `${g.h === p.club ? "vs" : "@"} ${esc(tv(g.h === p.club ? g.a : g.h))} (${esc(clubName(g.h === p.club ? g.a : g.h))}) · ${g.status === "scheduled" ? when(g.start) : g.status === "live" ? "vyksta dabar" : "baigtos " + g.hs + ":" + g.as}` : "šį turą rungtynių nėra arba duomenų dar nėra";
+  body.innerHTML = head() +
+    `<div class="pm-s"><div><span class="sub">Sezono vidurkis</span><b>${avg == null ? "–" : num(avg)}</b></div><div><span class="sub">Sužaidė turų</span><b>${vals0.length}</b></div>${p.min != null ? `<div><span class="sub">Vid. minutės</span><b>${minTxt(p.min)}</b></div>` : ""}<div><span class="sub">Geriausias turas</span><b>${vals.length ? num(Math.max(...vals)) : "–"}</b></div></div>` +
+    `<div class="sub">FP pagal turus</div>${chart || `<div class="pbs">${bars || '<span class="sub">Duomenų dar nėra</span>'}</div>`}` +
+    trendTable(p.id) +
+    `<div class="sub">${D.round} turo rungtynės</div><div class="pm-g">${gl}${p.st ? "<br>" + brief(p.st) : ""}${p.fp != null ? `<br>FP šį turą: <b>${num(p.fp)}</b>` : ""}</div><div id="pmOpp"><div class="sub">Kraunami varžovai…</div></div>`;
+  try { const html = await oppTable(p, hist); const el = document.getElementById("pmOpp"); if (el && document.getElementById("pm").dataset.openId === id) el.innerHTML = html; } catch (e) { const el = document.getElementById("pmOpp"); if (el) el.innerHTML = ""; }
+}
+function closePlayer() { document.getElementById("pm").hidden = true; document.body.style.overflow = ""; }
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-pid]"); if (a) { e.preventDefault(); e.stopPropagation(); openPlayer(a.dataset.pid); return; }
+  if (e.target.id === "pm" || e.target.closest(".pm-x")) closePlayer();
+}, true);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePlayer(); if ((e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.pid) { e.preventDefault(); openPlayer(e.target.dataset.pid); } });
+
+
+// ---- Turo Starting five, mėnesio apdovanojimai ----
+const MONTHS_LT = ["Sausis", "Vasaris", "Kovas", "Balandis", "Gegužė", "Birželis", "Liepa", "Rugpjūtis", "Rugsėjis", "Spalis", "Lapkritis", "Gruodis"];
+const monthName = k => { const [y, m] = k.split("-").map(Number); return MONTHS_LT[m - 1] + " " + y; };
+const starsHtml = n => `<span class="stars" aria-label="${n} iš 5">${"★".repeat(n)}<i>${"★".repeat(5 - n)}</i></span>`;
+let dreamR = null, monthK = null;
+function dreamCard(dream, r, owners) {
+  const list = dream[r] || [];
+  return `<div class="card dt"><div class="dt-h"><button type="button" class="dt-nav" data-dr="-1" aria-label="Ankstesnis turas">‹</button><div><div class="h">⭐ ${r} turo Starting five${list.some(p => p.live) && !roundDone() ? ' <span class="fa">(kol kas, turas vyksta)</span>' : ""}</div><div class="sub">Geriausi turo žaidėjai pagal pozicijas: 2 gynėjai, 2 puolėjai, centras</div></div><button type="button" class="dt-nav" data-dr="1" aria-label="Kitas turas">›</button></div>` +
+    list.map(p => `<div class="dt-r"><span class="dt-p" title="${posName[p.pos] || ""}">${esc(p.pos || "?")}</span><div class="dt-n"><b>${esc(p.name)}</b> <span class="fa">${esc(tv(p.club))}</span><div class="dt-o">${owners(p) || (p.live ? "laisvas žaidėjas" : "")}</div></div><div class="dt-v"><b>${num(p.fp)}</b>${starsHtml(p.stars)}</div></div>`).join("") +
+    `<div class="dt-f">Komandos taškai: <b>${num(list.reduce((a, p) => a + p.fp, 0))}</b> FP · ★ – iki 18, ★★ – 18+, ★★★ – 25+, ★★★★ – 32+, ★★★★★ – 40+ FP</div></div>`;
+}
+function monthCard(months, k, owners, teamLbl) {
+  const M = months[k]; if (!M) return "";
+  const mv = M.mvp[0], bt = M.bitter[0], tp = M.top[0];
+  return `<div class="card dt"><div class="dt-h"><button type="button" class="dt-nav" data-mo="-1" aria-label="Ankstesnis mėnuo">‹</button><div><div class="h">📅 ${monthName(k)}</div><div class="sub">${M.rounds.length === 1 ? M.rounds[0] + " turas" : M.rounds[0] + "–" + M.rounds[M.rounds.length - 1] + " turai"}</div></div><button type="button" class="dt-nav" data-mo="1" aria-label="Kitas mėnuo">›</button></div>
+    <div class="aw">` +
+    (mv ? tile("👑 Mėnesio MVP", `${esc(mv.name)} <b>${num(mv.fp)}</b>`, `${esc(tv(mv.club))} · ${mv.n} ${mv.n === 1 ? "turas" : "turai"} · geriausias ${num(mv.best)} FP<br>${owners(mv)}`) : "") +
+    (tp ? tile("🏆 Mėnesio komanda", `${teamLbl(tp)} <b>${num(tp.pts)}</b>`, `${tp.n} ${tp.n === 1 ? "turas" : "turai"}${tp.w + tp.l ? ` · ${tp.w}–${tp.l}` : ""}`) : "") +
+    (bt ? tile("🧊 Šalčiausia mėnesio komanda", `${teamLbl(bt)} <b>${num(bt.pts)}</b>`, `${bt.n} ${bt.n === 1 ? "turas" : "turai"}${bt.w + bt.l ? ` · ${bt.w}–${bt.l}` : ""} · ${pick(["Kava šį mėnesį buvo labai karti.", "Mėnuo, kurį norisi pamiršti.", "Citrinos – ir tos saldesnės.", "Kitas mėnuo tikrai bus geresnis. Tikrai."], k + bt.team)}`) : "") +
+    `</div>${M.mvp.length > 1 ? `<div class="sub">MVP lenktynės: ${M.mvp.map((p, i) => `${i + 1}. ${esc(p.name)} (${num(p.fp)})`).join(" · ")}</div>` : ""}</div>`;
+}
+// einamo turo penketas skaičiuojamas iš gyvų duomenų, kol turas dar nebaigtas
+function liveDream() {
+  if (!SEAS || !SEAS.dream || !D.pool) return; const ex = SEAS.dream[D.round]; if (ex && !ex.some(x => x.live)) return;
+  const pool = D.pool.filter(p => p.fp != null && p.st).sort((a, b) => b.fp - a.fp); if (pool.length < 5) return;
+  const used = new Set(), out = [];
+  const take = (pos, n) => { for (const p of pool) { if (out.filter(x => x.slot === pos).length >= n) break; if (!used.has(p) && p.pos === pos) { used.add(p); out.push({ p, slot: pos }); } } };
+  take("G", 2); take("F", 2); take("C", 1);
+  for (const p of pool) { if (out.length >= 5) break; if (!used.has(p)) { used.add(p); out.push({ p, slot: p.pos || "?" }); } }
+  const ord = { G: 0, F: 1, C: 2 }, st = fp => fp >= 40 ? 5 : fp >= 32 ? 4 : fp >= 25 ? 3 : fp >= 18 ? 2 : 1;
+  SEAS.dream[D.round] = out.sort((a, b) => (ord[a.slot] ?? 3) - (ord[b.slot] ?? 3) || b.p.fp - a.p.fp).map(({ p }) => ({ name: p.name, club: p.club, pos: p.pos, fp: p.fp, stars: st(p.fp), own: p.owner != null && D.teams[p.owner] ? [{ team: D.teams[p.owner].title.trim() }] : [], live: true }));
+}
+function dreamSection() {
+  liveDream();
+  if (!SEAS || !SEAS.dream || !Object.keys(SEAS.dream).length) return "";
+  const rs = Object.keys(SEAS.dream).map(Number).sort((a, b) => a - b), ms = Object.keys(SEAS.months || {}).sort();
+  if (dreamR == null || !rs.includes(dreamR)) dreamR = rs[rs.length - 1];
+  if (monthK == null || !ms.includes(monthK)) monthK = ms[ms.length - 1];
+  const owners = p => p.own ? p.own.map(o => esc(o.team)).join(", ") : "";
+  return `<div class="sub">Žaidėjų apdovanojimai</div><div class="dts">${dreamCard(SEAS.dream, dreamR, owners)}${monthK ? monthCard(SEAS.months, monthK, owners, x => esc(x.team)) : ""}</div>`;
+}
+function bindDream(el) {
+  el.querySelectorAll("[data-dr]").forEach(b => b.addEventListener("click", () => { const rs = Object.keys(SEAS.dream).map(Number).sort((a, b) => a - b); const i = rs.indexOf(dreamR) + +b.dataset.dr; if (i >= 0 && i < rs.length) { dreamR = rs[i]; renderSeason(); } }));
+  el.querySelectorAll("[data-mo]").forEach(b => b.addEventListener("click", () => { const ms = Object.keys(SEAS.months).sort(); const i = ms.indexOf(monthK) + +b.dataset.mo; if (i >= 0 && i < ms.length) { monthK = ms[i]; renderSeason(); } }));
+}
+
+// ---- Komandos kortelė ----
+function openTeam(title) {
+  const T = D.teams.find(t => t.title === title); if (!T) return;
+  const pm = document.getElementById("pm"), body = document.getElementById("pmBody");
+  const S = SEAS && SEAS.teams ? SEAS.teams[title] : null, rounds = (SEAS && SEAS.teamRounds && SEAS.teamRounds[title]) || [];
+  const hist = [...rounds]; if (viewR == null && !hist.some(x => x.r === D.round) && D.games.some(g => g.status !== "scheduled")) hist.push({ r: D.round, pts: T.official ?? T.total, cur: true });
+  let place = "–", rec = "", form = "";
+  if (D.format === "h2h") {
+    const { per } = h2hGames(); const st = D.teams.map(t => { const l = per[t.title] || []; return { t: t.title, w: l.filter(g => g.res === "W").length, d: l.filter(g => g.res === "D").length, l: l.filter(g => g.res === "L").length, pf: l.reduce((a, g) => a + g.pf, 0) }; }).sort((a, b) => (b.w + b.d / 2) - (a.w + a.d / 2) || b.pf - a.pf);
+    const me = st.find(x => x.t === title); place = st.indexOf(me) + 1; rec = `${me.w}–${me.l}${me.d ? "–" + me.d : ""}`;
+    form = (per[title] || []).slice(-5).map(g => `<span class="fch ${g.res === "W" ? "w" : g.res === "L" ? "l" : ""}" title="${g.r} t.: ${num(g.pf)} : ${num(g.pa)} prieš ${esc(g.opp)}">${g.res === "W" ? "P" : g.res === "L" ? "Pr" : "L"}</span>`).join("");
+  } else {
+    const hs = D.history || {}, rr = Object.keys(hs).map(Number).filter(r => r <= D.round);
+    const tot = t => rr.reduce((a, r) => a + (r === D.round ? t.total : ((hs[r] || {})[t.title] ?? 0)), 0);
+    const o = [...D.teams].sort((a, b) => tot(b) - tot(a)); place = o.indexOf(T) + 1; rec = num(tot(T)) + " tšk.";
+    const rk = (SEAS && SEAS.ranks && SEAS.ranks[title]) || []; form = rk.slice(-5).map(x => `<span class="fch" title="${x.r} turas">${x.rank}.</span>`).join("");
+  }
+  const vals = hist.map(x => x.pts), avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null, mx = Math.max(1, ...vals);
+  const bars = hist.map(x => `<div class="pb" title="${x.r} turas: ${num(x.pts)}"><span class="pbv">${num(x.pts)}</span><i style="height:${Math.max(3, Math.round(x.pts / mx * 70))}px" class="${x.cur ? "cur" : ""}"></i><span class="pbr">${x.r} t.</span></div>`).join("");
+  const top = (SEAS && SEAS.teamTop && SEAS.teamTop[title]) || [];
+  const h2h = D.format === "h2h" ? D.teams.filter(t => t.title !== title).map(t => { const R = h2hRecord(title, t.title); return R.n ? `<div class="dt-r sm"><div class="dt-n">${esc(t.title)}</div><div class="dt-v"><b class="${R.wa > R.wb ? "sw" : R.wb > R.wa ? "sl" : ""}">${R.wa}–${R.wb}${R.dr ? "–" + R.dr : ""}</b></div></div>` : ""; }).join("") : "";
+  body.innerHTML = `<div class="pm-h"><div><div class="pm-n">${esc(title)}</div><div class="sub">${esc(NAMES[SLUG] || "")} · ${place} vieta${D.format === "h2h" ? " · " + rec : ""}</div></div></div>
+    <div class="pm-s"><div><span class="sub">Vieta</span><b>${place}</b></div><div><span class="sub">${D.format === "h2h" ? "Pergalės–pralaim." : "Taškai"}</span><b>${rec}</b></div><div><span class="sub">Vidurkis</span><b>${avg == null ? "–" : num(avg)}</b></div></div>
+    ${form ? `<div class="sub">Forma (paskutiniai turai)</div><div class="frm2">${form}</div>` : ""}
+    <div class="sub">Taškai pagal turus</div><div class="pbs">${bars || '<span class="sub">Duomenų dar nėra</span>'}</div>
+    ${S ? `<div class="pm-s"><div><span class="sub">Geriausias turas</span><b>${S.best ? num(S.best.pts) : "–"}</b></div><div><span class="sub">Kapitonai iš viso</span><b>${num(S.capPts)}</b></div><div><span class="sub">Palikta ant suolo</span><b>${num(S.lost)}</b></div></div>` : ""}
+    ${top.length ? `<div class="sub">Geriausi komandos žaidėjai (taškai komandai)</div>${top.map((p, i) => `<div class="dt-r sm"><span class="dt-p">${i + 1}</span><div class="dt-n"><b>${esc(p.name)}</b> <span class="fa">${esc(tv(p.club))}</span></div><div class="dt-v"><b>${num(p.pts)}</b><span class="fa">${p.n} t.</span></div></div>`).join("")}` : ""}
+    ${h2h ? `<div class="sub">Tarpusavio rezultatai</div>${h2h}` : ""}
+    ${/^hla/.test(SLUG) ? `<a class="cuplink" href="cup.html">🏆 Komandos kelias HLA Taurėje →</a>` : ""}`;
+  pm.hidden = false; document.body.style.overflow = "hidden";
+}
+document.addEventListener("click", e => { const a = e.target.closest("[data-team]"); if (a) { e.preventDefault(); e.stopPropagation(); openTeam(a.dataset.team); } }, true);
+
+// ---- Bendras progresas (grafikas po lentele) ----
+let progMetric = null, progSel = null, progHover = null, progExtra = [];
+const PCOL = ["#3b82f6", "#22c55e", "#a855f7", "#ef4444", "#14b8a6", "#eab308", "#ec4899", "#94a3b8"];
+// spalva: pagrindinė (mano / pasirinkta) – oranžinė, kitos pažymėtos – iš paletės pagal pasirinkimo eilę
+const progColor = t => t === progSel ? "var(--cap)" : progExtra.includes(t) ? PCOL[progExtra.indexOf(t) % PCOL.length] : null;
+function progressData() {
+  const titles = D.teams.map(t => t.title);
+  const started = D.games.some(g => g.status !== "scheduled");
+  if (D.format === "h2h") {
+    const { per } = h2hGames();
+    const rounds = [...new Set(Object.values(per).flatMap(l => l.map(g => g.r)))].sort((a, b) => a - b);
+    const cumW = {}, cumP = {};
+    titles.forEach(t => { let w = 0, p = 0; cumW[t] = []; cumP[t] = [];
+      rounds.forEach(r => { const g = (per[t] || []).find(x => x.r === r); if (g) { w += g.res === "W" ? 1 : g.res === "D" ? 0.5 : 0; p += g.pf; } cumW[t].push(w); cumP[t].push(Math.round(p * 100) / 100); }); });
+    const rank = {}; titles.forEach(t => rank[t] = []);
+    rounds.forEach((r, i) => [...titles].sort((a, b) => cumW[b][i] - cumW[a][i] || cumP[b][i] - cumP[a][i]).forEach((t, k) => rank[t].push(k + 1)));
+    const perR = {}; titles.forEach(t => perR[t] = rounds.map(r => { const g = (per[t] || []).find(x => x.r === r); return g ? Math.round(g.pf * 100) / 100 : 0; }));
+    return { rounds, metrics: { wins: { label: "Pergalės", s: cumW, int: true }, rank: { label: "Vieta", s: rank, rank: true }, pts: { label: "Taškai", s: cumP }, round: { label: "Turo taškai", s: perR, note: "Kiek taškų surinkta kiekviename ture" } }, def: "wins", note: "Sukauptos pergalės po kiekvieno baigto turo" };
+  }
+  const hist = D.history || {};
+  let rounds = Object.keys(hist).map(Number).filter(r => r <= D.round).sort((a, b) => a - b);
+  if (!started) rounds = rounds.filter(r => r !== D.round);
+  const val = (t, r) => r === D.round ? (D.teams.find(x => x.title === t) || {}).total || 0 : ((hist[r] || {})[t] ?? 0);
+  const cum = {}; titles.forEach(t => { let s = 0; cum[t] = rounds.map(r => (s += val(t, r), Math.round(s * 100) / 100)); });
+  const rank = {}; titles.forEach(t => rank[t] = []);
+  rounds.forEach((r, i) => [...titles].sort((a, b) => cum[b][i] - cum[a][i]).forEach((t, k) => rank[t].push(k + 1)));
+  const gap = {}; titles.forEach(t => gap[t] = rounds.map((r, i) => Math.round((cum[t][i] - Math.max(...titles.map(x => cum[x][i]))) * 100) / 100));
+  const perR = {}; titles.forEach(t => perR[t] = rounds.map(r => Math.round(val(t, r) * 100) / 100));
+  return { rounds, metrics: { pts: { label: "Taškai", s: cum }, round: { label: "Turo taškai", s: perR, note: "Kiek taškų surinkta kiekviename ture" }, rank: { label: "Vieta", s: rank, rank: true }, gap: { label: "Atsilikimas", s: gap } }, def: "pts",
+    note: "Sukaupti taškai po kiekvieno turo" + (started && !roundDone() ? " · einamasis turas dar vyksta" : "") };
+}
+var progMine = null;
+function progressShell() {
+  const P = progressData(); if (!P.rounds.length) return "";
+  if (!progMetric || !P.metrics[progMetric]) progMetric = P.def;
+  const titles = D.teams.map(t => t.title);
+  const mine = myTeam() ? titles.find(t => t.trim() === myTeam().trim()) : null;
+  if (mine && progMine !== mine) { progSel = mine; progMine = mine; }   // pasirinkus „Mano komanda“ – ji paryškinama grafike
+  if (!progSel || !titles.includes(progSel)) { const s = P.metrics.rank.s; progSel = titles.find(t => s[t][s[t].length - 1] === 1) || titles[0]; }
+  return `<div class="card prog"><div class="ph"><div><div class="h">Bendras progresas</div><div class="sub" id="progNote">${esc(P.metrics[progMetric].note ? P.metrics[progMetric].note : P.metrics[progMetric].rank ? "Vieta lentelėje po kiekvieno turo" : progMetric === "gap" ? "Atsilikimas nuo lyderio po kiekvieno turo" : P.note)}</div></div>
+    <div class="seg" role="group" aria-label="Rodiklis">${Object.entries(P.metrics).map(([k, m]) => `<button aria-pressed="${k === progMetric}" data-pm="${k}">${m.label}</button>`).join("")}</div></div>
+    <div class="sub" style="padding:0 16px 6px">Spausk komandas, kad palygintum – kiekviena gaus savo spalvą</div><div class="pchips" role="group" aria-label="Paryškinti komandą">${titles.map((t, i) => `<button aria-pressed="${!!progColor(t)}" data-ps="${i}"${progColor(t) ? ` style="border-color:${progColor(t)};color:${progColor(t)}"` : ""}>${t === mine ? "⭐ " : ""}${esc(t)}</button>`).join("")}</div>
+    <div class="pwrap" id="progWrap"><svg id="progSvg" role="img" aria-label="Komandų progreso grafikas"></svg><div class="ptip" id="progTip" hidden></div></div></div>`;
+}
+function drawProgress() {
+  const wrap = document.getElementById("progWrap"); if (!wrap || wrap.clientWidth < 60) return;
+  const P = progressData(), M = P.metrics[progMetric], titles = D.teams.map(t => t.title), R = P.rounds;
+  const W = wrap.clientWidth, H = W < 520 ? 220 : 280, mL = 44, mR = W < 520 ? 16 : 90, mT = 14, mB = 28;
+  const all = titles.flatMap(t => M.s[t]);
+  let lo, hi;
+  if (M.rank) { lo = 1; hi = titles.length; } else { lo = Math.min(0, ...all); hi = Math.max(0, ...all); if (hi === lo) hi = lo + 1; }
+  const x = i => R.length === 1 ? mL + (W - mL - mR) / 2 : mL + i * (W - mL - mR) / (R.length - 1);
+  const y = v => M.rank ? mT + (v - 1) * (H - mT - mB) / Math.max(1, titles.length - 1) : mT + (hi - v) * (H - mT - mB) / (hi - lo);
+  const ticks = M.rank ? titles.map((_, i) => i + 1) : (() => { const step = Math.pow(10, Math.floor(Math.log10((hi - lo) / 4 || 1))); const nice = [1, 2, 2.5, 5, 10].map(m => m * step).find(s => (hi - lo) / s <= 5) || step * 10; const a = []; for (let v = Math.ceil(lo / nice) * nice; v <= hi + 1e-9; v += nice) a.push(Math.round(v * 100) / 100); return a; })();
+  const fmtV = v => M.int ? String(v) : num(v);
+  let g = `<g class="pgrid">${ticks.map(v => `<line x1="${mL}" x2="${W - mR}" y1="${y(v)}" y2="${y(v)}"/><text x="${mL - 8}" y="${y(v) + 4}" text-anchor="end">${M.rank ? v + "." : fmtV(v)}</text>`).join("")}</g>`;
+  const stepX = R.length > 12 ? Math.ceil(R.length / 10) : 1;
+  g += `<g class="pax">${R.map((r, i) => i % stepX === 0 || i === R.length - 1 ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${r} t.</text>` : "").join("")}</g>`;
+  const rk = t => t === progSel ? 3 : progExtra.includes(t) ? 2 : t === progHover ? 1 : 0;
+  const order = [...titles].sort((a, b) => rk(a) - rk(b));
+  order.forEach(t => {
+    const i = titles.indexOf(t), s = M.s[t], col = progColor(t), cls = t === progSel ? "sel" : col ? "ext" : t === progHover ? "hov" : "", st = col ? ` style="stroke:${col}${t !== progSel ? "" : ""}"` : "", fs = col ? ` style="fill:${col}"` : "";
+    const d = s.map((v, k) => `${k ? "L" : "M"}${x(k).toFixed(1)},${y(v).toFixed(1)}`).join("");
+    if (R.length > 1) g += `<path class="pl ${cls}" d="${d}"${st}/>`;
+    g += `<circle class="pd ${cls}" data-pt="${i}" cx="${x(s.length - 1)}" cy="${y(s[s.length - 1])}" r="${col ? 5 : 3.5}"${fs}/>`;
+  });
+  if (W >= 520) [progSel, ...progExtra].forEach(tt => { const ss = M.s[tt]; if (!ss) return; g += `<text class="plab" style="fill:${progColor(tt)}" x="${x(ss.length - 1) + 9}" y="${y(ss[ss.length - 1]) + 4}">${esc(tt.trim().length > 12 ? tt.trim().slice(0, 11) + "…" : tt.trim())} ${M.rank ? ss[ss.length - 1] + "." : fmtV(ss[ss.length - 1])}</text>`; });
+  g += `<line class="pcross" id="progCross" y1="${mT}" y2="${H - mB}" x1="-10" x2="-10"/><rect class="phov" x="${mL - 20}" y="0" width="${W - mL - mR + 40}" height="${H}"/>`;
+  const svg = document.getElementById("progSvg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+  const tip = document.getElementById("progTip"), cross = document.getElementById("progCross");
+  const show = ev => {
+    const rc = svg.getBoundingClientRect(), px = ev.clientX - rc.left;
+    let k = 0, best = 1e9; R.forEach((_, i) => { const d = Math.abs(x(i) - px); if (d < best) { best = d; k = i; } });
+    cross.setAttribute("x1", x(k)); cross.setAttribute("x2", x(k));
+    const rows = [...titles].sort((a, b) => M.rank ? M.s[a][k] - M.s[b][k] : M.s[b][k] - M.s[a][k]);
+    tip.innerHTML = `<div class="pt-h">${R[k]} turas</div>` + rows.map(t => `<div class="pt-r ${t === progSel ? "sel" : ""}"${progColor(t) ? ` style="color:${progColor(t)}"` : ""}><span>${esc(t)}</span><b>${M.rank ? M.s[t][k] + "." : fmtV(M.s[t][k])}</b></div>`).join("");
+    tip.hidden = false;
+    const tw = tip.offsetWidth; let left = x(k) + 12; if (left + tw > W) left = x(k) - tw - 12; if (left < 0) left = 4;
+    tip.style.left = left + "px"; tip.style.top = "6px";
+  };
+  const hide = () => { tip.hidden = true; cross.setAttribute("x1", -10); cross.setAttribute("x2", -10); };
+  const hov = svg.querySelector(".phov");
+  hov.addEventListener("pointermove", show); hov.addEventListener("pointerdown", show); hov.addEventListener("pointerleave", hide);
+}
+function bindProgress() {
+  const card = document.querySelector(".prog"); if (!card) return;
+  card.querySelectorAll("[data-pm]").forEach(b => b.addEventListener("click", () => { progMetric = b.dataset.pm; card.querySelectorAll("[data-pm]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    const P = progressData(), M = P.metrics[progMetric]; document.getElementById("progNote").textContent = M.note ? M.note : M.rank ? "Vieta lentelėje po kiekvieno turo" : progMetric === "gap" ? "Atsilikimas nuo lyderio po kiekvieno turo" : P.note; drawProgress(); }));
+  card.querySelectorAll("[data-ps]").forEach(b => b.addEventListener("click", () => {
+    const tt = D.teams[+b.dataset.ps].title;
+    if (tt === progSel) { if (tt !== progMine && progExtra.length) progSel = progExtra.shift(); }          // pagrindinės nenuimame, jei ji vienintelė
+    else if (progExtra.includes(tt)) progExtra = progExtra.filter(x => x !== tt);
+    else progExtra.push(tt);
+    card.querySelectorAll("[data-ps]").forEach(x => { const c = progColor(D.teams[+x.dataset.ps].title); x.setAttribute("aria-pressed", String(!!c)); x.style.borderColor = c || ""; x.style.color = c || ""; });
+    drawProgress();
+  }));
+  drawProgress();
+}
+let progRT = null;
+window.addEventListener("resize", () => { clearTimeout(progRT); progRT = setTimeout(drawProgress, 150); });
+
+// ---- Gyvi Eurolygos duomenys tiesiai iš naršyklės (kas 30 s rungtynių metu) ----
+const secs = m => { if (!m || m === "DNP") return 0; const [a, b] = String(m).split(":").map(Number); return a * 60 + (b || 0); };
+const statArray = p => [secs(p.Minutes), p.Points, p.FieldGoalsMade2, p.FieldGoalsAttempted2, p.FieldGoalsMade3, p.FieldGoalsAttempted3, p.FreeThrowsMade, p.FreeThrowsAttempted, p.OffensiveRebounds, p.DefensiveRebounds, p.TotalRebounds, p.Assistances, p.Steals, p.BlocksFavour, p.BlocksAgainst, p.Turnovers, p.FoulsCommited, p.FoulsReceived, p.Valuation].map(v => Number(v) || 0);
+const elGet = (what, code) => fetch(`${EL}/${what}?gamecode=${code}&seasoncode=${SEASON}`, { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(t => t ? JSON.parse(t) : null).catch(() => null);
+
+async function pollLive() {
+  if (!D || viewR != null) return;
+  const now = Date.now();
+  const active = D.games.filter(g => g.status === "live" || (g.status === "scheduled" && g.start && new Date(g.start).getTime() - 5 * 60000 <= now));
+  if (!active.length) return;
+  // surandame Eurolygos kodus rungtynėms, kurių dar nežinome
+  if (active.some(g => typeof g.id !== "number")) {
+    const base = (D.round - 1) * 10;
+    const hs = await Promise.all(Array.from({ length: 12 }, (_, i) => elGet("Header", base + i + 1).then(h => [base + i + 1, h])));
+    for (const [code, h] of hs) if (h && h.CodeTeamA) {
+      const g = D.games.find(x => x.h === h.CodeTeamA.trim() && x.a === h.CodeTeamB.trim());
+      if (g && typeof g.id !== "number") { D.pool.forEach(p => { if (p.game === g.id) p.game = code; }); D.teams.forEach(t => t.players.forEach(p => { if (p.game === g.id) p.game = code; })); g.id = code; }
+    }
+  }
+  let changed = false;
+  for (const g of active) {
+    if (typeof g.id !== "number") continue;
+    const [h, bx] = await Promise.all([elGet("Header", g.id), elGet("Boxscore", g.id)]);
+    if (h && h.CodeTeamA) {
+      const hs = parseInt(h.ScoreA, 10), as = parseInt(h.ScoreB, 10);
+      const started = h.Live || hs > 0 || as > 0;
+      if (started) { g.hs = hs; g.as = as; g.status = h.Live ? "live" : "final"; g.q = String(h.Quarter || "").trim(); g.clock = String(h.RemainingPartialTime || "").trim(); changed = true; }
+    }
+    if (bx && bx.Stats) for (const side of bx.Stats) for (const p of side.PlayersStats || []) {
+      const club = String(p.Team || "").trim(); const [last, first] = String(p.Player).split(",").map(x => x.trim());
+      const key = norm((first || "") + " " + last), lkey = norm(last);
+      const dnp = p.Minutes === "DNP" || !p.Minutes;
+      const upd = o => { o.st = dnp ? null : statArray(p); o.s = p.IsStarter ? 1 : 0; o.oc = p.IsPlaying ? 1 : 0; o.dnp = dnp; o.game = g.id; };
+      let owned = null;
+      D.teams.forEach((t, ti) => t.players.forEach(x => { if (x.club === club && (norm(x.name) === key || norm(x.name).split(" ").pop() === lkey)) { upd(x); owned = { ti, x }; } }));
+      if (dnp) continue;
+      let pe = D.pool.find(x => x.club === club && (norm(x.name) === key || norm(x.name).split(" ").pop() === lkey));
+      if (!pe) { pe = { name: owned ? owned.x.name : title((first ? first + " " : "") + last), club, fp: owned ? owned.x.fp : null, owner: owned ? owned.ti : null, card: owned ? owned.x.card : null, cap: owned ? owned.x.cap : false }; D.pool.push(pe); }
+      upd(pe); changed = true;
+    }
+  }
+  if (changed) { liveAt = new Date().toISOString(); render(); }
+}
+
+async function load() {
+  loadInj(); loadBni(); loadTx(); loadCoach(); loadSeason();
+  try {
+    const res = await dfetch("data/" + encodeURIComponent(SLUG) + ".json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error(res.status);
+    const d = await res.json();
+    if (CUR && d.updated === CUR.updated) return;
+    // ar serveris jau turi galutinius BN poros rezultatus (gyvai baigtos rungtynės dar neturi)
+    d._srvDone = d.games.length > 0 && d.games.every(g => g.status === "final");
+    CUR = d;
+    if (viewR != null && viewR >= d.round) viewR = null;
+    if (viewR == null) { D = d; render(); pollLive(); }
+    else render();
+    document.getElementById("err").hidden = true;
+  } catch (e) {
+    if (!D) { const el = document.getElementById("err"); el.hidden = false; el.textContent = "Nepavyko įkelti duomenų. Pabandykite atnaujinti puslapį po kelių minučių."; }
+  }
+}
+
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+  activeTab = b.dataset.t;
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+  ["fantasy", "el", "players", "season", "reporter", "tx", "trade"].forEach(id => document.getElementById(id).hidden = id !== activeTab);
+  if (activeTab === "trade") renderTrade();
+}));
+
+
+// ---- Mano komanda ----
+const myTeam = () => (typeof store !== "undefined" && store.get("my:" + SLUG)) || "";
+function renderMyBar() {
+  const el = document.getElementById("mybar"); if (!el || !D) return;
+  const cur = myTeam(), titles = (CUR || D).teams.map(t => t.title);
+  el.innerHTML = `<label for="mySel">⭐ Mano komanda</label><select id="mySel"><option value="">— pasirink savo komandą —</option>${titles.map(x => `<option value="${esc(x)}"${x.trim() === cur.trim() && cur ? " selected" : ""}>${esc(x)}</option>`).join("")}</select>`;
+  el.querySelector("select").addEventListener("change", e => { store.set("my:" + SLUG, e.target.value); TR = { give: [], get: [] }; TRA = ""; render(); });
+}
+function myPlace(T) {
+  if (D.format === "h2h") {
+    const { per } = h2hGames();
+    const rows = D.teams.map(t => { const l = per[t.title] || []; return { t: t.title, w: l.filter(g => g.res === "W").length, d: l.filter(g => g.res === "D").length, l: l.filter(g => g.res === "L").length, pf: l.reduce((a, g) => a + g.pf, 0) }; })
+      .sort((a, b) => (b.w + b.d / 2) - (a.w + a.d / 2) || b.pf - a.pf);
+    const i = rows.findIndex(x => x.t === T.title), r = rows[i];
+    return { place: i + 1, line: `${num(r.w + r.d / 2)}–${r.l} · ${num(r.pf)} tšk.` };
+  }
+  const hist = D.history || {};
+  const season = t => Object.entries(hist).reduce((s, [r, m]) => s + (Number(r) === D.round ? rptsOf(t) : (m[t.title] || 0)), 0) || rptsOf(t);
+  const o = [...D.teams].sort((a, b) => season(b) - season(a));
+  const i = o.findIndex(x => x.title === T.title);
+  return { place: i + 1, line: `${num(season(T))} tšk.${i ? ` · iki lyderio ${num(season(o[0]) - season(T))}` : " · lyderis"}` };
+}
+function myCard() {
+  const me = myTeam(); if (!me) return "";
+  const i = D.teams.findIndex(t => t.title.trim() === me.trim()); if (i < 0) return "";
+  const T = D.teams[i], P = myPlace(T), done = roundDone();
+  const cap = T.players.find(p => p.cap);
+  const parts = [];
+  parts.push(`<div class="myk"><span class="sub">Vieta</span><b>${P.place}</b><span class="sub">${P.line}</span></div>`);
+  parts.push(`<div class="myk"><span class="sub">${D.round} turo taškai</span><b>${num(T.official ?? T.total)}${LVB(liveN(T))}</b><span class="sub">${teamSub(T) || (done ? "turas baigtas" : "")}</span></div>`);
+  if (D.format === "h2h" && D.matchups) {
+    const m = D.matchups.find(x => x.a === T.title || x.b === T.title);
+    if (m) {
+      const opp = m.a === T.title ? m.b : m.a, off = done && srvDone() && (m.as > 0 || m.bs > 0);
+      const my = off ? (m.a === T.title ? m.as : m.bs) : tot(T.title), op = off ? (m.a === T.title ? m.bs : m.as) : tot(opp);
+      const O = D.teams.find(x => x.title === opp), pr = O ? projection(O) : null, mp = projection(T);
+      const st = D.games.some(g => g.status !== "scheduled");
+      parts.push(`<div class="myk"><span class="sub">Varžovas</span><b class="${my > op ? "up" : my < op ? "dn" : ""}">${num(my)} : ${num(op)}</b><span class="sub">${esc(opp)}${!done && st ? ` · prognozė ~${num(mp.proj)}:${num(pr ? pr.proj : 0)}` : !st ? ` · prognozė ~${num(mp.proj)}:${num(pr ? pr.proj : 0)}` : ""}</span></div>`);
+    }
+  }
+  if (cap) parts.push(`<div class="myk"><span class="sub">Kapitonas</span><b>${esc(cap.name)}</b><span class="sub">${cap.fp != null ? num(cap.fp * 2) + " tšk. (×2)" : cap.avg != null ? "vidurkis " + num(cap.avg) : ""}</span></div>`);
+  const hurt = T.players.filter(p => healthOf(p) !== "ready");
+  const left = T.players.filter(p => p.mult > 0 && playerState(p) === "toplay").length;
+  const notes = [];
+  if (hurt.length) notes.push(`<b>Traumos:</b> ${hurt.map(p => `${esc(p.name)}${hBadge(p)}${p.mult > 0 ? ` <span class="warn">${p.cap ? "kapitonas!" : p.card.startsWith("b") ? "ant suolo" : "starte!"}</span>` : ""}`).join(", ")}`);
+  const outGood = T.players.filter(p => p.mult === 0 && healthOf(p) === "ready" && p.avg != null).sort((a, b) => b.avg - a.avg)[0];
+  const weak = T.players.filter(p => p.mult > 0 && !p.card.startsWith("b") && p.avg != null).sort((a, b) => a.avg - b.avg)[0];
+  if (!done && outGood && weak && outGood.avg > weak.avg + 3) notes.push(`<b>Patarimas:</b> rezerve sėdi ${esc(outGood.name)} (vid. ${num(outGood.avg)}), o starte – ${esc(weak.name)} (vid. ${num(weak.avg)}).`);
+  if (left && !done) notes.push(`Dar žais: <b>${left}</b> ${left % 10 === 1 && left % 100 !== 11 ? "žaidėjas" : left % 10 === 0 || (left % 100 > 10 && left % 100 < 20) ? "žaidėjų" : "žaidėjai"}.`);
+  return `<div class="card me mycard"><div class="ph"><div class="h">⭐ ${esc(T.title)}</div><button type="button" class="lnk" data-jump="team-${i}">Mano sudėtis ↓</button></div><div class="myg">${parts.join("")}</div>${notes.length ? `<div class="myn">${notes.map(n => `<p>${n}</p>`).join("")}</div>` : ""}</div>`;
+}
+
+// ---- Mainų skaičiuoklė ----
+let TR = { give: [], get: [] };
+let TRA = "", TRB = "", FAQ = "";
+const fold = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l").toLowerCase();
+function tradeUniverse() {
+  const map = {};
+  (CUR || D).teams.forEach(t => t.players.forEach(p => { map[p.id] = { ...p, owner: t.title }; }));
+  ((CUR || D).fa || []).forEach(p => { if (!map[p.id]) map[p.id] = { ...p, owner: null }; });
+  return map;
+}
+function formOf(id) {
+  if (!FPH) return null;
+  const rs = Object.keys(FPH).map(Number).sort((a, b) => a - b).slice(-3);
+  const v = rs.map(r => FPH[r] && FPH[r][id]).filter(x => x != null);
+  return v.length ? { avg: v.reduce((a, b) => a + b, 0) / v.length, n: v.length, rounds: rs } : null;
+}
+let MINH = null;
+async function loadMinH() { if (MINH) return MINH; try { const r = await dfetch("data/min-hist.json?t=" + Date.now(), { cache: "no-store" }); MINH = r.ok ? await r.json() : {}; } catch (e) { MINH = {}; } return MINH; }
+// žaidėjo profilis: stabilumas, sužaistos rungtynės, minučių tendencija, vertė sudėčiai
+function profileOf(p) {
+  const rs = FPH ? Object.keys(FPH).map(Number).sort((a, b) => a - b) : [];
+  const v = rs.map(r => FPH[r][p.id]).filter(x => x != null);
+  const out = { played: v.length, rounds: rs.length, lo: v.length ? Math.min(...v) : null, hi: v.length ? Math.max(...v) : null, sd: null, tag: "", trend: 0 };
+  if (v.length >= 3) { const m = v.reduce((a, b) => a + b, 0) / v.length; out.sd = Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length); out.tag = out.sd <= 6 ? "stabilus" : out.sd >= 12 ? "loterija" : ""; }
+  if (MINH) { const mr = Object.keys(MINH).map(Number).sort((a, b) => a - b), mv = mr.map(r => MINH[r][p.id]).filter(x => x != null); if (mv.length >= 3) { const all = mv.reduce((a, b) => a + b, 0) / mv.length, last = mv.slice(-2).reduce((a, b) => a + b, 0) / Math.min(2, mv.length); out.trend = (last - all) / 60; } }
+  return out;
+}
+// prieinamumas: kokią vidurkio dalį žaidėjas tikėtinai atneš (traumos)
+let TRM = "long";
+const AVAIL = { long: { out: 0.4, doubtful: 0.85, "game-time": 0.93, uncertain: 0.93, expected: 0.98, ready: 1 }, now: { out: 0, doubtful: 0.35, "game-time": 0.7, uncertain: 0.7, expected: 0.95, ready: 1 } };
+const availOf = p => (AVAIL[TRM][healthOf(p)] ?? 1);
+const baseVal = p => { const f = formOf(p.id); const a = p.avg ?? 0; return f && p.avg != null ? 0.6 * f.avg + 0.4 * a : a; };
+const tradeVal = p => baseVal(p) * availOf(p);
+// geriausios sudėties vertė: 5 startas (C 1–2, F 1–3, G 1–3), kapitonas ×2, 6-as ×1, likę skaičiuojami ×0,5 (iki K žaidėjų), kiti – Out
+function lineupValue(ps, K) {
+  const x = ps.map(p => ({ p, v: tradeVal(p) })), n = x.length; let best = null;
+  for (let m = 0; m < (1 << n); m++) {
+    let bits = 0; for (let k = m; k; k &= k - 1) bits++; if (bits !== 5) continue;
+    const S = [], R = []; x.forEach((y, i) => (m >> i & 1 ? S : R).push(y));
+    const c = S.filter(y => y.p.pos === "C").length, f = S.filter(y => y.p.pos === "F").length, g = S.filter(y => y.p.pos === "G").length;
+    if (c < 1 || c > 2 || f < 1 || f > 3 || g < 1 || g > 3) continue;
+    R.sort((a, b) => b.v - a.v);
+    const cap = S.reduce((a, b) => b.v > a.v ? b : a);
+    const val = S.reduce((s, y) => s + y.v, 0) + cap.v + (R[0] ? R[0].v : 0) + 0.5 * R.slice(1, Math.max(1, K - 5)).reduce((s, y) => s + y.v, 0);
+    if (!best || val > best.val) best = { val, S: S.map(y => y.p.id), cap: cap.p };
+  }
+  return best || { val: 0, S: [], cap: null };
+}
+// visų lygos komandų sudėtys su žaidėjų vidurkiais (Mainų skiltyje)
+function teamsAvgHtml() {
+  const SRC = CUR || D, U = tradeUniverse(), me = myTeam(), ord = { G: 1, F: 2, C: 3 };
+  const fmtN = v => v == null ? "–" : num(Math.round(v * 10) / 10);
+  const cards = SRC.teams.map(t => {
+    const ps = t.players.map(p => U[p.id] || p).sort((a, b) => (b.avg ?? -99) - (a.avg ?? -99));
+    const av = ps.filter(p => p.avg != null), sum = av.reduce((s, p) => s + p.avg, 0);
+    const rows = ps.map(p => { const f = formOf(p.id);
+      return `<tr><td class="l pl">${posChip(p)} <span class="nm">${nameMark(p)}</span> <span class="fa">${esc(tv(p.club))}</span>${hBadge(p)}</td><td class="pt">${fmtN(p.avg)}</td><td>${f ? fmtN(f.avg) : "–"}</td><td>${minTxt(p.min)}</td></tr>`; }).join("");
+    const mine = me && t.title.trim() === me.trim();
+    return `<details class="tavg"${mine ? " open" : ""}><summary><span class="nm">${esc(t.title)}</span>${mine ? ' <span class="fa">(mano)</span>' : ""}<span class="sub">vid. ${av.length ? fmtN(sum / av.length) : "–"} · suma ${fmtN(sum)}</span></summary>
+      <div class="x"><table class="box"><thead><tr><th class="l">Žaidėjas</th><th>Vid. FP</th><th title="Paskutinių 3 turų vidurkis">Forma</th><th>Min.</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
+  }).join("");
+  return `<div class="card"><div class="ph"><div class="h">Komandų sudėtys ir vidurkiai</div><span class="sub">spausk ant komandos</span></div>${cards}
+    <p class="foot" style="margin:0">Vid. – komandos žaidėjų sezono FP vidurkių vidurkis, suma – visų žaidėjų vidurkių suma. Žaidėjai surikiuoti pagal sezono vidurkį.</p></div>`;
+}
+function renderTrade() {
+  const el = document.getElementById("trade"); if (!el || !D) return;
+  if (!FPH) { loadFph().then(() => renderTrade()); }
+  if (!MINH) { loadMinH().then(() => renderTrade()); }
+  const SRC = CUR || D, U = tradeUniverse(), me = myTeam();
+  const titles = SRC.teams.map(t => t.title);
+  if (!TRA || !titles.includes(TRA)) TRA = titles.find(x => me && x.trim() === me.trim()) || "";
+  if (TRB && TRB !== "__fa" && (!titles.includes(TRB) || TRB === TRA)) TRB = "";
+  const rosterOf = k => k === "__fa" ? (SRC.fa || []).map(p => U[p.id]).filter(Boolean) : ((SRC.teams.find(t => t.title === k) || { players: [] }).players.map(p => U[p.id]).filter(Boolean));
+  const sel = (id, val, ph, extraFa) => `<select id="${id}"><option value="">${ph}</option>${titles.filter(x => id === "trB" ? x !== TRA : x !== TRB || TRB === "").map(x => `<option value="${esc(x)}"${x === val ? " selected" : ""}>${esc(x)}</option>`).join("")}${extraFa ? `<option value="__fa"${val === "__fa" ? " selected" : ""}>🆓 Laisvieji žaidėjai</option>` : ""}</select>`;
+  const head = `<div class="card"><div class="ph" style="padding-bottom:0"><div class="h">Mainų skaičiuoklė</div><div class="seg" role="group" aria-label="Laikotarpis"><button type="button" data-trm="long" aria-pressed="${TRM === "long"}">Artimiausi 5 turai</button><button type="button" data-trm="now" aria-pressed="${TRM === "now"}">Tik šis turas</button></div></div><div class="trp"><div><label for="trA">Komanda, kuri atiduoda</label>${sel("trA", TRA, "— pasirink komandą —", false)}</div><span class="trv">⇄</span><div><label for="trB">Su kuo mainomasi</label>${sel("trB", TRB, "— pasirink komandą —", true)}</div></div></div>`;
+  const ord = { G: 1, F: 2, C: 3 };
+  const rowsOf = (k, side) => {
+    let ps = rosterOf(k);
+    if (k === "__fa") { const q = fold(FAQ).trim(); ps = ps.filter(p => !q || fold(p.name + " " + p.club + " " + tv(p.club)).includes(q)).sort((a, b) => (b.avg ?? -99) - (a.avg ?? -99)).slice(0, q ? 40 : 30); }
+    else ps = ps.sort((a, b) => (ord[a.pos] || 9) - (ord[b.pos] || 9) || (b.avg ?? -99) - (a.avg ?? -99));
+    return ps.map(p => {
+      const on = TR[side].includes(p.id), f = formOf(p.id), d = f && p.avg != null ? f.avg - p.avg : 0;
+      const P = profileOf(p);
+      const tag = P.tag === "stabilus" ? `<span class="tgs" title="Taškai mažai svyruoja">stabilus</span>` : P.tag === "loterija" ? `<span class="tgl" title="Taškai labai svyruoja">loterija</span>` : "";
+      const tr = P.trend >= 3 ? ` <span class="up" title="Paskutiniuose turuose žaidžia daugiau">↑</span>` : P.trend <= -3 ? ` <span class="dn" title="Paskutiniuose turuose žaidžia mažiau">↓</span>` : "";
+      return `<tr class="trr${on ? " on" : ""}" data-pick="${side}:${esc(p.id)}"><td class="l"><span class="trc">${on ? "✓" : ""}</span></td><td class="l pl">${posChip(p)} <span class="nm">${esc(p.name)}</span> <span class="fa">${esc(tv(p.club))}</span>${hBadge(p)} ${tag}</td><td class="pt">${p.avg == null ? "–" : num(p.avg)}</td><td>${f ? num(Math.round(f.avg * 100) / 100) + (Math.abs(d) >= 3 ? (d > 0 ? " 🔥" : " 🧊") : "") : "–"}</td><td>${minTxt(p.min)}${tr}</td><td class="pt${availOf(p) < 1 ? " dnv" : ""}" title="${availOf(p) < 1 ? "Sumažinta dėl traumos" : "60 % forma + 40 % vidurkis"}">${p.avg == null ? "0" : num(Math.round(tradeVal(p) * 10) / 10)}</td><td class="hide-s">${P.lo == null ? "–" : num(P.lo) + "–" + num(P.hi)}</td><td>${P.rounds ? P.played + "/" + P.rounds : "–"}</td></tr>`;
+    }).join("");
+  };
+  const roster = (k, side, title) => !k ? "" : `<div class="card trs"><div class="ph"><div class="h">${title}</div><span class="sub">${TR[side].length ? `pažymėta: ${TR[side].length}` : "pažymėk žaidėjus"}</span></div>
+    ${k === "__fa" ? `<div class="tra"><input type="search" id="faq" value="${esc(FAQ)}" placeholder="🔍 Ieškok laisvo žaidėjo…" autocomplete="off" spellcheck="false"></div>` : ""}
+    <div class="x"><table class="box trt"><thead><tr><th class="l"></th><th class="l">Žaidėjas</th><th>Vid. FP</th><th title="Paskutinių 3 turų vidurkis">Forma</th><th>Min.</th><th title="Vertė mainams: forma + vidurkis, sumažinta dėl traumų">Vertė</th><th class="hide-s" title="Mažiausiai ir daugiausiai per turą">Rėžis</th><th title="Sužaistų turų skaičius iš visų">Žaidė</th></tr></thead><tbody>${rowsOf(k, side) || `<tr><td class="l fa" colspan="8">Nėra žaidėjų</td></tr>`}</tbody></table></div></div>`;
+  const G = TR.give.map(id => U[id]).filter(Boolean), R = TR.get.map(id => U[id]).filter(Boolean);
+  const sum = (arr, f) => arr.reduce((s, p) => s + (f(p) ?? 0), 0);
+  let verdict = "";
+  if (G.length && R.length) {
+    const dA = sum(R, p => p.avg) - sum(G, p => p.avg);
+    const fv = p => { const f = formOf(p.id); return f ? f.avg : p.avg; };
+    const dF = sum(R, fv) - sum(G, fv);
+    const dM = (sum(R, p => p.min) - sum(G, p => p.min)) / 60;
+    const sg = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + num(Math.abs(Math.round(v * 100) / 100));
+    const cls = v => v > 0.5 ? "up" : v < -0.5 ? "dn" : "";
+    const tiles = [
+      `<div class="myk"><span class="sub">Paprasta vidurkių suma</span><b class="${cls(dA)}">${sg(dA)}</b><span class="sub">FP per turą</span></div>`,
+      `<div class="myk"><span class="sub">Pagal formą (3 turai)</span><b class="${cls(dF)}">${sg(dF)}</b><span class="sub">FP per turą</span></div>`,
+      `<div class="myk"><span class="sub">Minutės</span><b class="${cls(dM)}">${sg(Math.round(dM))}</b><span class="sub">min. per rungtynes</span></div>`];
+    const K = k => { const T = SRC.teams.find(t => t.title === k); return T ? Math.max(6, T.players.filter(p => !String(p.card).startsWith("i")).length) : 10; };
+    const rA = rosterOf(TRA), aB = lineupValue(rA, K(TRA)), aA = lineupValue([...rA.filter(p => !TR.give.includes(p.id)), ...R], K(TRA)), dL = aA.val - aB.val;
+    let dLB = null, bB = null, bA = null;
+    if (TRB && TRB !== "__fa") { const rB = rosterOf(TRB); bB = lineupValue(rB, K(TRB)); bA = lineupValue([...rB.filter(p => !TR.get.includes(p.id)), ...G], K(TRB)); dLB = bA.val - bB.val; }
+    tiles.unshift(`<div class="myk mykw"><span class="sub">${esc(TRA)} sudėties stiprumas</span><b class="${cls(dL)}">${sg(dL)}</b><span class="sub">${num(Math.round(aB.val))} → ${num(Math.round(aA.val))} FP per turą su geriausia sudėtimi</span></div>`);
+    if (dLB != null) tiles.splice(1, 0, `<div class="myk mykw"><span class="sub">${esc(TRB)} sudėties stiprumas</span><b class="${cls(dLB)}">${sg(dLB)}</b><span class="sub">${num(Math.round(bB.val))} → ${num(Math.round(bA.val))} FP per turą</span></div>`);
+    const notes = [], score = dL * 2, who = esc(TRA);
+    const injIn = R.filter(p => availOf(p) < 0.9), injOut = G.filter(p => availOf(p) < 0.9), never = R.filter(p => p.avg == null);
+    const both = dLB != null && dL > 1 && dLB > 1;
+    notes.push(both ? `🤝 <b>Naudinga abiem komandoms.</b> Abi sustiprina sudėtis – tokie mainai turi didžiausią šansą įvykti.` : score > 2 ? `✅ <b>Naudinga komandai ${who}.</b> Jos geriausia sudėtis stiprėja ${sg(dL)} FP per turą${dLB != null ? `, ${esc(TRB)} – ${sg(dLB)}` : ""}.` : score < -2 ? `❌ <b>Nenaudinga komandai ${who}.</b> Jos geriausia sudėtis silpnėja ${sg(dL)} FP per turą${dLB != null && dLB > 0 ? ` – laimi ${esc(TRB)} (${sg(dLB)})` : ""}.` : (injIn.length ? `⚠️ <b>Rizikingi mainai.</b> Pagal skaičius beveik lygu, bet ${who} gauna traumuotą žaidėją – kol neaišku, kiek truks trauma, verčiau palaukti.` : `⚖️ <b>Lygiaverčiai mainai.</b> Sudėties stiprumas beveik nesikeičia – sprendžia pozicijos ir nuojauta.`));
+    if (Math.abs(dA) > 3 && Math.sign(dA) !== Math.sign(dL) && Math.abs(dL) > 1) notes.push(`💡 Pagal paprastą vidurkių sumą atrodytų ${dA > 0 ? "atvirkščiai" : "priešingai"} (${sg(dA)}), bet ${dL > 0 ? "gautas žaidėjas patenka į startą ar tampa kapitonu, o atiduoti daugiausia sėdėjo ant suolo (×0,5)" : "atiduoti žaidėjai buvo starte, o gauti patektų tik ant suolo (×0,5)"}.`);
+    const capA = aA.cap && R.some(p => p.id === aA.cap.id) ? aA.cap : null;
+    if (capA) notes.push(`👑 ${esc(capA.name)} taptų komandos ${who} kapitonu (×2).`);
+    const risky = [...R, ...G].filter(p => profileOf(p).tag === "loterija").map(p => esc(p.name)), steady = [...R, ...G].filter(p => profileOf(p).tag === "stabilus").map(p => esc(p.name));
+    if (risky.length) notes.push(`🎲 Labai svyruojantys taškai: ${risky.join(", ")}.`);
+    const missed = R.filter(p => { const P = profileOf(p); return availOf(p) >= 0.9 && P.rounds >= 3 && P.played < P.rounds - 1; });
+    if (missed.length) notes.push(`⚠️ Dažnai praleidžia turus: ${missed.map(p => { const P = profileOf(p); return `${esc(p.name)} (${P.played}/${P.rounds})`; }).join(", ")}.`);
+    const injTxt = p => { const h = healthOf(p), s = INJ && INJ.state[p.id] && INJ.state[p.id].since ? Math.round((Date.now() - new Date(INJ.state[p.id].since)) / 864e5) : null; return `${esc(p.name)}${hBadge(p)} – skaičiuojama ${Math.round(availOf(p) * 100)} % jo vertės${h === "out" ? (TRM === "long" ? " (neaišku, kiek truks – laikoma, kad praleis ~3 turus iš 5)" : " (šį turą nežais)") : ""}${s != null && s > 0 ? `, traumuotas jau ${s} d` : ""}`; };
+    if (injIn.length) notes.push(`🩹 <b>${who} gauna traumuotą:</b> ${injIn.map(injTxt).join("; ")}.`);
+    if (injOut.length) notes.push(`💡 ${who} atiduoda traumuotą: ${injOut.map(injTxt).join("; ")} – tai pliusas jai.`);
+    if (never.length) notes.push(`❓ Dar nežaidė šį sezoną: ${never.map(p => esc(p.name) + hBadge(p)).join(", ")} – jo vertė laikoma 0.`);
+    if (G.length !== R.length) notes.push(`ℹ️ ${who} atiduoda ${G.length}, gauna ${R.length} – ${G.length > R.length ? "atsiras laisva vieta sudėtyje" : "reikės ką nors atleisti"}.`);
+    const cnt = arr => ["G", "F", "C"].map(k => arr.filter(p => p.pos === k).length);
+    const pos = (k, out, inn) => { const ps = rosterOf(k), b = cnt(ps), a = cnt([...ps.filter(p => !out.includes(p.id)), ...inn]); const warn = a[2] < 1 ? " <span class=\"warn\">neliks centro!</span>" : a[0] < 1 ? " <span class=\"warn\">neliks gynėjo!</span>" : a[1] < 1 ? " <span class=\"warn\">neliks puolėjo!</span>" : ""; return `G ${b[0]} · F ${b[1]} · C ${b[2]} → <b>G ${a[0]} · F ${a[1]} · C ${a[2]}</b>${warn}`; };
+    notes.push(`${who} pozicijos: ${pos(TRA, TR.give, R)}`);
+    if (TRB && TRB !== "__fa") notes.push(`${esc(TRB)} pozicijos: ${pos(TRB, TR.get, G)}`);
+    verdict = `<div class="card mycard"><div class="ph"><div class="h">Rezultatas · ${who}</div><button type="button" class="lnk" id="trClear">Išvalyti</button></div><div class="sub" style="padding:0 16px 8px">Atiduoda: ${G.map(p => esc(p.name)).join(", ")} · Gauna: ${R.map(p => esc(p.name)).join(", ")}</div><div class="myg">${tiles.join("")}</div><div class="myn">${notes.map(n => `<p>${n}</p>`).join("")}</div></div>`;
+  } else if (TRA && TRB) verdict = `<p class="note">Pažymėk bent po vieną žaidėją abiejose komandose – rezultatas atsiras čia.</p>`;
+  el.innerHTML = head + verdict + `<div class="trg">${roster(TRA, "give", "Atiduoda: " + esc(TRA))}${roster(TRB, "get", TRB === "__fa" ? "Gauna: laisvieji žaidėjai" : "Gauna iš: " + esc(TRB))}</div>
+    <p class="foot" style="margin:0">Spausk ant žaidėjo eilutės, kad pažymėtum. Forma – paskutinių 3 turų FP vidurkis (🔥 – gerokai virš sezono vidurkio, 🧊 – gerokai žemiau). Minutės – vidutinis žaidimo laikas per rungtynes.</p>` + teamsAvgHtml();
+  el.querySelectorAll("[data-trm]").forEach(b => b.addEventListener("click", () => { TRM = b.dataset.trm; renderTrade(); }));
+  el.querySelector("#trA").addEventListener("change", e => { TRA = e.target.value; TR.give = []; if (TRB === TRA) { TRB = ""; TR.get = []; } renderTrade(); });
+  el.querySelector("#trB").addEventListener("change", e => { TRB = e.target.value; TR.get = []; renderTrade(); });
+  el.querySelectorAll("[data-pick]").forEach(r => r.addEventListener("click", () => { const [k, id] = r.dataset.pick.split(":"); TR[k] = TR[k].includes(id) ? TR[k].filter(x => x !== id) : [...TR[k], id]; renderTrade(); }));
+  const fq = el.querySelector("#faq"); if (fq) fq.addEventListener("input", () => { FAQ = fq.value; const pos = fq.selectionStart; renderTrade(); const n = document.getElementById("faq"); if (n) { n.focus(); n.setSelectionRange(pos, pos); } });
+  const c = document.getElementById("trClear"); if (c) c.addEventListener("click", () => { TR = { give: [], get: [] }; renderTrade(); });
+}
+
+
+// ---- Traumos pagal Eurolygos komandas (BasketNews žaidėjų būsena) ----
+var IJF = "all";
+function injByClub() {
+  if (!INJ || !INJ.state || viewR != null) return "";
+  const ORD = ["out", "doubtful", "game-time", "uncertain", "expected"];
+  const by = {};
+  Object.entries(INJ.state).forEach(([id, s]) => { if (!s.h || s.h === "ready") return; if (IJF === "own" && !ownerOf(id)) return; (by[s.club] = by[s.club] || []).push({ id, ...s }); });
+  const clubs = Object.keys(by).sort((a, b) => by[b].filter(x => x.h === "out").length - by[a].filter(x => x.h === "out").length || tv(a).localeCompare(tv(b)));
+  const seg = `<div class="seg" role="group" aria-label="Traumų filtras" style="margin:4px 0 8px"><button type="button" data-ijf="all" aria-pressed="${IJF === "all"}" onclick="IJF='all';render()">Visi žaidėjai</button><button type="button" data-ijf="own" aria-pressed="${IJF === "own"}" onclick="IJF='own';render()">Tik lygos komandų</button></div>`;
+  if (!clubs.length) return `<div class="sub">Traumos pagal Eurolygos komandas</div>${seg}<p class="note">Šios lygos komandos traumuotų žaidėjų neturi.</p>`;
+  const cards = clubs.map(c => {
+    const list = by[c].sort((a, b) => ORD.indexOf(a.h) - ORD.indexOf(b.h) || a.name.localeCompare(b.name));
+    return `<div class="card ijc"><div class="ijh"><b>${esc(tv(c))}</b><span class="sub">${list.filter(x => x.h === "out").length ? list.filter(x => x.h === "out").length + " nežais" : ""}</span></div><ul>${list.map(x => { const own = ownerOf(x.id), lab = HL[x.h] || ["Neaišku", "h-unc", "Uncertain"];
+      return `<li class="${own ? "mine" : ""}"><span class="bnh ${lab[1]}">${lab[2]}</span> <span class="hbt2">${lab[0]}</span> <span class="nm">${esc(x.name)}</span>${own ? ` <span class="own"><span class="tm">${esc(own)}</span></span>` : ""}<span class="fa"> · nuo ${fmt(x.since, { month: "2-digit", day: "2-digit" })}</span>${injInfo(x.name)}</li>`; }).join("")}</ul></div>`;
+  }).join("");
+  const n = clubs.reduce((s, c) => s + by[c].length, 0);
+  return `<div class="sub">Traumos pagal Eurolygos komandas · ${n} žaidėjai · paryškinti šios lygos komandų žaidėjai · duomenys iš BasketNews, atnaujinama kas ~6 min.</div>${seg}<div class="ijg">${cards}</div>`;
+}
+
+// ---- Turų istorija ----
+async function goRound(n) {
+  if (!CUR) return;
+  if (n >= CUR.round) { viewR = null; D = CUR; render(); pollLive(); return; }
+  if (n < 1) return;
+  if (!ARCH[n]) {
+    try {
+      const res = await dfetch("data/" + encodeURIComponent(SLUG) + "-r" + n + ".json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error(res.status);
+      ARCH[n] = await res.json();
+      // archyve – naujausia (oficiali) istorija, bet tik iki to turo imtinai
+      const H = (CUR && CUR.history) || ARCH[n].history || {};
+      ARCH[n].history = Object.fromEntries(Object.entries(H).filter(([k]) => +k <= n));
+      // baigto turo komandų taškai – pagal oficialią lentelę
+      const hr = ARCH[n].history[String(n)];
+      if (hr && ARCH[n].format === "classic") ARCH[n].teams.forEach(tm => { if (hr[tm.title] != null) tm.total = hr[tm.title]; });
+    } catch (e) {
+      const el = document.getElementById("err"); el.hidden = false; el.textContent = n + " turo istorijos dar nėra."; setTimeout(() => el.hidden = true, 4000); return;
+    }
+  }
+  viewR = n; D = ARCH[n]; render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.getElementById("prevR").addEventListener("click", () => D && goRound(D.round - 1));
+document.getElementById("nextR").addEventListener("click", () => D && goRound(D.round + 1));
+document.getElementById("backCur").addEventListener("click", () => CUR && goRound(CUR.round));
+
+// ---- Slaptažodis lygai ----
+const GROUP = /^hla/.test(SLUG) ? "hla" : (SLUG === "n47" || SLUG === "n7") ? SLUG : "bn";
+const PASS = { bn: "18f34bf27131b8855d7c2baeb901d8beccc4faa1b4e8bf26ff2c9bd4666c6743", hla: "00ad9aaae9d4bc03752cc8fc92ee855598982a6511ab0c6034069c5b29f806b8", n47: "619ef5eb9bc2b632120d8ec412579bbeea4a5658ff7b2187a688f5578fbcf5f8", n7: "01bcc87c412a33b1a9769b767e861937fb7ede789f7d2ff853ff44743d6ea344" };
+const NAMES = { bn: "BN Fantasy 🏆", hla1: "HLA 1 Divizionas", hla2: "HLA 2 Divizionas", hla3: "HLA 3 Divizionas", hla4: "HLA 4 Divizionas", n47: "Bėdų turgus", n7: "Lupika Fantasy Lyga" };
+const sha = async s => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))).map(b => b.toString(16).padStart(2, "0")).join("");
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+let started = false;
+function start() {
+  if (started) return; started = true;
+  document.getElementById("gate").hidden = true;
+  load();
+  setInterval(load, 60000);
+  setInterval(pollLive, 30000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { load(); pollLive(); } });
+}
+// slaptažodis klausiamas kiekvieną kartą atidarius lygą
+{
+  document.getElementById("gateTitle").textContent = NAMES[SLUG] || "Lyga";
+  document.getElementById("gate").hidden = false;
+  document.getElementById("gatePass").focus();
+  document.getElementById("gateForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const v = document.getElementById("gatePass").value.trim().toLowerCase();
+    if (await sha(v) === PASS[GROUP]) { start(); }
+    else { document.getElementById("gateErr").textContent = "Neteisingas slaptažodis"; document.getElementById("gatePass").select(); }
+  });
+}
+</script>
+<div class="pm" id="pm" hidden><div class="pm-c" role="dialog" aria-modal="true" aria-label="Žaidėjo kortelė"><button type="button" class="pm-x" aria-label="Uždaryti">✕</button><div id="pmBody"></div></div></div>
+</body>
+</html>
