@@ -85,12 +85,12 @@ Pirmos rungtynės: 19:45, antradienis
 2. Theo Maledon (RMB, G) – ~25,5 FP vs DUB
 3. Aliou Diarra (VIR, C) – ~24,9 FP vs MIL
 
-**📋 Siūloma sudėtis** (prognozė ~199 FP, dabartinė ~187 FP, **+12**)
-Startas: TJ Shorts II (C) ~25,7, Theo Maledon ~25,5, Daniel Oturu ~20,9, Nikola Mirotic ~14,8, Mbaye Ndiaye ~13,8
-6-as: Aliou Diarra ~24,9
-Suolas: Sylvain Francisco ~18, Marcus Carr ~16,1, Leandro Bolmaro ~14,5, Braxton Key ~13,5, Nikola Milutinov ~12,7, Isaac Bonga ~11,3, Alec Peters ~9,6
-Pakeitimai: į startą – TJ Shorts II, Mbaye Ndiaye; iš starto – Nikola Milutinov, Isaac Bonga, Sylvain Francisco, Alec Peters, Leandro Bolmaro.
-6-u žaidėju (b-1) dėk Aliou Diarra vietoj TJ Shorts II.
+**📋 Siūloma sudėtis** (prognozė ~199,3 FP, dabartinė ~182,7 FP, **+16,6**)
+Startas: TJ Shorts II (C) ~25,7, Aliou Diarra ~24,9, Dario Saric ~19,7, Sylvain Francisco ~18, Mbaye Ndiaye ~13,8
+6-as: Theo Maledon ~25,5
+Suolas: Marcus Carr ~16,1, Johannes Thiemann ~14,7, Leandro Bolmaro ~14,5, Braxton Key ~13,5, Nikola Milutinov ~12,7, Isaac Bonga ~11,3, Alec Peters ~9,6
+Pakeitimai: į startą – Mbaye Ndiaye, Aliou Diarra, Dario Saric; iš starto – Nikola Milutinov, Johannes Thiemann, Isaac Bonga, Theo Maledon, Alec Peters, Leandro Bolmaro.
+6-u žaidėju (b-1) dėk Theo Maledon vietoj Mbaye Ndiaye.
 
 **🩹 Traumos**
 - Leandro Bolmaro: abejotinas – šiuo metu sudėtyje!
