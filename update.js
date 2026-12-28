@@ -522,6 +522,7 @@ async function buildPastArchive(L, k, S) {
   let history = {}; try { history = JSON.parse(fs.readFileSync(path.join(DIR, L.slug + ".json"), "utf8")).history || {}; } catch (e) {}
   Object.keys(history).forEach(x => { if (+x > k) delete history[x]; });
   const d = { slug: L.slug, title: L.title, format: L.format, round: k, myTeam: L.myTeam, tv: TV, games: base.games, teams, pool, fa: [], history, updated: new Date().toISOString() };
+  if (L.format === "h2h") { try { const cur = JSON.parse(fs.readFileSync(path.join(DIR, L.slug + ".json"), "utf8")); d.results = (cur.results || []).filter(m => m.r < k); } catch (e) {} }
   if (L.format === "h2h") { try { const h = await gql(Q_H2H, { f: L.fantasyLeagueId, r: k - 1 }); d.matchups = h.allHeadToHeadScheduleRecordsFromClient.records.map(m => ({ a: m.fantasyTeam1.title, b: m.fantasyTeam2.title, as: m.fantasyTeam1ScorePoints, bs: m.fantasyTeam2ScorePoints }));
     const off = {}; d.matchups.forEach(m => { off[m.a] = m.as; off[m.b] = m.bs; }); d.teams.forEach(tm => { if (off[tm.title] != null) tm.official = off[tm.title]; }); } catch (e) {} }
   fs.writeFileSync(arch(L.slug, k), JSON.stringify(d));
