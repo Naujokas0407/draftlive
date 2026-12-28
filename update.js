@@ -163,10 +163,10 @@ function pickRound(rounds, now) {
 }
 
 // ---------- Bendra visoms lygoms: turas, rungtynės, Eurolygos statistika ----------
-async function buildShared() {
-  // Einamasis turas: žr. switchAt()
+async function buildShared(rForce) {
+  // Einamasis turas: žr. switchAt(); rForce – praėjusio turo indeksas archyvui atkurti (be šalutinių įrašų)
   const sched = await gql(Q_SCHED, { l: CONFIG.leagueId });
-  const r = pickRound(sched.leagueRoundScheduleFromClient.rounds, Date.now());
+  const r = rForce ?? pickRound(sched.leagueRoundScheduleFromClient.rounds, Date.now());
   const pool = await gql(Q_POOL, { l: CONFIG.leagueId, r, p: CONFIG.pointCalcSystem });
   const fpByKey = {}, fpByLast = {}, bnGames = {}, idByKey = {}, idByLast = {};
   for (const pl of pool.playersSearchRecordsFromClient.records) {
@@ -197,6 +197,7 @@ async function buildShared() {
     return v.length ? { avg: round2(v.reduce((a, b) => a + b, 0) / v.length), gp: v.length, last: fpHist[r] ? (fpHist[r][id] ?? null) : null } : { avg: null, gp: 0, last: null };
   };
   // Traumos: BN žaidėjo būsena (ready / expected / uncertain / doubtful / out). Pokyčiai įrašomi į naujienas.
+  if (rForce === undefined) {
   const injFile = path.join(DIR, "injuries.json");
   let inj = null;
   try { inj = JSON.parse(fs.readFileSync(injFile, "utf8")); } catch (e) {}
@@ -217,13 +218,14 @@ async function buildShared() {
   }
   inj.news = inj.news.slice(0, 80);
   if (injChanged) { inj.updated = nowIso; fs.writeFileSync(injFile, JSON.stringify(inj)); }
+  }
 
   const bnPlayers = pool.playersSearchRecordsFromClient.records.map(pl => ({ id: pl.id, name: fullName(pl), club: clubOf(pl), fp: pl.fantasy_pts }));
   const bnSched = (sched.leagueRoundScheduleFromClient.rounds[r] || { matchdays: [] }).matchdays.flatMap(m => m.games).filter(g => !g.canceled);
 
   // Visų lygų sudėtys (vienas užklausimas lygai per paleidimą)
   const lu = {};
-  for (const L of LEAGUES) { try { lu[L.slug] = await gql(Q_LINEUPS, { l: CONFIG.leagueId, f: L.fantasyLeagueId, r, p: CONFIG.pointCalcSystem }); } catch (e) { console.log(L.slug + ": nepavyko gauti sudėčių", e.message); } }
+  if (rForce === undefined) for (const L of LEAGUES) { try { lu[L.slug] = await gql(Q_LINEUPS, { l: CONFIG.leagueId, f: L.fantasyLeagueId, r, p: CONFIG.pointCalcSystem }); } catch (e) { console.log(L.slug + ": nepavyko gauti sudėčių", e.message); } }
 
   // Žaidėjų pozicijos: data/pos.json (iš sudėčių ir iš BN žaidėjų sąrašo)
   let posOf = () => null, minOf = () => null;
@@ -520,6 +522,8 @@ async function buildPastArchive(L, k, S) {
   let history = {}; try { history = JSON.parse(fs.readFileSync(path.join(DIR, L.slug + ".json"), "utf8")).history || {}; } catch (e) {}
   Object.keys(history).forEach(x => { if (+x > k) delete history[x]; });
   const d = { slug: L.slug, title: L.title, format: L.format, round: k, myTeam: L.myTeam, tv: TV, games: base.games, teams, pool, fa: [], history, updated: new Date().toISOString() };
+  if (L.format === "h2h") { try { const h = await gql(Q_H2H, { f: L.fantasyLeagueId, r: k - 1 }); d.matchups = h.allHeadToHeadScheduleRecordsFromClient.records.map(m => ({ a: m.fantasyTeam1.title, b: m.fantasyTeam2.title, as: m.fantasyTeam1ScorePoints, bs: m.fantasyTeam2ScorePoints }));
+    const off = {}; d.matchups.forEach(m => { off[m.a] = m.as; off[m.b] = m.bs; }); d.teams.forEach(tm => { if (off[tm.title] != null) tm.official = off[tm.title]; }); } catch (e) {} }
   fs.writeFileSync(arch(L.slug, k), JSON.stringify(d));
   console.log(L.slug + ": sukurtas " + k + " turo archyvas");
   return Object.fromEntries(teams.map(t => [t.title, t.total]));
@@ -662,6 +666,25 @@ async function discover() {
       fs.writeFileSync(chk, JSON.stringify(pt.map(t => ({ t: t.title, calc: round2(t.players.reduce((s, p) => s + (p.player.fantasy_pts || 0) * multiplier(p.cardIdentifier, p.captain), 0)), hist: hist[t.title] })), null, 1));
     }
   } catch (e) { console.log("bf-check:", e.message); }
+  // vienkartinis praėjusių turų archyvų perstatymas (data/_rebuild.json: {"rounds":[...]}) – po perkėlimo į naują saugyklą
+  try {
+    const rbF = path.join(DIR, "_rebuild.json");
+    if (fs.existsSync(rbF)) {
+      const rb = JSON.parse(fs.readFileSync(rbF, "utf8")), done = [];
+      for (const k of rb.rounds || []) {
+        if (k > S.r) continue;
+        const Sk = await buildShared(k - 1);
+        const L0 = LEAGUES[0], base = await buildLeague(Sk, L0);
+        fs.writeFileSync(arch(L0.slug, k), JSON.stringify({ ...base, round: k, updated: new Date().toISOString() }));
+        for (const L of LEAGUES.slice(1)) await buildPastArchive(L, k, S);
+        await buildPastArchive(L0, k, S);
+        done.push(k);
+      }
+      fs.writeFileSync(path.join(DIR, "_rebuild-done.json"), JSON.stringify({ at: new Date().toISOString(), rounds: done }));
+      fs.unlinkSync(rbF);
+      console.log("Perstatyti turų archyvai:", done.join(", "));
+    }
+  } catch (e) { console.log("Archyvų perstatymas:", e.message); }
   for (const L of LEAGUES) {
     const file = path.join(DIR, L.slug + ".json");
     let old = null;
