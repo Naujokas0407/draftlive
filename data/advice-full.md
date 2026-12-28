@@ -15,7 +15,7 @@ Pakeitimai: į startą – Aliou Diarra, Braxton Key; iš starto – Alec Peters
 
 **🩹 Traumos**
 - Nigel Hayes-Davis: nežais – šiuo metu sudėtyje!
-- Braxton Key: neaišku – šiuo metu sudėtyje!
+- Braxton Key: abejotinas – šiuo metu sudėtyje!
 
 **🛒 Laisvoji rinka**
 - Dain Dainja (BAR, C) ~26,8 FP @ IST (vietoj Nigel Hayes-Davis ~0)
@@ -94,7 +94,7 @@ Pakeitimai: į startą – Mbaye Ndiaye, Aliou Diarra, Dario Saric; iš starto �
 
 **🩹 Traumos**
 - Leandro Bolmaro: abejotinas – šiuo metu sudėtyje!
-- Braxton Key: neaišku – šiuo metu sudėtyje!
+- Braxton Key: abejotinas – šiuo metu sudėtyje!
 
 **🛒 Laisvoji rinka**
 - Dain Dainja (BAR, C) ~26,8 FP @ IST (vietoj Alec Peters ~9,6)
