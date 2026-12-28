@@ -397,6 +397,7 @@ function standings(L, upto) {
       (d.results || []).filter(m => m.r === r).forEach(m => { const A = by[m.a], B = by[m.b]; if (!A || !B) return; A.pts += m.as; B.pts += m.bs; if (m.as > m.bs) A.w++; else if (m.bs > m.as) B.w++; else { A.w += .5; B.w += .5; } });
     } else rows.forEach(x => { const v = scoreOf(L, x.title, r); if (v != null) x.pts += v; });
   }
+  if (d.format !== "h2h" && upto >= d.round - 1) rows.forEach(x => { x.pts += ((d.adj || {})[x.title] || 0); });
   return rows.sort((a, b) => d.format === "h2h" ? (b.w - a.w) || (b.pts - a.pts) : b.pts - a.pts);
 }
 

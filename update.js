@@ -584,8 +584,10 @@ async function officialScores(L, S) {
   const f = path.join(DIR, L.slug + "-official.json");
   let off = {}; try { off = JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) {}
   const before = JSON.stringify(off);
+  // vienkartinis visų turų oficialių taškų atnaujinimas (BN vėliau taiso statistiką) – data/_offrefresh-<lyga>.json
+  const rf = path.join(DIR, "_offrefresh-" + L.slug + ".json"), force = !fs.existsSync(rf);
   for (let k = 1; k <= S.r + 1; k++) {
-    if (off[k] && off[k].final) continue;
+    if (!force && off[k] && off[k].final) continue;
     try {
       const d = await gql(Q_SCORES, { l: CONFIG.leagueId, f: L.fantasyLeagueId, r: k - 1 });
       const recs = (d.allFantasyTeamScoreRecordsFromClient || {}).records || [];
@@ -594,7 +596,19 @@ async function officialScores(L, S) {
     } catch (e) { console.log(L.slug + ": oficiali lentelė " + k, e.message); }
   }
   if (JSON.stringify(off) !== before) fs.writeFileSync(f, JSON.stringify(off));
+  if (force) fs.writeFileSync(rf, JSON.stringify({ at: new Date().toISOString() }));
   return off;
+}
+// BN bendros sumos pataisos (baudos ir pan.): oficiali paskutinio baigto turo suma minus turų taškų suma
+function officialAdj(off, history) {
+  const ks = Object.keys(off).filter(k => off[k].final).map(Number).sort((a, b) => b - a);
+  if (!ks.length) return {};
+  const k = ks[0], adj = {};
+  Object.entries(off[k].teams).forEach(([t, x]) => {
+    let s = 0; for (let r = 1; r <= k; r++) s += ((history[String(r)] || {})[t] || 0);
+    const d = round2(x.total - s); if (Math.abs(d) > 0.001) adj[t] = d;
+  });
+  return adj;
 }
 
 // ---------- BasketNews traumų puslapis ----------
@@ -807,6 +821,8 @@ async function discover() {
             old.history = old.history || {}; old.history[String(old.round)] = old.history[String(old.round)] || {};
             old.teams.forEach(t => { const x = cur.teams[t.title]; if (x) { t.official = x.pts; old.history[String(old.round)][t.title] = x.pts; } });
           }
+          Object.entries(off).forEach(([k, o]) => { if (o.final) old.history[k] = Object.fromEntries(Object.entries(o.teams).map(([t, x]) => [t, x.pts])); });
+          old.adj = officialAdj(off, old.history);
         }
         if (JSON.stringify(old) !== before) { old.updated = new Date().toISOString(); fs.writeFileSync(arch(L.slug, old.round), JSON.stringify(old)); console.log(L.slug + ": užfiksuoto turo BN taškai atnaujinti"); }
       } catch (e) { console.log(L.slug + ": užfiksuoto turo atnaujinimas", e.message); }
@@ -830,6 +846,7 @@ async function discover() {
           Object.entries(off).forEach(([k, o]) => { if (o.final) history[k] = Object.fromEntries(Object.entries(o.teams).map(([t, x]) => [t, x.pts])); });
           const cur = off[String(data.round)];
           if (cur) data.officialTable = Object.fromEntries(Object.entries(cur.teams).map(([t, x]) => [t, { total: x.total, pos: x.pos }]));
+          data.adj = officialAdj(off, history);
           // einamojo turo oficialūs BN taškai (užfiksuotos turo sudėtys) – kai jau skaičiuojami
           if (cur && data.games.length && data.games.every(g => g.status === "final") && Object.values(cur.teams).some(x => x.pts > 0)) data.teams.forEach(t => { const x = cur.teams[t.title]; if (x) { t.official = x.pts; history[String(data.round)][t.title] = x.pts; } });
         } catch (e) { console.log(L.slug + ": oficiali lentelė", e.message); }
