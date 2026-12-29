@@ -39,6 +39,7 @@ Suolas: Marcus Carr ~16,1, Lonnie Walker IV ~15,6, Tyson Carter ~14,2, Tonye Jek
 Pakeitimai: į startą – Dwayne Bacon; iš starto – Nigel Hayes-Davis, Collin Malcolm, Mbaye Ndiaye, Lonnie Walker IV.
 
 **🩹 Traumos**
+- Sylvain Francisco: questionable – šiuo metu sudėtyje!
 - Nigel Hayes-Davis: nežais – šiuo metu sudėtyje!
 - Collin Malcolm: nežais – šiuo metu sudėtyje!
 - Lonnie Walker IV: neaišku – šiuo metu sudėtyje!
@@ -93,6 +94,7 @@ Pakeitimai: į startą – Mbaye Ndiaye, Aliou Diarra, Dario Saric; iš starto �
 6-u žaidėju (b-1) dėk Theo Maledon vietoj Mbaye Ndiaye.
 
 **🩹 Traumos**
+- Sylvain Francisco: questionable – šiuo metu sudėtyje!
 - Leandro Bolmaro: abejotinas – šiuo metu sudėtyje!
 - Braxton Key: abejotinas – šiuo metu sudėtyje!
 
