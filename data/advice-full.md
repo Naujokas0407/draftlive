@@ -17,7 +17,7 @@ Iš Out į sudėtį – Tyson Carter; į Out – Alec Peters.
 6-u žaidėju (b-1) dėk Aliou Diarra vietoj Marcus Carr.
 
 **🩹 Traumos**
-- Nigel Hayes-Davis: nežais
+- Nigel Hayes-Davis: neaišku
 
 **🛒 Laisvoji rinka**
 - Josh Nebo (BAR, C) ~17,9 FP @ IST (vietoj Alec Peters ~9,6)
@@ -31,29 +31,30 @@ Iš Out į sudėtį – Tyson Carter; į Out – Alec Peters.
 
 **👑 Kapitonas**
 1. Bruno Fernando (IST, C) – ~17,7 FP vs BAR
-2. Marcus Carr (VIR, G) – ~16,1 FP vs MIL
-3. Lonnie Walker IV (BES, G) – ~15,6 FP @ BAY
+2. Collin Malcolm (IST, F) – ~16,8 FP vs BAR
+3. Marcus Carr (VIR, G) – ~16,1 FP vs MIL
 Kapitonas TJ Shorts II jau žaidžia – šį turą keisti nebegalima.
 
-**📋 Siūloma sudėtis** (prognozė ~121,3 FP, dabartinė ~120,3 FP)
+**📋 Siūloma sudėtis** (prognozė ~121,9 FP, dabartinė ~120,3 FP, **+1,5**)
 Startas: TJ Shorts II (C) ~26, Dwayne Bacon ~20, Carsen Edwards ~16,5, Daniel Oturu ~4, Tadas Sedekerskis ~2
 6-as: Sylvain Francisco ~-5,5
-Suolas: Bruno Fernando ~17,7, Marcus Carr ~16,1, Lonnie Walker IV ~15,6, Nigel Hayes-Davis ~15,1
-Out: Mbaye Ndiaye, Reggie Perry, Collin Malcolm
+Suolas: Bruno Fernando ~17,7, Collin Malcolm ~16,8, Marcus Carr ~16,1, Nigel Hayes-Davis ~15,1
+Out: Lonnie Walker IV, Mbaye Ndiaye, Reggie Perry
 Startinis penketas jau optimalus. ✅
-Iš Out į sudėtį – Lonnie Walker IV; į Out – Mbaye Ndiaye.
+Iš Out į sudėtį – Collin Malcolm; į Out – Mbaye Ndiaye.
 
 **🩹 Traumos**
-- Nigel Hayes-Davis: nežais – šiuo metu sudėtyje!
+- Nigel Hayes-Davis: neaišku – šiuo metu sudėtyje!
+- Bruno Fernando: paaiškės prieš rungtynes – šiuo metu sudėtyje!
 - Lonnie Walker IV: neaišku
-- Collin Malcolm: nežais
+- Collin Malcolm: paaiškės prieš rungtynes
 
 **🛒 Laisvoji rinka**
-- Jean Montero (OLY, G) ~23,6 FP @ ASV (vietoj Collin Malcolm ~0)
-- Josh Nebo (BAR, C) ~17,9 FP @ IST (vietoj Collin Malcolm ~0)
-- Mike James (IST, G) ~16,3 FP vs BAR (vietoj Collin Malcolm ~0)
+- Jean Montero (OLY, G) ~23,6 FP @ ASV (vietoj Reggie Perry ~12,5)
+- Josh Nebo (BAR, C) ~17,9 FP @ IST (vietoj Reggie Perry ~12,5)
+- Mike James (IST, G) ~16,3 FP vs BAR (vietoj Reggie Perry ~12,5)
 
-**⚔️ Prieš Briedis:** prognozė ~121,3 : ~151,4
+**⚔️ Prieš Briedis:** prognozė ~121,9 : ~162,7
 
 ---
 
@@ -67,7 +68,7 @@ Iš Out į sudėtį – Lonnie Walker IV; į Out – Mbaye Ndiaye.
 Kapitonas Mfiondu Kabengele jau žaidžia – šį turą keisti nebegalima.
 
 **🩹 Traumos**
-- Nigel Hayes-Davis: nežais
+- Nigel Hayes-Davis: neaišku
 
 **🛒 Laisvoji rinka**
 - Jean Montero (OLY, G) ~23,6 FP @ ASV (vietoj Ante Zizic ~11,4)
@@ -87,6 +88,7 @@ Kapitonas TJ Shorts II jau žaidžia – šį turą keisti nebegalima.
 
 **🩹 Traumos**
 - Lonnie Walker IV: neaišku
+- Braxton Key: neaišku
 
 **🛒 Laisvoji rinka**
 - Jean Montero (OLY, G) ~23,6 FP @ ASV (vietoj Alec Peters ~9,6)
