@@ -221,6 +221,7 @@ td.pts{font-weight:700;color:var(--ink)}
 .gate .gerr{color:var(--loss);font-size:13px;min-height:18px}
 .gate a{color:var(--muted);font-size:13px;text-decoration:none}
 @media (max-width:480px){.ht{font-size:31px}.trophy{width:108px;height:108px}.grid,.ties{grid-template-columns:1fr}}
+.bm.proj .bn{font-style:italic;opacity:.85}
 </style>
 </head>
 <body>
@@ -489,7 +490,7 @@ function renderKO(tables) {
     if (done) win = ag > bg ? a : bg > ag ? b : (better(a, b) ? a : b);
     return { a, b, legs, ag, bg, done, win, started: legs.some(l => l.sa != null) };
   };
-  let prev = BRACKET.map(p => { const [x, y] = p.split("-"); return { la: x, lb: y, a: groupsDone ? bySeed[x] : null, b: groupsDone ? bySeed[y] : null }; });
+  let prev = BRACKET.map(p => { const [x, y] = p.split("-"); return { la: x, lb: y, a: bySeed[x] || null, b: bySeed[y] || null, proj: !groupsDone }; });
   const out = [];
   STAGES.forEach((stg, si) => {
     const ties = prev.map(t => ({ ...t, ...playTie(t.a, t.b, stg), stg }));
@@ -501,7 +502,7 @@ function renderKO(tables) {
   KO = out;
   const fin = out[out.length - 1].ties[0];
   let html = "";
-  if (!groupsDone) html += `<p class="note">Poros paaiškės po grupių etapo (21 turo). Žemiau – tinklelis su grupių vietomis: tos pačios grupės 1-a ir 2-a vieta gali susitikti tik finale.</p>`;
+  if (!groupsDone) html += `<p class="note">1/16 finalo poros – pagal dabartines vietas grupėse (preliminarios, galutinės paaiškės po 21 turo). Tos pačios grupės 1-a ir 2-a vieta gali susitikti tik finale.</p>`;
   if (fin.win) html += `<div class="champ"><svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><use href="#cupIcon" width="64" height="64"/></svg><span class="gr">HLA Taurės čempionas</span><b>${esc(fin.win.title)}</b></div>`;
   html += treeHtml(out, fin);
   html += `<div class="sh pairs-h"><h3>Porų rezultatai</h3><span>abiejų rungtynių taškai ir suma</span></div>`;
@@ -520,7 +521,7 @@ function treeHtml(out, fin) {
       const tip = t.legs.map(l => `${l.r} t.: ${(x === t.a ? l.sa : l.sb) == null ? "–" : num(x === t.a ? l.sa : l.sb)}`).join(", ");
       return `<div class="brr ${cls}" title="${x ? esc(x.title) + " · " + tip : ""}"><span class="bs">${nug ? "" : esc(lab)}</span><span class="bn ${x ? "" : "tbd"}"${x ? ` data-team="${esc(x.title)}"` : ""}>${x ? esc(x.title) : nug ? "?" : "Gr. " + esc(lab[0]) + " " + esc(lab[1]) + " v."}</span><b>${t.started && x ? num(agg) : ""}</b></div>`;
     };
-    return `<div class="bm ${isFin ? "fin" : ""} ${live ? "live" : ""}">${row(t.a, t.la, t.ag)}${row(t.b, t.lb, t.bg)}</div>`;
+    return `<div class="bm ${isFin ? "fin" : ""} ${live ? "live" : ""} ${t.proj ? "proj" : ""}">${row(t.a, t.la, t.ag)}${row(t.b, t.lb, t.bg)}</div>`;
   };
   const col = (side, s) => {
     const ties = out[s].ties, n = ties.length / 2, part = side === "L" ? ties.slice(0, n) : ties.slice(n);
