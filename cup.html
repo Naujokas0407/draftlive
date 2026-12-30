@@ -222,6 +222,7 @@ td.pts{font-weight:700;color:var(--ink)}
 .gate a{color:var(--muted);font-size:13px;text-decoration:none}
 @media (max-width:480px){.ht{font-size:31px}.trophy{width:108px;height:108px}.grid,.ties{grid-template-columns:1fr}}
 .bm.proj .bn{font-style:italic;opacity:.85}
+.brr .bn .dv{font-size:9px;padding:0 4px;margin-right:4px;font-style:normal}
 </style>
 </head>
 <body>
@@ -452,6 +453,7 @@ function render() {
 }
 
 function divChip(d) { return `<span class="dv d${d}">D${d}</span>`; }
+function lgChip(d) { return `<span class="dv d${d}">HLA ${d}</span>`; }
 
 function mline(m) { const cur = m.r === CUR && !m.fin && m.sa != null; const aw = m.fin && m.sa > m.sb, bw = m.fin && m.sb > m.sa;
   return `<div class="m ${cur ? "cur" : ""}"><span>${m.r} t.</span><span class="a ${aw ? "w" : ""}" data-team="${esc(m.A.title)}">${esc(m.A.title)}</span><span class="s">${m.sa == null ? "–" : num(m.sa) + " : " + num(m.sb)}</span><span class="b ${bw ? "w" : ""}" data-team="${esc(m.B.title)}">${esc(m.B.title)}</span></div>`; }
@@ -519,7 +521,7 @@ function treeHtml(out, fin) {
       const cls = !t.done ? "" : (t.win === x ? "won" : "lost");
       const nug = lab.startsWith("NUG|");
       const tip = t.legs.map(l => `${l.r} t.: ${(x === t.a ? l.sa : l.sb) == null ? "–" : num(x === t.a ? l.sa : l.sb)}`).join(", ");
-      return `<div class="brr ${cls}" title="${x ? esc(x.title) + " · " + tip : ""}"><span class="bs">${nug ? "" : esc(lab)}</span><span class="bn ${x ? "" : "tbd"}"${x ? ` data-team="${esc(x.title)}"` : ""}>${x ? esc(x.title) : nug ? "?" : "Gr. " + esc(lab[0]) + " " + esc(lab[1]) + " v."}</span><b>${t.started && x ? num(agg) : ""}</b></div>`;
+      return `<div class="brr ${cls}" title="${x ? esc(x.title) + " · " + tip : ""}"><span class="bs">${nug ? "" : esc(lab)}</span><span class="bn ${x ? "" : "tbd"}"${x ? ` data-team="${esc(x.title)}"` : ""}>${x ? lgChip(x.div) + esc(x.title) : nug ? "?" : "Gr. " + esc(lab[0]) + " " + esc(lab[1]) + " v."}</span><b>${t.started && x ? num(agg) : ""}</b></div>`;
     };
     return `<div class="bm ${isFin ? "fin" : ""} ${live ? "live" : ""} ${t.proj ? "proj" : ""}">${row(t.a, t.la, t.ag)}${row(t.b, t.lb, t.bg)}</div>`;
   };
@@ -539,7 +541,7 @@ function tieGrid(ties, stg) {
     const row = (x, lab, leg, agg, side) => {
       const cls = !t.done ? (x ? "" : "tbd") : (t.win === x ? "won" : "lost");
       const nug = lab.startsWith("NUG|"), sd = nug ? "" : lab;
-      return `<div class="tr ${cls}"><span class="sd">${esc(sd)}</span><span class="tn"${x ? ` data-team="${esc(x.title)}"` : ""}>${x ? divChip(x.div) + esc(x.title) : esc(nug ? lab.slice(4) + " nugalėtojas" : "Grupės " + lab[0] + " " + lab[1] + " vieta")}</span>${t.legs.map(l => `<span class="lg">${(side ? l.sb : l.sa) == null ? "–" : num(side ? l.sb : l.sa)}</span>`).join("")}<span class="ag">${t.started && x ? num(agg) : ""}</span></div>`;
+      return `<div class="tr ${cls}"><span class="sd">${esc(sd)}</span><span class="tn"${x ? ` data-team="${esc(x.title)}"` : ""}>${x ? lgChip(x.div) + esc(x.title) : esc(nug ? lab.slice(4) + " nugalėtojas" : "Grupės " + lab[0] + " " + lab[1] + " vieta")}</span>${t.legs.map(l => `<span class="lg">${(side ? l.sb : l.sa) == null ? "–" : num(side ? l.sb : l.sa)}</span>`).join("")}<span class="ag">${t.started && x ? num(agg) : ""}</span></div>`;
     };
     const live = t.legs.some(l => l.r === CUR && !l.fin && l.sa != null);
     return `<div class="tie ${stg.key === "f" ? "fin" : ""}"><div class="tf"><span>${stg.key === "f" ? "Finalas" : (ties.indexOf(t) + 1 + (ties.off || 0)) + " pora"}</span><span></span></div>${row(t.a, t.la, 0, t.ag, false)}${row(t.b, t.lb, 1, t.bg, true)}<div class="tf"><span>${stg.r.map(r => r + " t.").join(" · ")}</span><span>${t.done ? "Baigta" : live ? "Vyksta" : t.started ? "Po 1-ųjų rungtynių" : ""}</span></div></div>`;
