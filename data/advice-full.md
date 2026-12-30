@@ -2,10 +2,9 @@
 ⚠️ Turas jau prasidėjęs – žaidę ir dabar žaidžiantys žaidėjai lieka savo vietose, siūlymai tik likusiems.
 
 **👑 Kapitonas**
-Kapitonas Aliou Diarra jau žaidžia – šį turą keisti nebegalima.
 
 **🩹 Traumos**
-- Nigel Hayes-Davis: neaišku
+- Nigel Hayes-Davis: neaišku – šiuo metu sudėtyje!
 
 ---
 
@@ -13,13 +12,12 @@ Kapitonas Aliou Diarra jau žaidžia – šį turą keisti nebegalima.
 ⚠️ Turas jau prasidėjęs – žaidę ir dabar žaidžiantys žaidėjai lieka savo vietose, siūlymai tik likusiems.
 
 **👑 Kapitonas**
-Kapitonas TJ Shorts II jau žaidžia – šį turą keisti nebegalima.
 
 **🩹 Traumos**
-- Bruno Fernando: nežais
 - Nigel Hayes-Davis: neaišku – šiuo metu sudėtyje!
+- Bruno Fernando: nežais – šiuo metu sudėtyje!
 
-**⚔️ Prieš Briedis:** prognozė ~138,7 : ~167,6
+**⚔️ Prieš Briedis:** prognozė ~127,2 : ~199
 
 ---
 
@@ -27,10 +25,9 @@ Kapitonas TJ Shorts II jau žaidžia – šį turą keisti nebegalima.
 ⚠️ Turas jau prasidėjęs – žaidę ir dabar žaidžiantys žaidėjai lieka savo vietose, siūlymai tik likusiems.
 
 **👑 Kapitonas**
-Kapitonas Chima Moneke jau žaidžia – šį turą keisti nebegalima.
 
 **🩹 Traumos**
-- Nigel Hayes-Davis: neaišku
+- Nigel Hayes-Davis: neaišku – šiuo metu sudėtyje!
 
 ---
 
@@ -38,9 +35,8 @@ Kapitonas Chima Moneke jau žaidžia – šį turą keisti nebegalima.
 ⚠️ Turas jau prasidėjęs – žaidę ir dabar žaidžiantys žaidėjai lieka savo vietose, siūlymai tik likusiems.
 
 **👑 Kapitonas**
-Kapitonas TJ Shorts II jau žaidžia – šį turą keisti nebegalima.
 
 **🩹 Traumos**
-- Braxton Key: neaišku
+- Braxton Key: neaišku – šiuo metu sudėtyje!
 
 _Prognozė: žaidėjo sezono FP vidurkis × koeficientas (kapitonas ×2, startas ir 6-as ×1, suolas ×0,5, Out ×0). Traumuoti su „Nežais“ – 0._
