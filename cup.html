@@ -557,7 +557,7 @@ const lastFinal = () => isFinal(CUR) ? CUR : CUR - 1;
 function cupMatches() {
   const out = [];
   (TABLES || []).forEach(({ G, matches }) => matches.forEach(m => out.push({ ...m, stage: "Grupė " + G.name })));
-  (KO || []).forEach(({ stg, ties }) => ties.forEach(t => t.a && t.b && t.legs.forEach(l => out.push({ r: l.r, A: t.a, B: t.b, sa: l.sa, sb: l.sb, fin: l.fin, stage: stg.name }))));
+  (KO || []).forEach(({ stg, ties }) => ties.forEach(t => t.a && t.b && !t.proj && t.legs.forEach(l => out.push({ r: l.r, A: t.a, B: t.b, sa: l.sa, sb: l.sb, fin: l.fin, stage: stg.name }))));
   return out;
 }
 // komandos sezono vidurkis per turą (visi baigti turai)
@@ -733,7 +733,7 @@ async function openTeam(title) {
   const G = (TABLES || []).find(x => x.rows.some(r => r.title === title)), gr = G ? G.rows.find(r => r.title === title) : null;
   const ms = cupMatches().filter(m => (m.A.title === title || m.B.title === title) && m.sa != null).sort((a, b) => a.r - b.r);
   const { teams } = cupTeamStats(), cs = teams.find(x => x.title === title);
-  let koTxt = ""; (KO || []).forEach(({ stg, ties }) => ties.forEach(t => { if (t.a && t.b && (t.a.title === title || t.b.title === title)) koTxt = `${stg.name}: ${t.done ? (t.win.title === title ? "laimėjo" : "iškrito") : "vyksta"} (${num(t.a.title === title ? t.ag : t.bg)} : ${num(t.a.title === title ? t.bg : t.ag)} prieš ${esc(t.a.title === title ? t.b.title : t.a.title)})`; }));
+  let koTxt = ""; (KO || []).forEach(({ stg, ties }) => ties.forEach(t => { if (t.a && t.b && (t.a.title === title || t.b.title === title)) koTxt = t.proj ? `${stg.name} (preliminariai, pagal dabartinę vietą grupėje): prieš ${esc(t.a.title === title ? t.b.title : t.a.title)}` : `${stg.name}: ${t.done ? (t.win.title === title ? "laimėjo" : "iškrito") : "vyksta"} (${num(t.a.title === title ? t.ag : t.bg)} : ${num(t.a.title === title ? t.bg : t.ag)} prieš ${esc(t.a.title === title ? t.b.title : t.a.title)})`; }));
   const av = seasonAvg(), pr = av.findIndex(x => x.title === title) + 1;
   body.innerHTML = `<div class="pm-h"><div><div class="pm-n">${esc(title)}</div><div class="sub">${divChip(L.div)}HLA ${L.div} Divizionas · ${place} vieta lygoje</div></div></div>
     <div class="pm-s"><div><span class="gr">Lygoje</span><b>${place} v.</b><span class="gr">${L.d.format === "h2h" ? num(me.w) + " pergalės" : num(me.pts) + " tšk."}</span></div><div><span class="gr">Pajėgumas</span><b>${pr}/32</b><span class="gr">${num((av[pr - 1] || {}).avg || 0)} vid.</span></div><div><span class="gr">Taurėje</span><b>${cs ? `${num(cs.w + cs.d / 2)}–${cs.l}` : "–"}</b><span class="gr">${G ? "grupė " + G.G.name + (gr && gr.gp ? ", " + gr.place + " v." : "") : ""}</span></div></div>
